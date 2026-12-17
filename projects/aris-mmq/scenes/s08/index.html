@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/aris.js"></script>
+<script src="media/rig/kit.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fbf1df}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#1f2a2a}
+.abs{position:absolute}
+#h{left:0;right:0;top:190px;text-align:center;font-size:76px;font-weight:900;line-height:1.1}
+#cta{left:0;right:0;top:400px;text-align:center}
+#cta span{display:inline-block;background:#1fb8a6;color:#fff;font-size:64px;font-weight:900;padding:18px 54px;border-radius:70px;border:7px solid #1d1d1d;box-shadow:0 12px 0 #1d1d1d}
+#brand{left:0;right:0;top:575px;text-align:center;font-size:40px;font-weight:800;color:#0f766e}
+#fn{left:0;right:0;top:640px;text-align:center;font-size:30px;font-weight:700;color:#6b5a44}
+.q{position:absolute;font-size:110px;font-weight:900;color:#f6b92b;-webkit-text-stroke:5px #1d1d1d}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+  <div id="h" class="abs">Bingung pilih<br>yang mana?</div>
+  <div id="cta" class="abs"><span>Yuk, konsultasi dulu!</span></div>
+  <div id="brand" class="abs">DM @consumerareabekasi</div>
+  <div id="q1" class="q">?</div><div id="q2" class="q">?</div>
+  <div id="fn" class="abs">Ketentuan tiap bank bisa berbeda</div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id), root = S.root;
+  KIT.backdrop(root, { floorY: 1500 });
+  root.insertBefore(root.lastChild, root.firstChild); root.insertBefore(root.lastChild, root.firstChild);
+  const sv = KIT.svgLayer(root), NS = KIT.NS;
+  const hb = KIT.house(sv, 'small', 'blue'); hb.place(190, 1505, 0.72); hb.blocks.forEach(b => b.set(b.hx, b.hy));
+  const hm = KIT.house(sv, 'ten', 'red'); hm.place(890, 1505, 0.6); hm.blocks.forEach(b => b.set(b.hx, b.hy));
+  const biru = ARIS.create(sv, { color: 'blue' }), merah = ARIS.create(sv, { color: 'red' });
+  // high-five spark
+  const spark = document.createElementNS(NS, 'g'); sv.appendChild(spark);
+  spark.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="-6" y="-70" width="12" height="34" rx="6" fill="#f6b92b" stroke="#1d1d1d" stroke-width="4" transform="rotate(${i * 45})"/>`).join('');
+  const h = $('h'), cta = $('cta'), brand = $('brand'), q1 = $('q1'), q2 = $('q2'), fn = $('fn');
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = S.play(function render(t) {
+    KIT.pop(h, t, 0.1, 0.6);
+    const shrug = t > 0.2 && t < 1.45 ? S.seg(t, 0.2, 0.3) : 0;
+    const five = S.seg(t, 1.35, 0.3, 'back.out(2)');
+    const after = t > 1.65;
+    [q1, q2].forEach((q, i) => {
+      const a = S.seg(t, 0.35 + i * 0.15, 0.4, 'back.out(3)');
+      q.style.left = (i ? 680 : 330) + 'px'; q.style.top = (730 - 20 * Math.sin(t * 5 + i)) + 'px';
+      q.style.opacity = S.seg(t, 0.35 + i * 0.15, 0.1) * (1 - S.seg(t, 1.35, 0.2));
+      q.style.transform = `scale(${a}) rotate(${(i ? 12 : -12) + 6 * Math.sin(t * 6)}deg)`;
+    });
+    const sh = [55 * shrug, -30 * shrug];
+    const hi = [150 * five, 10];
+    const bounce = after ? Math.abs(Math.sin((t - 1.65) * 6)) * 18 * Math.max(0, 1 - (t - 1.65) / 1.5) : 0;
+    biru.set({ x: 380, y: 1600, s: 0.85,
+      armR: five > 0 ? hi : sh, armL: shrug ? sh : after ? [15, 25] : [10, 12],
+      head: shrug ? -8 : after ? 8 : 0, lean: after ? 4 : 0, hop: bounce,
+      blink: ARIS.blink(t, 1), mouth: after ? 1 : 0.45, happy: after ? 1 : 0, brow: shrug ? -0.6 : after ? 0.6 : 0 });
+    merah.set({ x: 700, y: 1600, s: 0.85, flip: true,
+      armR: five > 0 ? hi : sh, armL: shrug ? sh : after ? [15, 25] : [10, 12],
+      head: shrug ? -8 : after ? 8 : 0, lean: after ? 4 : 0, hop: bounce,
+      blink: ARIS.blink(t, 2), mouth: after ? 1 : 0.45, happy: after ? 1 : 0, brow: shrug ? -0.6 : after ? 0.6 : 0 });
+    const sp = S.seg(t, 1.6, 0.35, 'power2.out');
+    spark.setAttribute('transform', `translate(540,${1040 - bounce * 0.85}) scale(${0.5 + sp})`);
+    spark.setAttribute('opacity', t > 1.6 ? Math.max(0, 1 - (t - 1.6) / 0.5) : 0);
+    KIT.pop(cta, t, 2.2, 0.4);
+    cta.style.transform += ` scale(${t > 2.8 ? 1 + 0.04 * Math.sin((t - 2.8) * 7) : 1})`;
+    KIT.pop(brand, t, 2.6, 0.7);
+    fn.style.opacity = S.seg(t, 2.8, 0.3);
+  }, { loop: false });
+</script>
+</body>
+</html>

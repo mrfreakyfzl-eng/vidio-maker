@@ -1,0 +1,751 @@
+{
+ "project": "aris-mmq",
+ "title": "Murabahah vs MMQ: kisah si kembar Aris",
+ "version": 2,
+ "updated": "2026-12-17 04:30",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 60.0,
+ "style": "Mainan balok kayu, krem bertitik, Aris kembar merah & biru, positif",
+ "music": {
+  "file": "draft pad",
+  "gain": -21,
+  "duck": true
+ },
+ "full": "media/aris-mmq/full-v002-2c1b59cd55.mp4",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Hook",
+   "type": "HOOK",
+   "start": 0.0,
+   "end": 5.0,
+   "dur": 5.0,
+   "note": "Judul \"PATUNGAN BELI RUMAH SAMA BANK?\" muncul, balok rumah berjatuhan menumpuk, lalu ledakan \"BISA!\".",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s01",
+    "motion": null
+   },
+   "background": "Krem bertitik, meja kayu",
+   "vo": {
+    "text": "Beli rumah, tapi patungan sama bank? Bisa, lho!",
+    "lines": [
+     {
+      "text": "Beli rumah, tapi patungan sama bank?",
+      "t": 0.3,
+      "len": 1.71
+     },
+     {
+      "text": "Bisa, lho!",
+      "t": 3.1,
+      "len": 0.97
+     }
+    ],
+    "at": 0.3,
+    "len": 3.77,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.1,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 0.5,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 0.9,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 1.3,
+     "gain": -6
+    },
+    {
+     "name": "bounce",
+     "t": 1.7,
+     "gain": -6
+    },
+    {
+     "name": "stamp",
+     "t": 3.05,
+     "gain": -6
+    },
+    {
+     "name": "chime",
+     "t": 3.15,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s01-eed00f7e418e.jpg",
+   "clip": "media/aris-mmq/s01-eed00f7e418e.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s02",
+   "title": "Kenalan si kembar",
+   "type": "INTRO",
+   "start": 5.0,
+   "end": 12.0,
+   "dur": 7.0,
+   "note": "Aris Biru masuk dari kiri, Aris Merah dari kanan, berjalan lalu melambai. Label nama muncul. \"Pilihan akadnya beda!\"",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s02",
+    "motion": null
+   },
+   "background": "Krem bertitik, meja kayu",
+   "vo": {
+    "text": "Kenalin, si kembar Aris Biru dan Aris Merah. Sama-sama lagi nabung buat rumah pertama, tapi pilihan akadnya beda!",
+    "lines": [
+     {
+      "text": "Kenalin, si kembar Aris Biru dan Aris Merah. Sama-sama lagi nabung buat rumah pertama, tapi pilihan akadnya beda!",
+      "t": 5.3,
+      "len": 5.65
+     }
+    ],
+    "at": 5.3,
+    "len": 5.65,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 5.2,
+     "gain": -6
+    },
+    {
+     "name": "whoosh",
+     "t": 5.5,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 6.4,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 7.0,
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "t": 10.2,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s02-8239aa2df44e.jpg",
+   "clip": "media/aris-mmq/s02-8239aa2df44e.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s03",
+   "title": "Biru: murabahah",
+   "type": "MURABAHAH",
+   "start": 12.0,
+   "end": 21.0,
+   "dur": 9.0,
+   "note": "Biru dan gedung bank. Bank menyusun rumah dari balok (warna tosca = milik bank), label harga \"Disepakati di awal\" dicap, rumah berpindah ke Biru dan berubah biru.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s03",
+    "motion": null
+   },
+   "background": "Krem bertitik, gedung bank di kanan",
+   "vo": {
+    "text": "Aris Biru pilih murabahah. Bank beli rumahnya dulu, lalu menjualnya ke Biru dengan harga yang disepakati di awal.",
+    "lines": [
+     {
+      "text": "Aris Biru pilih murabahah. Bank beli rumahnya dulu, lalu menjualnya ke Biru dengan harga yang disepakati di awal.",
+      "t": 12.3,
+      "len": 5.53
+     }
+    ],
+    "at": 12.3,
+    "len": 5.53,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 12.1,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 12.5,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 13.9,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 14.2,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 14.5,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 14.8,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 15.1,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 15.4,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 15.7,
+     "gain": -6
+    },
+    {
+     "name": "stamp",
+     "t": 17.0,
+     "gain": -6
+    },
+    {
+     "name": "swoosh",
+     "t": 18.2,
+     "gain": -6
+    },
+    {
+     "name": "kaching",
+     "t": 19.1,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s03-24099e0943de.jpg",
+   "clip": "media/aris-mmq/s03-24099e0943de.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s04",
+   "title": "Biru: cicilan tetap",
+   "type": "MURABAHAH",
+   "start": 21.0,
+   "end": 28.0,
+   "dur": 7.0,
+   "note": "Grafik cicilan bulanan: balok biru sama tinggi muncul satu per satu \"Cicilan tetap sampai lunas\". Biru jempol, mata tersenyum.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s04",
+    "motion": null
+   },
+   "background": "Krem bertitik",
+   "vo": {
+    "text": "Cicilannya sama tiap bulan, sampai lunas. Enak buat yang suka kepastian.",
+    "lines": [
+     {
+      "text": "Cicilannya sama tiap bulan, sampai lunas. Enak buat yang suka kepastian.",
+      "t": 21.3,
+      "len": 4.04
+     }
+    ],
+    "at": 21.3,
+    "len": 4.04,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "pop",
+     "t": 21.5,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 21.78,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 22.06,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 22.34,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 22.62,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 22.9,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 23.18,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 23.46,
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "t": 23.75,
+     "gain": -6
+    },
+    {
+     "name": "bounce",
+     "t": 24.0,
+     "gain": -6
+    },
+    {
+     "name": "chime",
+     "t": 24.2,
+     "gain": -5
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s04-1c4f22bf8121.jpg",
+   "clip": "media/aris-mmq/s04-1c4f22bf8121.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s05",
+   "title": "Merah: MMQ patungan",
+   "type": "MMQ",
+   "start": 28.0,
+   "end": 38.0,
+   "dur": 10.0,
+   "note": "Merah dan bank menumpuk balok bersama. Merah mengangkat balok merah dan menaruhnya (porsi Merah 20%), bank menambah balok tosca (80%). Balon kata \"PATUNGAN, YUK!\"",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s05",
+    "motion": null
+   },
+   "background": "Krem bertitik, meja kayu",
+   "vo": {
+    "text": "Kalau Aris Merah, pilih MMQ, musyarakah mutanaqisah. Gampangnya, patungan beli rumah bareng bank.",
+    "lines": [
+     {
+      "text": "Kalau Aris Merah, pilih MMQ, musyarakah mutanaqisah. Gampangnya, patungan beli rumah bareng bank.",
+      "t": 28.3,
+      "len": 5.84
+     }
+    ],
+    "at": 28.3,
+    "len": 5.84,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 28.1,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 29.9,
+     "gain": -6
+    },
+    {
+     "name": "bounce",
+     "t": 32.4,
+     "gain": -6
+    },
+    {
+     "name": "bounce",
+     "t": 33.0,
+     "gain": -6
+    },
+    {
+     "name": "chime",
+     "t": 32.9,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 33.5,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 33.8,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 34.1,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 34.4,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 34.7,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 35.0,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 35.3,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 35.6,
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "t": 36.1,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s05-c568f1980301.jpg",
+   "clip": "media/aris-mmq/s05-c568f1980301.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s06",
+   "title": "Merah: porsi bertambah",
+   "type": "MMQ",
+   "start": 38.0,
+   "end": 48.0,
+   "dur": 10.0,
+   "note": "Penghitung bulan berjalan; tiap bulan satu balok tosca berubah merah. Bar kepemilikan Merah 20% → 100%. Chip \"Bayar sewa porsi bank\" + \"Beli porsi sedikit-sedikit\". Akhir: rumah merah penuh, Merah melompat senang.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s06",
+    "motion": null
+   },
+   "background": "Krem bertitik, meja kayu",
+   "vo": {
+    "text": "Tiap bulan, Merah bayar sewa porsi bank, sekalian beli porsinya sedikit demi sedikit. Lama-lama, rumahnya jadi milik Merah sepenuhnya!",
+    "lines": [
+     {
+      "text": "Tiap bulan, Merah bayar sewa porsi bank, sekalian beli porsinya sedikit demi sedikit. Lama-lama, rumahnya jadi milik Merah sepenuhnya!",
+      "t": 38.3,
+      "len": 6.74
+     }
+    ],
+    "at": 38.3,
+    "len": 6.74,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "tick",
+     "t": 39.0,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 39.65,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 40.3,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 40.95,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 41.6,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 42.25,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 42.9,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 43.55,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 39.05,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 39.7,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 40.35,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 41.0,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 41.65,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 42.3,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 42.95,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 43.6,
+     "gain": -6
+    },
+    {
+     "name": "kaching",
+     "t": 44.6,
+     "gain": -6
+    },
+    {
+     "name": "bounce",
+     "t": 44.7,
+     "gain": -6
+    },
+    {
+     "name": "chime",
+     "t": 44.9,
+     "gain": -5
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s06-06a5f6bf5b7c.jpg",
+   "clip": "media/aris-mmq/s06-06a5f6bf5b7c.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s07",
+   "title": "Bedanya apa?",
+   "type": "RANGKUMAN",
+   "start": 48.0,
+   "end": 55.0,
+   "dur": 7.0,
+   "note": "Layar terbagi: kartu BIRU \"Murabahah = jual beli, harga & cicilan pasti\" vs kartu MERAH \"MMQ = patungan, porsimu bertambah, sewa bisa ditinjau berkala*\".",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s07",
+    "motion": null
+   },
+   "background": "Krem bertitik, dua kartu",
+   "vo": {
+    "text": "Jadi, murabahah itu jual beli, cicilannya pasti. MMQ itu patungan, porsimu tumbuh pelan-pelan.",
+    "lines": [
+     {
+      "text": "Jadi, murabahah itu jual beli, cicilannya pasti. MMQ itu patungan, porsimu tumbuh pelan-pelan.",
+      "t": 48.3,
+      "len": 6.14
+     }
+    ],
+    "at": 48.3,
+    "len": 6.14,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 48.2,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 48.45,
+     "gain": -6
+    },
+    {
+     "name": "whoosh",
+     "t": 51.7,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 51.95,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s07-4c696e808d1e.jpg",
+   "clip": "media/aris-mmq/s07-4c696e808d1e.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s08",
+   "title": "Ajakan",
+   "type": "CTA",
+   "start": 55.0,
+   "end": 60.0,
+   "dur": 5.0,
+   "note": "Si kembar tos di depan dua rumahnya. \"Bingung pilih yang mana? Yuk, konsultasi dulu!\" Catatan kecil: ketentuan tiap bank bisa berbeda.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s08",
+    "motion": null
+   },
+   "background": "Krem bertitik, dua rumah",
+   "vo": {
+    "text": "Bingung pilih yang mana? Yuk, konsultasi dulu!",
+    "lines": [
+     {
+      "text": "Bingung pilih yang mana? Yuk, konsultasi dulu!",
+      "t": 55.3,
+      "len": 2.48
+     }
+    ],
+    "at": 55.3,
+    "len": 2.48,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 55.1,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 56.6,
+     "gain": -6
+    },
+    {
+     "name": "ding",
+     "t": 56.65,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 57.3,
+     "gain": -6
+    },
+    {
+     "name": "chime",
+     "t": 58.0,
+     "gain": -4
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-mmq/s08-3250c2f83899.jpg",
+   "clip": "media/aris-mmq/s08-3250c2f83899.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  }
+ ],
+ "history": [
+  {
+   "v": 1,
+   "at": "2026-12-17 04:26:55",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08"
+   ],
+   "failed": [],
+   "note": "Versi pertama: kisah si kembar Aris, murabahah vs MMQ",
+   "audio_changed": true
+  },
+  {
+   "v": 2,
+   "at": "2026-12-17 04:29:44",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08"
+   ],
+   "failed": [],
+   "note": "Final kualitas tinggi",
+   "audio_changed": false
+  }
+ ]
+}

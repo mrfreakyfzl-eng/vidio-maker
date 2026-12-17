@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/aris.js"></script>
+<script src="media/rig/kit.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fbf1df}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#1f2a2a}
+.abs{position:absolute}
+#k{left:0;right:0;top:170px;text-align:center;font-size:66px;font-weight:900;color:#e2483d}
+.chip{position:absolute;left:90px;font-size:40px;font-weight:800;background:#fff;border:5px solid #1d1d1d;border-radius:20px;padding:10px 24px;white-space:nowrap}
+.chip i{font-style:normal;color:#fff;background:#e2483d;border-radius:50%;display:inline-block;width:52px;height:52px;text-align:center;line-height:52px;margin-right:14px}
+#c1{top:280px}
+#c2{top:390px}
+#mo{left:0;right:0;top:500px;text-align:center}
+#mo span{display:inline-block;background:#1f2a2a;color:#fff;font-size:44px;font-weight:900;padding:8px 34px;border-radius:40px}
+#win{left:0;right:0;top:490px;text-align:center}
+#win span{display:inline-block;background:#e2483d;color:#fff;font-size:62px;font-weight:900;padding:10px 40px;border-radius:50px;border:6px solid #1d1d1d;box-shadow:0 10px 0 #1d1d1d}
+#bar{left:120px;top:640px;width:840px}
+#bar .track{height:70px;border:6px solid #1d1d1d;border-radius:40px;overflow:hidden;display:flex;background:#1fb8a6}
+#bar .m{background:#e2483d;width:20%}
+#bar .lab{display:flex;justify-content:space-between;font-size:38px;font-weight:900;margin-top:10px}
+#bar .lab .r{color:#e2483d}#bar .lab .g{color:#0f766e}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920">
+  <div id="k" class="abs">Tiap bulan, Merah:</div>
+  <div id="c1" class="chip"><i>1</i>Bayar sewa porsi bank</div>
+  <div id="c2" class="chip"><i>2</i>Beli porsi bank sedikit-sedikit</div>
+  <div id="mo" class="abs"><span id="mot">Bulan demi bulan…</span></div>
+  <div id="win" class="abs"><span>100% MILIK MERAH!</span></div>
+  <div id="bar" class="abs"><div class="track"><div class="m" id="m"></div></div>
+    <div class="lab"><span class="r" id="lr">Porsi Merah 20%</span><span class="g" id="lg">Bank 80%</span></div></div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id), root = S.root;
+  KIT.backdrop(root, { floorY: 1500 });
+  root.insertBefore(root.lastChild, root.firstChild); root.insertBefore(root.lastChild, root.firstChild);
+  const sv = KIT.svgLayer(root), NS = KIT.NS;
+  const bank = document.createElementNS(NS, 'g'); sv.appendChild(bank);
+  bank.innerHTML = `
+    <rect x="-120" y="-360" width="240" height="360" fill="#e9f6f4" stroke="#1d1d1d" stroke-width="6"/>
+    <path d="M -150,-360 L 0,-450 L 150,-360 Z" fill="#1fb8a6" stroke="#1d1d1d" stroke-width="6" stroke-linejoin="round"/>
+    ${[-80, -27, 27, 80].map(x => `<rect x="${x - 14}" y="-330" width="28" height="300" rx="6" fill="#fff" stroke="#1d1d1d" stroke-width="5"/>`).join('')}
+    <rect x="-140" y="-30" width="280" height="30" fill="#1fb8a6" stroke="#1d1d1d" stroke-width="6"/>
+    <text x="0" y="-378" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="34" fill="#fff">BANK</text>`;
+  bank.setAttribute('transform', 'translate(940,1500) scale(0.8)');
+  const H = KIT.house(sv, 'ten', 'teal');
+  H.place(575, 1505, 0.78);
+  H.blocks.forEach(b => b.set(b.hx, b.hy));
+  const RED = [0, 3], ORDER = [1, 2, 4, 5, 6, 7, 8, 9], TICK = i => 1.0 + 0.65 * i;
+  const merah = ARIS.create(sv, { color: 'red' });
+  // coins: Merah pays the bank each month
+  const coins = ORDER.map(() => {
+    const c = document.createElementNS(NS, 'g');
+    c.innerHTML = '<circle r="24" fill="#f6b92b" stroke="#1d1d1d" stroke-width="5"/><text y="8" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="20" fill="#7a5200">Rp</text>';
+    sv.appendChild(c); return c;
+  });
+  // confetti
+  const rnd = S.rng(5), cf = [];
+  const cols = ['#e2483d', '#f6b92b', '#1fb8a6', '#2f6fd6', '#ff8fa3'];
+  for (let i = 0; i < 50; i++) {
+    const r = document.createElementNS(NS, 'rect');
+    r.setAttribute('width', 20); r.setAttribute('height', 32); r.setAttribute('rx', 4); r.setAttribute('fill', cols[i % 5]);
+    sv.appendChild(r);
+    const a = -Math.PI / 2 + (rnd() - .5) * 2.4, v = 900 + rnd() * 900;
+    cf.push({ r, vx: Math.cos(a) * v, vy: Math.sin(a) * v, rot: rnd() * 360, rv: (rnd() - .5) * 800 });
+  }
+  const k = $('k'), c1 = $('c1'), c2 = $('c2'), mo = $('mo'), mot = $('mot'), win = $('win'), bar = $('bar'), m = $('m'), lr = $('lr'), lg = $('lg');
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = S.play(function render(t) {
+    KIT.pop(k, t, 0.05, 0.8); KIT.pop(c1, t, 0.4); KIT.pop(c2, t, 2.7);
+    let done = 0;
+    H.blocks.forEach((b, i) => {
+      if (RED.includes(i)) { b.paint('red'); b.set(b.hx, b.hy); return; }
+      const n = ORDER.indexOf(i), t0 = TICK(n);
+      const p = S.seg(t, t0, 0.2, 'power1.inOut');
+      if (t >= t0) done++;
+      b.paint(p >= 1 ? 'red' : p <= 0 ? 'teal' : KIT.lerpColor('teal', 'red', p));
+      const pop = t > t0 && t < t0 + 0.3 ? Math.sin((t - t0) / 0.3 * Math.PI) : 0;
+      b.set(b.hx, b.hy - 18 * pop, 0, 1 + 0.08 * pop);
+    });
+    const share = 20 + 10 * done;
+    m.style.width = share + '%';
+    lr.textContent = 'Porsi Merah ' + share + '%';
+    lg.textContent = share < 100 ? 'Bank ' + (100 - share) + '%' : '';
+    KIT.pop(bar, t, 0.1, 0.9);
+    mot.style.display = 'inline-block'; mot.style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin((t - 1.0) / 0.65 * Math.PI * 2))})`;
+    mo.style.opacity = S.seg(t, 0.9, 0.15) * (1 - S.seg(t, 6.45, 0.15));
+    const hopH = H.blocks.length && t > 6.6 ? Math.abs(Math.sin((t - 6.6) * 2.4)) * 16 * Math.max(0, 1 - (t - 6.6) / 2) : 0;
+    H.place(575, 1505 - hopH, 0.78);
+    coins.forEach((c, n) => {
+      const t0 = TICK(n) - 0.45, k2 = (t - t0) / 0.45;
+      if (k2 < 0 || k2 > 1) { c.setAttribute('opacity', 0); return; }
+      const x = 290 + (900 - 290) * k2, y = 1150 - Math.sin(k2 * Math.PI) * 260;
+      c.setAttribute('opacity', 1); c.setAttribute('transform', `translate(${x},${y}) rotate(${k2 * 360})`);
+    });
+    KIT.pop(win, t, 6.6, 0.3);
+    cf.forEach(o => {
+      const k3 = t - 6.6;
+      if (k3 < 0) { o.r.setAttribute('opacity', 0); return; }
+      o.r.setAttribute('opacity', Math.max(0, 1 - k3 / 2.2));
+      o.r.setAttribute('transform', `translate(${540 + o.vx * k3},${900 + o.vy * k3 + 1300 * k3 * k3}) rotate(${o.rot + o.rv * k3})`);
+    });
+    // Merah tosses a coin each month, then jumps for joy
+    const ph = t > 0.55 && t < 6.2 ? ((t - 0.55) % 0.65) / 0.65 : 0;
+    const toss = ph > 0 ? Math.sin(ph * Math.PI) : 0;
+    const joy = t > 6.6;
+    merah.set({ x: 200, y: 1590, s: 0.92,
+      armR: joy ? [160, 20 + 15 * Math.sin(t * 12)] : [20 + 70 * toss, 60 - 40 * toss],
+      armL: joy ? [150, 20 + 15 * Math.sin(t * 12 + 1)] : [12, 18],
+      lean: joy ? 0 : 3 * toss, head: joy ? 0 : 3 * toss,
+      hop: joy ? Math.abs(Math.sin((t - 6.6) * 7)) * 40 * Math.max(0, 1 - (t - 6.6) / 2.2) : 0,
+      blink: ARIS.blink(t, 2), mouth: joy ? 1 : 0.5, happy: joy ? 1 : 0, brow: joy ? 0.6 : 0.2 });
+  }, { loop: false });
+</script>
+</body>
+</html>

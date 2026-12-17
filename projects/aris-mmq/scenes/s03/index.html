@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/aris.js"></script>
+<script src="media/rig/kit.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fbf1df}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#1f2a2a}
+.abs{position:absolute}
+#k{left:0;right:0;top:170px;text-align:center;font-size:40px;font-weight:800;color:#2f6fd6;letter-spacing:.06em}
+#h{left:0;right:0;top:225px;text-align:center;font-size:110px;font-weight:900;color:#2f6fd6;line-height:1}
+#hs{left:0;right:0;top:350px;text-align:center;font-size:50px;font-weight:800}
+#hs b{background:#ffd23f;padding:0 14px;border-radius:12px}
+#tag{left:300px;top:540px;width:540px;white-space:nowrap;text-align:center;transform-origin:50% 0}
+#tag .card{display:inline-block;background:#fff;border:6px solid #1d1d1d;border-radius:22px;padding:16px 26px;box-shadow:0 10px 0 #1d1d1d}
+#tag .l1{font-size:30px;font-weight:700;color:#5a6464}
+#tag .l2{font-size:44px;font-weight:900;color:#0f766e;line-height:1.1}
+#tag .str{width:6px;height:60px;background:#1d1d1d;margin:0 auto}
+#stamp{left:640px;top:735px;font-size:46px;font-weight:900;color:#e2483d;border:7px solid #e2483d;border-radius:14px;padding:2px 18px;
+  transform-origin:50% 50%;background:rgba(255,255,255,.75)}
+#own{left:200px;top:640px;width:680px;text-align:center}
+#own span{display:inline-block;background:#2f6fd6;color:#fff;font-size:40px;font-weight:800;padding:10px 30px;border-radius:40px;border:5px solid #1d1d1d}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+  <div id="k" class="abs">ARIS BIRU PILIH</div>
+  <div id="h" class="abs">MURABAHAH</div>
+  <div id="hs" class="abs">= akad <b>jual beli</b></div>
+  <div id="tag" class="abs"><div class="str"></div><div class="card"><div class="l1">Harga jual</div><div class="l2">disepakati di awal</div></div></div>
+  <div id="stamp" class="abs">SEPAKAT ✓</div>
+  <div id="own" class="abs"><span>Milik Biru, cicil ke bank</span></div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id), root = S.root;
+  KIT.backdrop(root, { floorY: 1500 });
+  root.insertBefore(root.lastChild, root.firstChild); root.insertBefore(root.lastChild, root.firstChild);
+  const sv = KIT.svgLayer(root), NS = KIT.NS;
+  // the bank building
+  const bank = document.createElementNS(NS, 'g'); sv.appendChild(bank);
+  bank.innerHTML = `
+    <rect x="-120" y="-360" width="240" height="360" fill="#e9f6f4" stroke="#1d1d1d" stroke-width="6"/>
+    <path d="M -150,-360 L 0,-450 L 150,-360 Z" fill="#1fb8a6" stroke="#1d1d1d" stroke-width="6" stroke-linejoin="round"/>
+    ${[-80, -27, 27, 80].map(x => `<rect x="${x - 14}" y="-330" width="28" height="300" rx="6" fill="#fff" stroke="#1d1d1d" stroke-width="5"/>`).join('')}
+    <rect x="-140" y="-30" width="280" height="30" fill="#1fb8a6" stroke="#1d1d1d" stroke-width="6"/>
+    <text x="0" y="-378" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="34" fill="#fff">BANK</text>`;
+  bank.setAttribute('transform', 'translate(925,1500) scale(0.85)');
+  const H = KIT.house(sv, 'small', 'teal');
+  H.place(570, 1505, 0.95);
+  const biru = ARIS.create(sv, { color: 'blue' });
+  const k = $('k'), h = $('h'), hs = $('hs'), tag = $('tag'), stamp = $('stamp'), own = $('own');
+  const T0 = 1.9, DT = 0.3;
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = S.play(function render(t) {
+    KIT.pop(k, t, 0.05, 0.8); KIT.pop(h, t, 0.25, 0.5); KIT.pop(hs, t, 0.7, 0.6);
+    // bank builds the house (teal = bank's), then it becomes Biru's (blue) from 6.3 s
+    H.blocks.forEach((b, i) => {
+      const d = KIT.drop(t, T0 + i * DT, 0.55, i);
+      b.set(b.hx, b.hy + d.dy, d.rot, d.s, d.op);
+      const p = S.seg(t, 6.3 + i * 0.09, 0.25, 'power1.inOut');
+      b.paint(p >= 1 ? 'blue' : p <= 0 ? 'teal' : KIT.lerpColor('teal', 'blue', p));
+    });
+    const hop = t > 6.3 ? Math.abs(Math.sin((t - 6.3) * 2.2)) * 18 * Math.max(0, 1 - (t - 6.3) / 1.8) : 0;
+    H.place(570 - 40 * S.seg(t, 6.2, 0.8, 'power2.inOut'), 1505 - hop, 0.95);
+    // price tag swings in and gets stamped
+    const g = S.seg(t, 4.7, 0.9, 'elastic.out(1,0.4)');
+    tag.style.opacity = S.seg(t, 4.7, 0.1) * (1 - S.seg(t, 6.7, 0.25));
+    tag.style.transform = `rotate(${(1 - g) * 18}deg)`;
+    const st = S.seg(t, 5.0, 0.35, 'back.out(3)');
+    stamp.style.opacity = S.seg(t, 5.0, 0.05) * (1 - S.seg(t, 6.7, 0.25));
+    stamp.style.transform = `rotate(-12deg) scale(${2.2 - 1.2 * st})`;
+    KIT.pop(own, t, 7.0);
+    // Biru: introduces himself, watches the bank build, cheers when the house is his
+    const look = t > 1.8 && t < 6.2;
+    const cheer = t > 7.05;
+    biru.set({ x: 215, y: 1590, s: 0.95,
+      armR: t < 1.6 ? [130, 25 + 20 * Math.sin(t * 13)] : cheer ? [160, 20 + 15 * Math.sin(t * 12)] : look ? [35, 95] : [10, 12],
+      armL: cheer ? [150, 20 + 15 * Math.sin(t * 12 + 1)] : [12, 20],
+      head: look ? -6 + 3 * Math.sin(t * 2) : 4, lean: look ? -3 : 0,
+      hop: cheer ? Math.abs(Math.sin((t - 7.05) * 7)) * 34 * Math.max(0, 1 - (t - 7.05) / 1.6) : 0,
+      blink: ARIS.blink(t, 1), mouth: cheer ? 1 : t < 1.6 ? 0.8 : 0.45, happy: cheer || t < 1.5 ? 1 : 0,
+      brow: t > 4.9 && t < 6.2 ? 0.7 : 0, nod: t > 5.0 && t < 5.6 ? 8 * Math.sin((t - 5) * 20) : 0 });
+  }, { loop: false });
+</script>
+</body>
+</html>

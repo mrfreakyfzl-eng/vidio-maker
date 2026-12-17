@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/aris.js"></script>
+<script src="media/rig/kit.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fbf1df}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#1f2a2a}
+.abs{position:absolute}
+#head{left:0;right:0;top:190px;text-align:center;font-size:84px;font-weight:900}
+#head b{color:#0f766e}
+.pill{position:absolute;padding:10px 30px;border-radius:50px;color:#fff;font-weight:800;font-size:44px;white-space:nowrap;
+  border:5px solid #1d1d1d;box-shadow:0 8px 0 #1d1d1d}
+#nB{background:#2f6fd6;left:180px;top:715px}
+#nM{background:#e2483d;left:645px;top:715px}
+#dream{left:300px;top:340px;width:480px;height:300px}
+#dream .txt{position:absolute;left:0;right:0;top:180px;text-align:center;font-size:40px;font-weight:800;color:#0f766e}
+.chip{position:absolute;top:600px;padding:12px 28px;border-radius:24px;font-weight:900;font-size:44px;border:5px solid #1d1d1d;background:#fff}
+#cB{left:110px;color:#2f6fd6}
+#cM{left:690px;color:#e2483d}
+#vs{left:480px;top:590px;width:120px;height:120px;border-radius:50%;background:#ffd23f;border:6px solid #1d1d1d;
+  font-size:52px;font-weight:900;text-align:center;line-height:106px;font-style:italic}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+  <div id="head" class="abs">Kenalan dulu, <b>yuk!</b></div>
+  <div id="dream" class="abs">
+    <svg width="480" height="300" viewBox="0 0 480 300">
+      <path d="M 90,200 Q 30,200 40,150 Q 10,100 70,80 Q 80,20 160,34 Q 210,-6 280,30 Q 360,10 390,70 Q 460,80 440,140 Q 470,200 400,206 Q 360,250 290,226 Q 230,262 170,228 Q 110,250 90,200 Z"
+            fill="#fff" stroke="#1d1d1d" stroke-width="6"/>
+      <circle cx="240" cy="276" r="12" fill="#fff" stroke="#1d1d1d" stroke-width="5"/>
+      <g id="mini"></g>
+    </svg>
+    <div class="txt">Rumah pertama</div>
+  </div>
+  <div id="nB" class="pill">Aris Biru</div>
+  <div id="nM" class="pill">Aris Merah</div>
+  <div id="cB" class="chip">MURABAHAH</div>
+  <div id="cM" class="chip">MMQ</div>
+  <div id="vs" class="abs">VS</div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id), root = S.root;
+  KIT.backdrop(root, { floorY: 1500 });
+  root.insertBefore(root.lastChild, root.firstChild); root.insertBefore(root.lastChild, root.firstChild);
+  const sv = KIT.svgLayer(root);
+  const mini = KIT.house($('mini'), 'small', ['yellow', 'green', 'wood', 'sky', 'orange', 'wood', 'blue']);
+  mini.place(240, 178, 0.34); mini.blocks.forEach(b => b.set(b.hx, b.hy));
+  // coin jar between the twins
+  const NS = KIT.NS, jar = document.createElementNS(NS, 'g'); sv.appendChild(jar);
+  jar.innerHTML = `
+    <rect x="-70" y="-150" width="140" height="150" rx="26" fill="#dff3f1" stroke="#1d1d1d" stroke-width="6" opacity=".95"/>
+    <rect id="fill" x="-62" y="-10" width="124" height="0" rx="18" fill="#f6b92b"/>
+    <rect x="-80" y="-172" width="160" height="28" rx="10" fill="#1fb8a6" stroke="#1d1d1d" stroke-width="6"/>
+    <rect x="-24" y="-166" width="48" height="10" rx="4" fill="#1d1d1d"/>
+    <text x="0" y="-60" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="34" fill="#0f766e">DP</text>`;
+  jar.setAttribute('transform', 'translate(540,1590)');
+  const fill = jar.querySelector('#fill');
+  const coins = [];
+  for (let i = 0; i < 6; i++) {
+    const c = document.createElementNS(NS, 'g');
+    c.innerHTML = '<circle r="26" fill="#f6b92b" stroke="#1d1d1d" stroke-width="5"/><text y="9" text-anchor="middle" font-family="Poppins" font-weight="900" font-size="22" fill="#7a5200">Rp</text>';
+    sv.appendChild(c); coins.push(c);
+  }
+  const biru = ARIS.create(sv, { color: 'blue' }), merah = ARIS.create(sv, { color: 'red' });
+  const head = $('head'), dream = $('dream'), nB = $('nB'), nM = $('nM'), cB = $('cB'), cM = $('cM'), vs = $('vs');
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = S.play(function render(t) {
+    KIT.pop(head, t, 0.1, 0.7);
+    // walk in from both sides, stop at 1.4 s
+    const w = S.seg(t, 0, 1.4, 'power1.out');
+    const walking = t < 1.4 ? 1 : 0;
+    const wb = walking ? ARIS.walk(t, 1.1) : {};
+    const wm = walking ? ARIS.walk(t + 0.27, 1.1) : {};
+    // wave after arriving
+    const waveB = t > 1.45 && t < 2.9 ? 1 : 0, waveM = t > 2.15 && t < 3.6 ? 1 : 0;
+    const turn = t > 4.85; // look at each other on "beda!"
+    biru.set(Object.assign({ x: -200 + 500 * w, y: 1590, s: 0.95 }, wb, {
+      armR: waveB ? [150, 30 + 25 * Math.sin(t * 14)] : (turn ? [70, 80] : (wb.armR || [8, 10])),
+      armL: wb.armL || [8, 10], head: (waveB ? 6 : 0) + (wb.head || 0),
+      blink: ARIS.blink(t, 1), mouth: waveB ? 0.9 : 0.45, happy: waveB && t > 1.8 ? 1 : 0,
+      flip: false, brow: turn ? 0.6 : 0 }));
+    merah.set(Object.assign({ x: 1280 - 500 * w, y: 1590, s: 0.95, flip: true }, wm, {
+      armR: waveM ? [150, 30 + 25 * Math.sin(t * 14 + 1)] : (turn ? [70, 80] : (wm.armR || [8, 10])),
+      armL: wm.armL || [8, 10], head: (waveM ? 6 : 0) + (wm.head || 0),
+      blink: ARIS.blink(t, 2), mouth: waveM ? 0.9 : 0.45, happy: waveM && t > 2.5 ? 1 : 0, brow: turn ? 0.6 : 0 }));
+    KIT.pop(nB, t, 1.5); KIT.pop(nM, t, 2.2);
+    nB.style.opacity *= t < 4.8 ? 1 : Math.max(0, 1 - (t - 4.8) / 0.25);
+    nM.style.opacity *= t < 4.8 ? 1 : Math.max(0, 1 - (t - 4.8) / 0.25);
+    // saving up: dream bubble and coins into the jar
+    KIT.pop(dream, t, 2.9, 0.5);
+    dream.style.opacity *= t < 4.8 ? 1 : Math.max(0, 1 - (t - 4.8) / 0.3);
+    coins.forEach((c, i) => {
+      const t0 = 3.0 + i * 0.28, k = t - t0;
+      if (k < 0 || k > 0.55) { c.setAttribute('opacity', 0); return; }
+      const y = 900 + k * k * 2600, x = 540 + (i % 2 ? 1 : -1) * (40 - k * 60);
+      c.setAttribute('opacity', 1); c.setAttribute('transform', `translate(${x},${Math.min(y, 1520)}) rotate(${k * 400})`);
+    });
+    fill.setAttribute('height', 110 * S.seg(t, 3.2, 1.8, 'power1.inOut'));
+    fill.setAttribute('y', -10 - 110 * S.seg(t, 3.2, 1.8, 'power1.inOut'));
+    // different choices
+    KIT.pop(cB, t, 4.9); KIT.pop(cM, t, 5.05);
+    const v = S.seg(t, 5.15, 0.6, 'elastic.out(1,0.5)');
+    vs.style.opacity = S.seg(t, 5.15, 0.1); vs.style.transform = `scale(${0.2 + 0.8 * v}) rotate(${(1 - v) * 90}deg)`;
+  }, { loop: false });
+</script>
+</body>
+</html>
