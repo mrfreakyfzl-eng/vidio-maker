@@ -1,0 +1,319 @@
+{
+ "project": "demo",
+ "title": "Demo: konten lebih cepat",
+ "version": 3,
+ "updated": "2026-12-17 02:21",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "duration": 21.067,
+ "style": "",
+ "music": {
+  "file": "draft pad",
+  "gain": -20,
+  "duck": true
+ },
+ "full": "media/demo/full-v003-a8281e8430.mp4",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Pembuka",
+   "type": "CARD",
+   "start": 0.0,
+   "end": 5.167,
+   "dur": 5.167,
+   "note": "Judul besar naik kata demi kata. Kata 'cepat' berwarna aksen.",
+   "visual": {
+    "kind": "card",
+    "text": "Bikin konten 7x lebih *cepat*",
+    "src": null,
+    "motion": null
+   },
+   "background": "colour #101014",
+   "vo": {
+    "text": "Mau bikin konten tujuh kali lebih cepat, tanpa tim besar?",
+    "at": 0.3,
+    "len": 4.38,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.05,
+     "gain": -8
+    },
+    {
+     "name": "pop",
+     "t": 0.9,
+     "gain": -10
+    }
+   ],
+   "vfx": [
+    {
+     "fx": "fade-in",
+     "t": 0.0,
+     "end": 0.4,
+     "amount": null,
+     "text": null
+    }
+   ],
+   "captions": true,
+   "thumb": "media/demo/s01-ef95ba520c82.jpg",
+   "clip": "media/demo/s01-ef95ba520c82.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s02",
+   "title": "Untuk siapa",
+   "type": "STACK",
+   "start": 5.167,
+   "end": 11.567,
+   "dur": 6.4,
+   "note": "Kanan: kata naik satu per satu: Pemilik bisnis / Kreator / Pemula. Kiri: baris transkrip menyala bergantian.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s02",
+    "motion": null
+   },
+   "background": "gelap #0f0f12, panel kiri #1b1b21",
+   "vo": {
+    "text": "Ini untuk pemilik bisnis, kreator, dan pemula yang ingin lebih banyak penjualan.",
+    "at": 5.467,
+    "len": 5.6,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "tick",
+     "t": 5.667,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 6.567,
+     "gain": -6
+    },
+    {
+     "name": "tick",
+     "t": 7.467,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "t": 8.267,
+     "gain": -9
+    }
+   ],
+   "vfx": [
+    {
+     "fx": "vignette",
+     "t": 5.167,
+     "end": 11.567,
+     "amount": 0.5,
+     "text": null
+    }
+   ],
+   "captions": true,
+   "thumb": "media/demo/s02-a0b950bc2bea.jpg",
+   "clip": "media/demo/s02-a0b950bc2bea.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s03",
+   "title": "Seminggu jadi sehari",
+   "type": "CARD",
+   "start": 11.567,
+   "end": 15.067,
+   "dur": 3.5,
+   "note": "Kartu biru: 1 minggu -> 1 hari, punch-in di detik 1.6.",
+   "visual": {
+    "kind": "card",
+    "text": "1 minggu → *1 hari*",
+    "src": null,
+    "motion": null
+   },
+   "background": "colour #3b5bdb",
+   "vo": {
+    "text": "Yang dulu seminggu, sekarang sehari.",
+    "at": 11.867,
+    "len": 2.83,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "riser",
+     "t": 11.567,
+     "gain": -14
+    },
+    {
+     "name": "impact",
+     "t": 13.167,
+     "gain": -6
+    }
+   ],
+   "vfx": [
+    {
+     "fx": "punch",
+     "t": 13.167,
+     "end": 13.667,
+     "amount": 1.08,
+     "text": null
+    },
+    {
+     "fx": "flash",
+     "t": 13.167,
+     "end": 13.247,
+     "amount": null,
+     "text": null
+    }
+   ],
+   "captions": true,
+   "thumb": "media/demo/s03-dfc02bdbcd79.jpg",
+   "clip": "media/demo/s03-dfc02bdbcd79.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s04",
+   "title": "Ruang kerja",
+   "type": "IMAGE",
+   "start": 15.067,
+   "end": 18.067,
+   "dur": 3.0,
+   "note": "Foto dengan gerak zoom pelan dan teks label di tengah.",
+   "visual": {
+    "kind": "image",
+    "text": null,
+    "src": "media/workspace.jpg",
+    "motion": "zoom-in"
+   },
+   "background": "",
+   "vo": {
+    "text": "Semua dari satu tempat.",
+    "at": 15.367,
+    "len": 1.92,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "swoosh",
+     "t": 15.167,
+     "gain": -10
+    }
+   ],
+   "vfx": [
+    {
+     "fx": "text",
+     "t": 15.467,
+     "end": 17.867,
+     "amount": null,
+     "text": "Semua di satu tempat"
+    },
+    {
+     "fx": "grain",
+     "t": 15.067,
+     "end": 18.067,
+     "amount": 10,
+     "text": null
+    }
+   ],
+   "captions": true,
+   "thumb": "media/demo/s04-f21b277c7ebb.jpg",
+   "clip": "media/demo/s04-f21b277c7ebb.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s05",
+   "title": "Penutup",
+   "type": "CARD",
+   "start": 18.067,
+   "end": 21.067,
+   "dur": 3.0,
+   "note": "Ajakan akhir.",
+   "visual": {
+    "kind": "card",
+    "text": "Mulai *hari ini*",
+    "src": null,
+    "motion": null
+   },
+   "background": "colour #101014",
+   "vo": {
+    "text": "Mulai hari ini.",
+    "at": 18.367,
+    "len": 1.34,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "ding",
+     "t": 18.667,
+     "gain": -12
+    }
+   ],
+   "vfx": [
+    {
+     "fx": "fade-out",
+     "t": 20.567,
+     "end": 21.067,
+     "amount": null,
+     "text": null
+    }
+   ],
+   "captions": true,
+   "thumb": "media/demo/s05-f5a5e798ec48.jpg",
+   "clip": "media/demo/s05-f5a5e798ec48.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  }
+ ],
+ "history": [
+  {
+   "v": 1,
+   "at": "2026-12-17 02:16:17",
+   "duration": 21.067,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05"
+   ],
+   "failed": [],
+   "note": "",
+   "audio_changed": true
+  },
+  {
+   "v": 2,
+   "at": "2026-12-17 02:17:10",
+   "duration": 21.067,
+   "changed": [
+    "s01",
+    "s03",
+    "s05"
+   ],
+   "failed": [],
+   "note": "fix highlight",
+   "audio_changed": false
+  },
+  {
+   "v": 3,
+   "at": "2026-12-17 02:17:15",
+   "duration": 21.067,
+   "changed": [
+    "s04"
+   ],
+   "failed": [],
+   "note": "edit teks s04 + sfx s02",
+   "audio_changed": true
+  }
+ ]
+}

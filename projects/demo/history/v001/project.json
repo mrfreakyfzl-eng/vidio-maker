@@ -1,0 +1,53 @@
+{
+ "title": "Demo: konten lebih cepat",
+ "width": 1920,
+ "height": 1080,
+ "fps": 30,
+ "style": "",
+ "tts": {"engine": "espeak", "voice": "id", "speed": 165},
+ "captions": {"on": true, "pos": "bottom", "words": 4, "size": 0.045},
+ "music": {"synth": "pad", "gain": -20, "duck": true},
+ "scenes": [
+  {
+   "id": "s01", "title": "Pembuka", "type": "CARD", "dur": "auto",
+   "note": "Judul besar naik kata demi kata. Kata 'cepat' berwarna aksen.",
+   "visual": {"kind": "card", "text": "Bikin konten 7x lebih *cepat*", "sub": "tanpa tim besar", "bg": "#101014", "accent": "#ff8a3d"},
+   "vo": {"text": "Mau bikin konten tujuh kali lebih cepat, tanpa tim besar?"},
+   "sfx": [{"name": "whoosh", "at": 0.05, "gain": -8}, {"name": "pop", "at": 0.9, "gain": -10}],
+   "vfx": [{"fx": "fade-in", "at": 0, "dur": 0.4}]
+  },
+  {
+   "id": "s02", "title": "Untuk siapa", "type": "STACK", "dur": "auto",
+   "note": "Kanan: kata naik satu per satu: Pemilik bisnis / Kreator / Pemula. Kiri: baris transkrip menyala bergantian.",
+   "background": "gelap #0f0f12, panel kiri #1b1b21",
+   "visual": {"kind": "html", "src": "scenes/s02"},
+   "vo": {"text": "Ini untuk pemilik bisnis, kreator, dan pemula yang ingin lebih banyak penjualan."},
+   "sfx": [{"name": "tick", "at": 0.5}, {"name": "tick", "at": 1.4}, {"name": "tick", "at": 2.3}],
+   "vfx": [{"fx": "vignette", "amount": 0.5}]
+  },
+  {
+   "id": "s03", "title": "Seminggu jadi sehari", "type": "CARD", "dur": 3.5,
+   "note": "Kartu biru: 1 minggu -> 1 hari, punch-in di detik 1.6.",
+   "visual": {"kind": "card", "text": "1 minggu → *1 hari*", "sub": "yang dulu lama, sekarang cepat", "bg": "#3b5bdb", "fg": "#ffffff", "accent": "#ffd23f", "size": 170},
+   "vo": {"text": "Yang dulu seminggu, sekarang sehari."},
+   "sfx": [{"name": "riser", "at": 0, "gain": -14}, {"name": "impact", "at": 1.6, "gain": -6}],
+   "vfx": [{"fx": "punch", "at": 1.6, "dur": 0.5, "amount": 1.08}, {"fx": "flash", "at": 1.6, "dur": 0.08}]
+  },
+  {
+   "id": "s04", "title": "Ruang kerja", "type": "IMAGE", "dur": 3.0,
+   "note": "Foto dengan gerak zoom pelan dan teks label di tengah.",
+   "visual": {"kind": "image", "src": "media/workspace.jpg", "motion": "zoom-in", "amount": 0.1},
+   "vo": {"text": "Semua dari satu tempat."},
+   "sfx": [{"name": "swoosh", "at": 0.1, "gain": -10}],
+   "vfx": [{"fx": "text", "text": "Satu tempat kerja", "at": 0.4, "dur": 2.4, "pos": "center", "size": 0.09}, {"fx": "grain", "amount": 10}]
+  },
+  {
+   "id": "s05", "title": "Penutup", "type": "CARD", "dur": 3.0,
+   "note": "Ajakan akhir.",
+   "visual": {"kind": "card", "text": "Mulai *hari ini*", "sub": "link di deskripsi", "bg": "#101014", "accent": "#ff8a3d"},
+   "vo": {"text": "Mulai hari ini."},
+   "sfx": [{"name": "ding", "at": 0.6, "gain": -12}],
+   "vfx": [{"fx": "fade-out", "at": 2.5, "dur": 0.5}]
+  }
+ ]
+}

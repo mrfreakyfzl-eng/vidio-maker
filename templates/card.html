@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width={{W}}, height={{H}}" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&display=swap" />
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+  :root { --bg: {{BG}}; --fg: {{FG}}; --accent: {{ACCENT}}; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: {{W}}px; height: {{H}}px; overflow: hidden; background: var(--bg); }
+  #root { position: relative; width: {{W}}px; height: {{H}}px; overflow: hidden; background: var(--bg);
+    font-family: 'Inter Tight', sans-serif; color: var(--fg); }
+  #wrap { position: absolute; left: 8%; right: 8%; top: 50%; transform: translateY(-50%); }
+  #title { font-weight: 800; letter-spacing: -0.035em; line-height: 1.0; }
+  #title span { display: inline-block; margin-right: 0.22em; will-change: transform; }
+  #title span.hl { color: var(--accent); }
+  #sub { font-weight: 500; opacity: 0.8; margin-top: 0.8em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="{{DUR}}" data-width="{{W}}" data-height="{{H}}">
+  <div id="wrap"><div id="title"></div><div id="sub"></div></div>
+</div>
+<script>
+  const S = STUDIO, D = {{DATA}};
+  const title = document.getElementById('title'), sub = document.getElementById('sub');
+  const u = S.u;
+  title.style.fontSize = (D.size || 150) * u + 'px';
+  sub.style.fontSize = 46 * u + 'px';
+  // text wrapped in *stars* (one word or several) gets the accent colour
+  const words = [];
+  D.title.split('*').forEach((part, i) => part.split(/\s+/).filter(Boolean)
+    .forEach(w => words.push({ w, hl: i % 2 === 1 })));
+  title.innerHTML = '';
+  const spans = words.map(({ w, hl }) => {
+    const s = document.createElement('span');
+    s.textContent = w;
+    if (hl) s.className = 'hl';
+    title.appendChild(s);
+    return s;
+  });
+  sub.textContent = D.sub || '';
+  window.__timelines["main"] = S.play(function render(t) {
+    spans.forEach((s, i) => {
+      const p = S.seg(t, 0.1 + i * 0.07, 0.55, 'expo.out');
+      s.style.transform = `translateY(${(1 - p) * 70 * u}px)`;
+      s.style.opacity = p;
+    });
+    const q = S.seg(t, 0.35 + words.length * 0.07, 0.6, 'power3.out');
+    sub.style.opacity = 0.8 * q;
+    sub.style.transform = `translateY(${(1 - q) * 24 * u}px)`;
+  }, { loop: false });
+</script>
+</body>
+</html>

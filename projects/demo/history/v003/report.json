@@ -1,0 +1,16 @@
+{
+ "v": 3,
+ "at": "2026-12-17 02:17:15",
+ "file": "out/demo-v003.mp4",
+ "duration": 21.067,
+ "quality": "draft",
+ "built": [
+  "s04"
+ ],
+ "failed": [],
+ "changed": [
+  "s04"
+ ],
+ "audio_changed": true,
+ "note": "edit teks s04 + sfx s02"
+}

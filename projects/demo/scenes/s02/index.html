@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&display=swap" />
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+  :root { --bg: #0f0f12; --fg: #f4f1ea; --accent: #ff8a3d; --dim: #6c6a73; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg);
+    font-family: 'Inter Tight', sans-serif; color: var(--fg); }
+  #label { position: absolute; left: 1040px; top: 250px; font: 500 40px 'Inter Tight'; color: var(--dim); }
+  .row { position: absolute; left: 1040px; font-weight: 800; font-size: 118px; letter-spacing: -0.04em; line-height: 1; }
+  .row b { color: var(--accent); font-weight: 800; }
+  #panel { position: absolute; left: 120px; top: 190px; width: 800px; height: 700px; border-radius: 36px;
+    background: #1b1b21; overflow: hidden; }
+  .bar { position: absolute; left: 60px; height: 34px; border-radius: 17px; background: #2c2c35; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1920" data-height="1080">
+  <div id="panel"></div>
+  <div id="label">Untuk siapa</div>
+  <div class="row" id="r0" style="top:330px">Pemilik <b>bisnis</b></div>
+  <div class="row" id="r1" style="top:480px">Kreator</div>
+  <div class="row" id="r2" style="top:630px">Pemula</div>
+</div>
+<script>
+  const S = STUDIO;
+  const rows = [0, 1, 2].map(i => document.getElementById('r' + i));
+  const label = document.getElementById('label'), panel = document.getElementById('panel');
+  // caption-like bars in the left panel, as in a transcript
+  const bars = [];
+  for (let i = 0; i < 9; i++) {
+    const b = document.createElement('div');
+    b.className = 'bar';
+    b.style.top = (70 + i * 66) + 'px';
+    b.style.width = (300 + ((i * 137) % 380)) + 'px';
+    panel.appendChild(b); bars.push(b);
+  }
+  window.__timelines["main"] = S.play(function render(t) {
+    const pl = S.seg(t, 0, 0.7, 'expo.out');
+    panel.style.transform = `translateX(${(1 - pl) * -120}px)`;
+    panel.style.opacity = pl;
+    bars.forEach((b, i) => {
+      const p = S.seg(t, 0.3 + i * 0.35, 0.5, 'power3.out');
+      b.style.opacity = 0.25 + 0.75 * p;
+      b.style.background = (t > 0.3 + i * 0.35 && t < 0.65 + (i + 1) * 0.35) ? '#ff8a3d' : '#2c2c35';
+    });
+    label.style.opacity = S.seg(t, 0.2, 0.5);
+    rows.forEach((r, i) => {
+      const p = S.seg(t, 0.5 + i * 0.9, 0.6, 'expo.out');
+      r.style.transform = `translateY(${(1 - p) * 80}px)`;
+      r.style.opacity = p;
+    });
+  }, { loop: false });
+</script>
+</body>
+</html>

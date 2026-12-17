@@ -1,0 +1,3 @@
+projects/*/build/
+projects/*/out/
+__pycache__/

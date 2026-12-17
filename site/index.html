@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video breakdown sheet</title>
+<meta name="claude:search" content="A video review sheet: a timestamped breakdown of every scene in a video, with a thumbnail and playable clip per scene, the voice-over, sound effects, background and visual effects listed by time, and a box under each scene to write directions for Claude. Dark editor look with an orange accent and a multi-track timeline. Also called a shot list, edit decision list or review sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111114;--panel:#1a1a1f;--panel2:#222229;--line:#2e2e37;--ink:#f3f0e9;--dim:#a19fa8;--acc:#ff8a3d;--vo:#7b9bff;--sfx:#ffd23f;--vfx:#ff6fae;--ok:#5fd39a;--err:#ff5c5c}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f2ee;--panel:#ffffff;--panel2:#ecebe7;--line:#dddbd5;--ink:#17161a;--dim:#5e5c66;--acc:#d9621a;--vo:#3d5fd9;--sfx:#a87a00;--vfx:#c2336f;--ok:#1d8a55;--err:#c62828}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Inter Tight',Inter,sans-serif;margin:0;line-height:1.05}
+h1{font-size:clamp(28px,4vw,44px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:24px;font-weight:800}
+h3{font-size:20px;font-weight:800}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--dim);font-size:14px}
+.meta b{color:var(--ink);font-weight:600}
+select,input,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+select,input{min-height:44px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1a0d02}
+.btn:disabled{opacity:.5;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:20px;padding-block:22px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.player{background:#000;border-radius:16px;overflow:hidden;aspect-ratio:16/9;display:grid}
+.player video{width:100%;height:100%;display:block}
+.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.big{font:800 52px/1 'Inter Tight',sans-serif;color:var(--acc)}
+.steps{margin:0;padding-left:20px;color:var(--dim);font-size:15px}
+.steps li{margin-bottom:6px}.steps b{color:var(--ink)}
+.copy{display:flex;gap:8px;align-items:stretch}
+.copy code{flex:1;background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:14px;border:1px solid var(--line)}
+.hist{list-style:none;margin:0;padding:0;font-size:14px;color:var(--dim);max-height:180px;overflow:auto}
+.hist li{padding:6px 0;border-top:1px solid var(--line)}.hist b{color:var(--ink)}
+/* timeline */
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 16px 12px;margin-bottom:28px}
+.tlhead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px}
+.tlhead p{margin:0;color:var(--dim);font-size:14px}
+.lanes{display:grid;grid-template-columns:64px minmax(0,1fr);row-gap:6px;font-size:13px}
+.lab{color:var(--dim);align-self:center}
+.lane{position:relative;height:30px;background:var(--panel2);border-radius:6px;cursor:crosshair;overflow:hidden}
+.lane.scn{height:40px}
+.blk{position:absolute;top:0;bottom:0;border-right:2px solid var(--panel);padding:4px 6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-weight:600;color:#fff;font-size:12px}
+.bar{position:absolute;top:7px;height:16px;border-radius:4px;opacity:.9}
+.dot{position:absolute;top:7px;width:4px;height:16px;border-radius:2px;background:var(--sfx);transform:translateX(-2px)}
+.pin{position:absolute;top:3px;width:12px;height:24px;transform:translateX(-6px);border-radius:3px;background:var(--acc);border:2px solid var(--panel)}
+.pin.done{background:var(--ok)}
+.ruler{position:relative;height:18px;color:var(--dim);font-size:11px}
+.ruler span{position:absolute;transform:translateX(-50%)}
+.head{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none;left:0}
+/* scenes */
+.scene{display:grid;grid-template-columns:86px minmax(0,300px) minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid var(--line)}
+@media(max-width:860px){.scene{grid-template-columns:minmax(0,1fr)}}
+.time{font:600 15px/1.3 Inter;color:var(--dim)}.time b{display:block;color:var(--ink);font-size:20px}
+.thumb{position:relative;border-radius:12px;overflow:hidden;background:#000;aspect-ratio:16/9;border:0;padding:0;width:100%}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .play{position:absolute;inset:auto 10px 10px auto;background:rgba(0,0,0,.7);color:#fff;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:600}
+.ttl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:6px}
+.ttl h3{color:var(--acc)}
+.chip{font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--panel2);color:var(--dim);border:1px solid var(--line)}
+.chip.err{color:var(--err);border-color:var(--err)}
+.desc{color:var(--ink);margin:0 0 6px}
+.say{color:var(--dim);margin:0 0 12px}.say b{color:var(--vo)}
+.tracks{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0 0 12px}
+.tracks dt{color:var(--dim)}.tracks dd{margin:0}
+.k{display:inline-block;margin:0 6px 4px 0;padding:1px 8px;border-radius:6px;background:var(--panel2);font-size:13px}
+.k i{font-style:normal;color:var(--dim)}
+.mini{margin-bottom:14px}
+.warn{color:var(--err);font-size:14px;margin:0 0 10px}
+.dir{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.dir label.cap{display:block;font-size:13px;font-weight:600;color:var(--acc);margin-bottom:6px}
+.dir textarea{width:100%;min-height:88px;resize:vertical;line-height:1.45}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.row input{width:110px}
+.saved{font-size:13px;color:var(--ok)}
+.notes{list-style:none;margin:10px 0 0;padding:0}
+.notes li{border-top:1px solid var(--line);padding:10px 0;font-size:15px}
+.notes .nh{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--dim);align-items:center}
+.notes .nt{margin:4px 0 0;white-space:pre-wrap}
+.notes .rep{margin:6px 0 0;color:var(--ok);font-size:14px;white-space:pre-wrap}
+.notes .done .nt{color:var(--dim)}
+.lnk{background:none;border:0;color:var(--dim);text-decoration:underline;min-height:32px;padding:0 4px}
+.status{padding:8px 0;color:var(--dim);font-size:14px}
+footer{color:var(--dim);font-size:13px;padding:30px 0 50px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div><h1 id="title">Video breakdown sheet</h1>
+  <div class="meta" id="meta">Memuat…</div></div>
+  <label><span class="lab" style="display:block;font-size:13px">Proyek</span><select id="proj" aria-label="Proyek"></select></label>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="player"><video id="full" controls preload="metadata" playsinline></video></div>
+    <aside class="side">
+      <div><div class="big" id="open">–</div><div style="color:var(--dim)">catatan terbuka</div></div>
+      <ol class="steps">
+        <li><b>Tonton</b> video atau klip tiap adegan.</li>
+        <li><b>Klik timeline</b> di detik mana pun untuk menaruh catatan di waktu itu, atau tulis di kotak <b>Arahan kamu</b> di bawah adegan.</li>
+        <li>Pilih bagiannya (voice over, SFX, latar, efek…), simpan.</li>
+        <li>Kirim kalimat ini ke Claude:</li>
+      </ol>
+      <div class="copy"><code id="prompt">Kerjakan catatan sheet untuk proyek demo</code><button class="btn" id="cp">Salin</button></div>
+      <div><h3 style="font-size:16px;margin-bottom:6px">Versi</h3><ul class="hist" id="hist"></ul></div>
+    </aside>
+  </section>
+
+  <section class="tl" aria-label="Timeline">
+    <div class="tlhead"><h2>Timeline</h2><p>Klik di mana saja untuk memutar dari detik itu dan menulis catatan di waktu tersebut.</p></div>
+    <div class="lanes" id="lanes"></div>
+    <div class="dir" id="gnote" style="margin-top:14px">
+      <label class="cap" for="g-text">Catatan di <span id="g-at">0:00.0</span></label>
+      <textarea id="g-text" placeholder="Contoh: di detik ini ganti SFX jadi lebih pelan, dan tambah teks 'GRATIS'."></textarea>
+      <div class="row">
+        <input id="g-t" aria-label="Waktu (m:dd.d)" value="0:00.0">
+        <select id="g-track" aria-label="Bagian"></select>
+        <button class="btn pri" id="g-save">Simpan catatan</button>
+        <span class="saved" id="g-ok"></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="scenes" aria-label="Adegan"></section>
+  <div class="status" id="dbstate"></div>
+</main>
+<footer class="wrap">Catatanmu tersimpan di sheet ini dan bisa dibaca Claude. Gambar dan klip dibuat dari render terakhir.</footer>
+
+<script>
+{
+const TRACKS=[['general','Umum'],['visual','Visual'],['vo','Voice over'],['sfx','SFX'],['background','Latar'],['vfx','Efek visual'],['text','Teks / caption'],['music','Musik'],['timing','Durasi / urutan']];
+const TL=Object.fromEntries(TRACKS);
+const COL={CARD:'#3b5bdb',STACK:'#c2410c',IMAGE:'#0f766e',VIDEO:'#7e22ce',HTML:'#b45309',COLOR:'#52525b'};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tc=s=>{s=Math.max(0,+s||0);const m=Math.floor(s/60);return m+':'+(s-m*60).toFixed(1).padStart(4,'0')};
+const pt=v=>{v=String(v).trim().replace(',','.');if(!v)return NaN;const p=v.split(':');return p.length>1?(+p[0])*60+(+p[1]):+v};
+const opts=sel=>TRACKS.map(([k,l])=>`<option value="${k}"${k===sel?' selected':''}>${l}</option>`).join('');
+let D=null,db=null,notes=[],unsub=null,P=null;
+const hot=window.claude?.hot,drafts={};
+document.addEventListener('input',e=>{const el=e.target;if(el.id&&/^(d-|t-|k-|g-)/.test(el.id)){drafts[el.id]=el.value;hot?.snapshot(()=>({drafts}))}},true);
+document.addEventListener('change',e=>{const el=e.target;if(el.id&&/^(k-|g-track)/.test(el.id)){drafts[el.id]=el.value;hot?.snapshot(()=>({drafts}))}},true);
+function restore(){for(const[k,v]of Object.entries(drafts)){const el=$(k);if(el&&v!=null)el.value=v}}
+
+$('g-track').innerHTML=opts('general');
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').textContent);$('cp').textContent='Tersalin'}catch(e){$('cp').textContent='Salin manual'}setTimeout(()=>$('cp').textContent='Salin',1500)};
+
+async function boot(){
+  let list=[];
+  try{list=await (await fetch('data/projects.json')).json()}catch(e){}
+  if(!list.length){$('meta').textContent='Belum ada proyek. Minta Claude merender satu.';return}
+  $('proj').innerHTML=list.map(p=>`<option value="${esc(p.id)}">${esc(p.title)} · v${esc(p.version)}</option>`).join('');
+  const want=location.hash.slice(1);
+  await load(list.some(p=>p.id===want)?want:list[0].id);
+  $('proj').onchange=e=>{location.hash=e.target.value};
+  addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h&&h!==P)load(h)});
+  initDb();
+}
+
+async function load(id){
+  P=id;$('proj').value=id;
+  try{D=await (await fetch('data/'+encodeURIComponent(id)+'.json')).json()}catch(e){$('meta').textContent='Data proyek tidak bisa dimuat.';return}
+  $('title').textContent=D.title;
+  $('meta').innerHTML=`<span>Versi <b>v${esc(String(D.version).padStart(3,'0'))}</b></span><span>Durasi <b>${tc(D.duration)}</b></span><span><b>${esc(D.width)}×${esc(D.height)}</b> ${esc(D.fps)} fps</span><span>${esc(D.scenes.length)} adegan</span><span>Diperbarui ${esc(D.updated)}</span>`;
+  $('prompt').textContent='Kerjakan catatan sheet untuk proyek '+D.project;
+  $('full').src=D.full;
+  $('hist').innerHTML=D.history.slice().reverse().map(h=>`<li><b>v${esc(String(h.v).padStart(3,'0'))}</b> · ${esc(h.at)} · ${h.changed&&h.changed.length?'berubah: '+esc(h.changed.join(', ')):(h.audio_changed?'audio saja':'tanpa perubahan')}${h.failed&&h.failed.length?' · <span style="color:var(--err)">gagal: '+esc(h.failed.join(', '))+'</span>':''}${h.note?'<br>'+esc(h.note):''}</li>`).join('');
+  renderScenes();renderLanes();restore();
+  if(db)sub();
+}
+
+function pos(t){return (100*t/D.duration).toFixed(3)+'%'}
+function lanesHTML(a,b,local){
+  const L=b-a,p=t=>(100*(t-a)/L).toFixed(3)+'%',w=(x,y)=>(100*(Math.min(y,b)-Math.max(x,a))/L).toFixed(3)+'%';
+  const sc=D.scenes.filter(s=>s.end>a&&s.start<b);
+  const step=[0.5,1,2,5,10,15,30,60,120].find(x=>L/x<=(innerWidth<640?5:12))||300,ticks=[];
+  const lf=t=>step>=1?Math.floor(t/60)+':'+String(Math.round(t%60)).padStart(2,'0'):tc(t);
+  for(let t=Math.ceil(a/step)*step;t<=b+1e-6;t+=step)ticks.push(t);
+  const row=(lab,inner,cls='')=>`<div class="lab">${lab}</div><div class="lane ${cls}" data-a="${a}" data-b="${b}">${inner}<div class="head"></div></div>`;
+  return `<div></div><div class="ruler">${ticks.map(t=>`<span style="left:${p(t)}">${lf(t)}</span>`).join('')}</div>`+
+   (local?'':row('Adegan',sc.map(s=>`<div class="blk" style="left:${p(Math.max(s.start,a))};width:${w(s.start,s.end)};background:${COL[s.type]||'#52525b'}" title="${esc(s.title)}">${esc(s.title)}</div>`).join(''),'scn'))+
+   row('VO',sc.filter(s=>s.vo.len).map(s=>`<div class="bar" style="left:${p(Math.max(s.vo.at,a))};width:${w(s.vo.at,s.vo.at+s.vo.len)};background:var(--vo)" title="${esc(s.vo.text)}"></div>`).join(''))+
+   row('SFX',sc.flatMap(s=>s.sfx).filter(x=>x.t>=a&&x.t<=b).map(x=>`<div class="dot" style="left:${p(x.t)}" title="${esc(x.name)} @ ${tc(x.t)}"></div>`).join(''))+
+   row('Efek',sc.flatMap(s=>s.vfx).filter(x=>x.end>a&&x.t<b).map(x=>`<div class="bar" style="left:${p(Math.max(x.t,a))};width:max(4px,${w(x.t,x.end)});background:var(--vfx);opacity:.75" title="${esc(x.fx)} ${tc(x.t)}–${tc(x.end)}"></div>`).join(''))+
+   row('Catatan',`<div class="pins" data-a="${a}" data-b="${b}"></div>`);
+}
+function renderLanes(){$('lanes').innerHTML=lanesHTML(0,D.duration,false);drawPins()}
+
+function trackRow(label,items){return items?`<dt>${label}</dt><dd>${items}</dd>`:''}
+function renderScenes(){
+  $('scenes').innerHTML=`<h2 style="margin-bottom:6px">Adegan</h2>`+D.scenes.map(s=>{
+    const v=s.visual||{};
+    const vis=[v.kind&&`<span class="k">${esc(v.kind)}</span>`,v.text&&esc(v.text),v.src&&`<span class="k"><i>file</i> ${esc(v.src)}</span>`,v.motion&&`<span class="k"><i>gerak</i> ${esc(v.motion)}</span>`].filter(Boolean).join(' ');
+    const sfx=s.sfx.map(x=>`<span class="k">${esc(x.name)} <i>${tc(x.t)} · ${esc(x.gain)} dB</i></span>`).join('');
+    const vfx=s.vfx.map(x=>`<span class="k">${esc(x.fx)}${x.text?' “'+esc(x.text)+'”':''} <i>${tc(x.t)}–${tc(x.end)}</i></span>`).join('');
+    return `<article class="scene" id="sc-${esc(s.id)}">
+      <div class="time"><b>${tc(s.start)}</b>sampai ${tc(s.end)}<br><span style="font-size:13px">${s.dur.toFixed(1)} dtk · ${esc(s.id)}</span></div>
+      <div><button class="thumb" data-clip="${esc(s.clip)}" aria-label="Putar adegan ${esc(s.title)}"><img src="${esc(s.thumb)}" alt="" loading="lazy"><span class="play">▶ Putar</span></button></div>
+      <div>
+        <div class="ttl"><h3>${esc(s.title)}</h3><span class="chip">${esc(s.type)}</span>${s.status==='error'?'<span class="chip err">gagal render</span>':''}</div>
+        ${s.note?`<p class="desc">${esc(s.note)}</p>`:''}
+        ${s.vo.text?`<p class="say"><b>Kamu bilang</b> · ${esc(s.vo.text)} <span style="font-size:13px">(${esc(s.vo.source)}, ${s.vo.len} dtk)</span></p>`:''}
+        ${s.error&&s.error.length?`<p class="warn">Error: ${esc(s.error[0])}</p>`:''}
+        ${(s.warnings||[]).map(w=>`<p class="warn">${esc(w)}</p>`).join('')}
+        <dl class="tracks">${trackRow('Visual',vis)}${trackRow('Latar',esc(s.background))}${trackRow('SFX',sfx||'<span style="color:var(--dim)">–</span>')}${trackRow('Efek visual',vfx||'<span style="color:var(--dim)">–</span>')}${trackRow('Caption',s.captions?'aktif':'mati')}${trackRow('Musik',esc(D.music.file?D.music.file+' · '+D.music.gain+' dB'+(D.music.duck?' · turun saat VO':''):'–'))}</dl>
+        <div class="mini lanes">${lanesHTML(s.start,s.end,true)}</div>
+        <div class="dir">
+          <label class="cap" for="d-${esc(s.id)}">Arahan kamu</label>
+          <textarea id="d-${esc(s.id)}" placeholder="Apa yang harus diubah di adegan ini? Contoh: voice over lebih semangat, SFX pop di detik ${tc(s.start+1)}, latar jadi hijau."></textarea>
+          <div class="row">
+            <input id="t-${esc(s.id)}" aria-label="Waktu catatan" value="${tc(s.start)}">
+            <select id="k-${esc(s.id)}" aria-label="Bagian">${opts('general')}</select>
+            <button class="btn pri" data-save="${esc(s.id)}">Simpan</button>
+            <span class="saved" id="ok-${esc(s.id)}"></span>
+          </div>
+          <ul class="notes" id="n-${esc(s.id)}"></ul>
+        </div>
+      </div></article>`}).join('');
+}
+
+/* clicks: lanes seek + set time, thumbs play clip, save buttons, note actions */
+document.addEventListener('click',e=>{
+  const lane=e.target.closest('.lane');
+  if(lane){
+    const r=lane.getBoundingClientRect(),a=+lane.dataset.a,b=+lane.dataset.b;
+    const t=Math.round((a+(b-a)*(e.clientX-r.left)/r.width)*10)/10;
+    const v=$('full');try{v.currentTime=t}catch(_){}
+    const s=D.scenes.find(x=>t>=x.start&&t<x.end)||D.scenes[D.scenes.length-1];
+    const inScene=lane.closest('.scene');
+    if(inScene){$('t-'+s.id).value=tc(t);$('d-'+s.id).focus()}
+    else{$('g-t').value=tc(t);$('g-at').textContent=tc(t)+' · '+s.title;$('g-text').focus({preventScroll:true})}
+    return;
+  }
+  const th=e.target.closest('.thumb');
+  if(th&&!th.querySelector('video')){th.innerHTML=`<video src="${esc(th.dataset.clip)}" controls autoplay playsinline></video>`;return}
+  const sv=e.target.closest('[data-save]');
+  if(sv){const id=sv.dataset.save;save(id,$('d-'+id),$('t-'+id),$('k-'+id),$('ok-'+id),sv);return}
+  const act=e.target.closest('[data-act]');
+  if(act)noteAct(act.dataset.act,act.dataset.id,act);
+});
+$('g-save').onclick=()=>save(null,$('g-text'),$('g-t'),$('g-track'),$('g-ok'),$('g-save'));
+$('g-t').addEventListener('change',()=>{$('g-at').textContent=$('g-t').value});
+
+async function save(sid,ta,ti,tk,ok,btn){
+  const text=ta.value.trim();
+  if(!text){ok.textContent='Tulis arahannya dulu';ok.style.color='var(--err)';return}
+  let t=pt(ti.value);
+  if(isNaN(t)){ok.textContent='Waktu tidak valid (contoh 0:12.5)';ok.style.color='var(--err)';return}
+  t=Math.min(Math.max(0,t),D.duration);
+  const scene=sid||(D.scenes.find(x=>t>=x.start&&t<x.end)||D.scenes[D.scenes.length-1]).id;
+  if(!db){ok.textContent='Penyimpanan belum tersedia';ok.style.color='var(--err)';return}
+  btn.disabled=true;ok.style.color='';ok.textContent='Menyimpan…';
+  try{
+    await db.collection('notes').add({project:P,scene,t,track:tk.value,text,done:false,reply:'',version:D.version,created:new Date().toLocaleString('sv-SE').slice(0,16)});
+    ta.value='';drafts[ta.id]='';hot?.snapshot(()=>({drafts}));ok.textContent='Tersimpan';setTimeout(()=>{if(ok.textContent==='Tersimpan')ok.textContent=''},2500);
+  }catch(err){
+    ok.style.color='var(--err)';
+    ok.textContent=err&&err.code==='invalid_argument'?'Kamu hanya bisa melihat sheet ini':'Gagal menyimpan, coba lagi';
+  }finally{btn.disabled=false}
+}
+
+async function noteAct(act,id,el){
+  const ref=db.collection('notes').doc(id);const n=notes.find(x=>x.id===id);if(!n)return;
+  try{
+    if(act==='del'){if(el.dataset.sure){await ref.delete()}else{el.dataset.sure=1;el.textContent='Yakin hapus?';setTimeout(()=>{delete el.dataset.sure;el.textContent='Hapus'},3000)}}
+    if(act==='edit'){const li=el.closest('li');li.querySelector('.nt').outerHTML=`<textarea class="et" style="width:100%;min-height:70px;margin-top:6px">${esc(n.text)}</textarea><div class="row"><button class="btn pri" data-act="put" data-id="${esc(id)}">Simpan perubahan</button></div>`;el.remove()}
+    if(act==='put'){const v=el.closest('li').querySelector('.et').value.trim();if(v){el.disabled=true;await ref.update({text:v,done:false})}}
+    if(act==='reopen')await ref.update({done:false});
+  }catch(err){el.textContent='Gagal'}
+}
+
+function drawNotes(){
+  const open=notes.filter(n=>!n.done).length;$('open').textContent=open;
+  D.scenes.forEach(s=>{
+    const ul=$('n-'+s.id);if(!ul)return;
+    if(ul.querySelector('.et'))return; /* don't rebuild while editing */
+    const mine=notes.filter(n=>n.scene===s.id).sort((a,b)=>a.t-b.t);
+    ul.innerHTML=mine.map(n=>`<li class="${n.done?'done':''}"><div class="nh"><span class="chip">${esc(TL[n.track]||n.track)}</span><span>${tc(n.t)}</span><span>${n.done?'✓ selesai':'terbuka'}</span><span>${esc(n.created||'')}</span>
+      ${n.done?`<button class="lnk" data-act="reopen" data-id="${esc(n.id)}">Buka lagi</button>`:`<button class="lnk" data-act="edit" data-id="${esc(n.id)}">Ubah</button>`}<button class="lnk" data-act="del" data-id="${esc(n.id)}">Hapus</button></div>
+      <p class="nt">${esc(n.text)}</p>${n.reply?`<p class="rep">Claude: ${esc(n.reply)}</p>`:''}</li>`).join('');
+  });
+  drawPins();
+}
+function drawPins(){
+  document.querySelectorAll('.pins').forEach(el=>{
+    const a=+el.dataset.a,b=+el.dataset.b;
+    el.innerHTML=notes.filter(n=>n.t>=a&&n.t<=b).map(n=>`<div class="pin ${n.done?'done':''}" style="left:${(100*(n.t-a)/(b-a)).toFixed(3)}%" title="${esc(tc(n.t)+' · '+(TL[n.track]||n.track)+': '+n.text)}"></div>`).join('');
+  });
+}
+
+/* playhead */
+$('full').addEventListener('timeupdate',()=>{
+  const t=$('full').currentTime;
+  document.querySelectorAll('.lane').forEach(l=>{const a=+l.dataset.a,b=+l.dataset.b,h=l.querySelector('.head');if(!h)return;
+    if(t>=a&&t<=b){h.style.display='block';h.style.left=(100*(t-a)/(b-a))+'%'}else h.style.display='none'});
+});
+
+function sub(){
+  if(unsub)unsub();
+  const timer=setTimeout(()=>{$('dbstate').textContent='Catatan belum bisa dimuat. Coba buka lagi nanti.'},10000);
+  unsub=db.collection('notes').where('project','==',P).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){clearTimeout(timer);$('dbstate').textContent=''}
+    notes=snap.docs.map(d=>({id:d.id,...d.data()}));drawNotes();
+  },err=>{clearTimeout(timer);$('dbstate').textContent='Catatan tidak tersedia di tampilan ini.'});
+}
+async function initDb(){
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(!db){$('dbstate').textContent='Menyimpan catatan butuh login ke claude.ai. Kamu masih bisa menonton dan membaca sheet ini.';return}
+  sub();
+}
+if(hot?.ready)hot.ready(d=>{Object.assign(drafts,d?.drafts||{});boot()});else{Object.assign(drafts,hot?.data?.drafts||{});boot()}
+}
+</script>
+</body>
+</html>

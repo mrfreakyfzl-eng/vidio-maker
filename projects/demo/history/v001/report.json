@@ -1,0 +1,24 @@
+{
+ "v": 1,
+ "at": "2026-12-17 02:16:17",
+ "file": "out/demo-v001.mp4",
+ "duration": 21.067,
+ "quality": "draft",
+ "built": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05"
+ ],
+ "audio_changed": true,
+ "note": ""
+}
