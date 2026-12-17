@@ -9,7 +9,7 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
 ## Tools
 - `python3 studio.py status <p>`: the timeline with absolute times. Run it before you edit.
 - `python3 studio.py render <p> --note "<what changed>"`: build. `--only s03` to build
-  only some scenes, `--force s03` to ignore the cache, `--quality high` for the final.
+  only some scenes, `--force s03` to ignore the cache, `--quality high` for the final (HyperFrames delivery, x264 slow CRF 14, audio 256k).
 - `python3 studio.py preview <p> <id>` and `stills <p> <id>`: check one scene. Look at
   stills (Read the jpg) before saying a change is right.
 - `python3 studio.py history <p>` / `restore <p> v004`: go back to any version.

@@ -1,8 +1,8 @@
 {
  "project": "aris-akad",
  "title": "Kenalan Akad Syariah bareng Aris",
- "version": 14,
- "updated": "2026-12-17 03:53",
+ "version": 15,
+ "updated": "2026-12-17 04:00",
  "width": 1080,
  "height": 1920,
  "fps": 30,
@@ -13,7 +13,7 @@
   "gain": -21,
   "duck": true
  },
- "full": "media/aris-akad/full-v014-3494b547e7.mp4",
+ "full": "media/aris-akad/full-v015-9c45b2a7ed.mp4",
  "scenes": [
   {
    "id": "s01",
@@ -36,16 +36,16 @@
      {
       "text": "Pengin cicilan rumah yang bikin hati tenang?",
       "t": 0.25,
-      "len": 1.9
+      "len": 1.56
      },
      {
       "text": "Ada caranya, lho!",
       "t": 3.0,
-      "len": 1.15
+      "len": 1.24
      }
     ],
     "at": 0.25,
-    "len": 3.9,
+    "len": 3.99,
     "source": "draft voice"
    },
    "sfx": [
@@ -82,8 +82,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s01-682403f0c7f6.jpg",
-   "clip": "media/aris-akad/s01-682403f0c7f6.mp4",
+   "thumb": "media/aris-akad/s01-92530202ff6c.jpg",
+   "clip": "media/aris-akad/s01-92530202ff6c.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -104,16 +104,16 @@
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
    "vo": {
-    "text": "Halo, aku Aris! Yuk, kenalan sama akad syariah dalam satu menit!",
+    "text": "Halo, aku Aris. Yuk kenalan sama akad syariah dalam satu menit!",
     "lines": [
      {
-      "text": "Halo, aku Aris! Yuk, kenalan sama akad syariah dalam satu menit!",
+      "text": "Halo, aku Aris. Yuk kenalan sama akad syariah dalam satu menit!",
       "t": 5.3,
-      "len": 3.85
+      "len": 3.96
      }
     ],
     "at": 5.3,
-    "len": 3.85,
+    "len": 3.96,
     "source": "draft voice"
    },
    "sfx": [
@@ -155,8 +155,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s02-749483aab834.jpg",
-   "clip": "media/aris-akad/s02-749483aab834.mp4",
+   "thumb": "media/aris-akad/s02-5eda1c3a5492.jpg",
+   "clip": "media/aris-akad/s02-5eda1c3a5492.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -177,16 +177,16 @@
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
    "vo": {
-    "text": "Akad itu, kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal!",
+    "text": "Akad itu kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal.",
     "lines": [
      {
-      "text": "Akad itu, kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal!",
+      "text": "Akad itu kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal.",
       "t": 10.3,
-      "len": 7.23
+      "len": 7.75
      }
     ],
     "at": 10.3,
-    "len": 7.23,
+    "len": 7.75,
     "source": "draft voice"
    },
    "sfx": [
@@ -223,8 +223,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s03-55e7ff2afd99.jpg",
-   "clip": "media/aris-akad/s03-55e7ff2afd99.mp4",
+   "thumb": "media/aris-akad/s03-a3c1336c81ca.jpg",
+   "clip": "media/aris-akad/s03-a3c1336c81ca.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -250,21 +250,21 @@
      {
       "text": "Ada murabahah, akad jual beli, harga disepakati di awal.",
       "t": 18.9,
-      "len": 3.22
+      "len": 3.44
      },
      {
       "text": "Musyarakah mutanaqisah, patungan, porsi bank berkurang bertahap.",
       "t": 24.1,
-      "len": 3.27
+      "len": 3.43
      },
      {
       "text": "Dan ijarah, akad sewa, biayanya sesuai kesepakatan akad.",
       "t": 29.0,
-      "len": 3.24
+      "len": 3.37
      }
     ],
     "at": 18.9,
-    "len": 13.34,
+    "len": 13.47,
     "source": "draft voice"
    },
    "sfx": [
@@ -341,8 +341,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s04-044987c949fa.jpg",
-   "clip": "media/aris-akad/s04-044987c949fa.mp4",
+   "thumb": "media/aris-akad/s04-57931a16ae4e.jpg",
+   "clip": "media/aris-akad/s04-57931a16ae4e.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -363,16 +363,16 @@
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
    "vo": {
-    "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas! Nggak ikut naik, walau suku bunga naik.",
+    "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas. Nggak ikut naik walau suku bunga naik.",
     "lines": [
      {
-      "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas! Nggak ikut naik, walau suku bunga naik.",
+      "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas. Nggak ikut naik walau suku bunga naik.",
       "t": 34.3,
-      "len": 5.12
+      "len": 5.61
      }
     ],
     "at": 34.3,
-    "len": 5.12,
+    "len": 5.61,
     "source": "draft voice"
    },
    "sfx": [
@@ -394,8 +394,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s05-ba7d94167b1b.jpg",
-   "clip": "media/aris-akad/s05-ba7d94167b1b.mp4",
+   "thumb": "media/aris-akad/s05-a4f90b99a70f.jpg",
+   "clip": "media/aris-akad/s05-a4f90b99a70f.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -416,16 +416,16 @@
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
    "vo": {
-    "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta, di Bekasi dan Bogor, segera dilelang!",
+    "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta di Bekasi dan Bogor, segera dilelang!",
     "lines": [
      {
-      "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta, di Bekasi dan Bogor, segera dilelang!",
+      "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta di Bekasi dan Bogor, segera dilelang!",
       "t": 43.3,
-      "len": 5.79
+      "len": 6.33
      }
     ],
     "at": 43.3,
-    "len": 5.79,
+    "len": 6.33,
     "source": "draft voice"
    },
    "sfx": [
@@ -495,8 +495,8 @@
     }
    ],
    "captions": true,
-   "thumb": "media/aris-akad/s06-755ac2ea8afc.jpg",
-   "clip": "media/aris-akad/s06-755ac2ea8afc.mp4",
+   "thumb": "media/aris-akad/s06-c60d59d727ed.jpg",
+   "clip": "media/aris-akad/s06-c60d59d727ed.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -517,16 +517,16 @@
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
    "vo": {
-    "text": "Yuk, konsultasi dulu! Kirim DM untuk detail dan lokasinya!",
+    "text": "Yuk, konsultasi dulu. Kirim DM untuk detail dan lokasinya!",
     "lines": [
      {
-      "text": "Yuk, konsultasi dulu! Kirim DM untuk detail dan lokasinya!",
+      "text": "Yuk, konsultasi dulu. Kirim DM untuk detail dan lokasinya!",
       "t": 54.3,
-      "len": 3.08
+      "len": 4.0
      }
     ],
     "at": 54.3,
-    "len": 3.08,
+    "len": 4.0,
     "source": "draft voice"
    },
    "sfx": [
@@ -568,8 +568,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s07-82a0650fc91d.jpg",
-   "clip": "media/aris-akad/s07-82a0650fc91d.mp4",
+   "thumb": "media/aris-akad/s07-8d0bac684fab.jpg",
+   "clip": "media/aris-akad/s07-8d0bac684fab.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -767,6 +767,23 @@
    "failed": [],
    "note": "Kembali ke v012 atas permintaan (nama akun Instagram tampil lagi)",
    "audio_changed": false
+  },
+  {
+   "v": 15,
+   "at": "2026-12-17 04:00:10",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "failed": [],
+   "note": "v006 dirender ulang kualitas tinggi (delivery, x264 slow CRF 14, audio 256k)",
+   "audio_changed": true
   }
  ]
 }

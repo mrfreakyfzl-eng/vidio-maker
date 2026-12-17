@@ -46,27 +46,12 @@
    "vo": {
     "lines": [
      {
-      "at": 0.25,
-      "parts": [
-       {
-        "text": "Pengin cicilan rumah",
-        "mood": "hangat",
-        "pause": 0.05
-       },
-       {
-        "text": "yang bikin hati tenang?",
-        "mood": "tanya"
-       }
-      ]
+      "text": "Pengin cicilan rumah yang bikin hati tenang?",
+      "at": 0.25
      },
      {
-      "at": 3.0,
-      "parts": [
-       {
-        "text": "Ada caranya, lho!",
-        "mood": "semangat"
-       }
-      ]
+      "text": "Ada caranya, lho!",
+      "at": 3.0
      }
     ]
    },
@@ -113,23 +98,8 @@
    "vo": {
     "lines": [
      {
-      "at": 0.3,
-      "parts": [
-       {
-        "text": "Halo, aku Aris!",
-        "mood": "semangat",
-        "pause": 0.2
-       },
-       {
-        "text": "Yuk, kenalan sama akad syariah",
-        "mood": "hangat",
-        "pause": 0.05
-       },
-       {
-        "text": "dalam satu menit!",
-        "mood": "semangat"
-       }
-      ]
+      "text": "Halo, aku Aris. Yuk kenalan sama akad syariah dalam satu menit!",
+      "at": 0.3
      }
     ]
    },
@@ -187,23 +157,8 @@
    "vo": {
     "lines": [
      {
-      "at": 0.3,
-      "parts": [
-       {
-        "text": "Akad itu, kesepakatan di awal.",
-        "mood": "jelas",
-        "pause": 0.25
-       },
-       {
-        "text": "Barangnya apa, harganya berapa, dan cara bayarnya bagaimana.",
-        "mood": "jelas",
-        "pause": 0.2
-       },
-       {
-        "text": "Semua jelas sejak awal!",
-        "mood": "tegas"
-       }
-      ]
+      "text": "Akad itu kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal.",
+      "at": 0.3
      }
     ]
    },
@@ -256,46 +211,16 @@
    "vo": {
     "lines": [
      {
-      "at": 0.3,
-      "parts": [
-       {
-        "text": "Ada murabahah,",
-        "mood": "semangat",
-        "pause": 0.1
-       },
-       {
-        "text": "akad jual beli, harga disepakati di awal.",
-        "mood": "jelas"
-       }
-      ]
+      "text": "Ada murabahah, akad jual beli, harga disepakati di awal.",
+      "at": 0.3
      },
      {
-      "at": 5.5,
-      "parts": [
-       {
-        "text": "Musyarakah mutanaqisah,",
-        "mood": "semangat",
-        "pause": 0.1
-       },
-       {
-        "text": "patungan, porsi bank berkurang bertahap.",
-        "mood": "jelas"
-       }
-      ]
+      "text": "Musyarakah mutanaqisah, patungan, porsi bank berkurang bertahap.",
+      "at": 5.5
      },
      {
-      "at": 10.4,
-      "parts": [
-       {
-        "text": "Dan ijarah,",
-        "mood": "semangat",
-        "pause": 0.1
-       },
-       {
-        "text": "akad sewa, biayanya sesuai kesepakatan akad.",
-        "mood": "jelas"
-       }
-      ]
+      "text": "Dan ijarah, akad sewa, biayanya sesuai kesepakatan akad.",
+      "at": 10.4
      }
     ]
    },
@@ -395,23 +320,8 @@
    "vo": {
     "lines": [
      {
-      "at": 0.3,
-      "parts": [
-       {
-        "text": "Kerennya,",
-        "mood": "wow",
-        "pause": 0.2
-       },
-       {
-        "text": "di akad jual beli, cicilanmu flat sampai lunas!",
-        "mood": "tegas",
-        "pause": 0.15
-       },
-       {
-        "text": "Nggak ikut naik, walau suku bunga naik.",
-        "mood": "semangat"
-       }
-      ]
+      "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas. Nggak ikut naik walau suku bunga naik.",
+      "at": 0.3
      }
     ]
    },
@@ -448,28 +358,8 @@
    "vo": {
     "lines": [
      {
-      "at": 0.3,
-      "parts": [
-       {
-        "text": "Nah, lagi cari rumah?",
-        "mood": "tanya",
-        "pause": 0.25
-       },
-       {
-        "text": "Ada rumah lelang dengan harga aset di bawah 500 juta,",
-        "mood": "semangat",
-        "pause": 0.05
-       },
-       {
-        "text": "di Bekasi dan Bogor,",
-        "mood": "jelas",
-        "pause": 0.05
-       },
-       {
-        "text": "segera dilelang!",
-        "mood": "segera"
-       }
-      ]
+      "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta di Bekasi dan Bogor, segera dilelang!",
+      "at": 0.3
      }
     ]
    },
@@ -553,18 +443,8 @@
    "vo": {
     "lines": [
      {
-      "at": 0.3,
-      "parts": [
-       {
-        "text": "Yuk, konsultasi dulu!",
-        "mood": "ajakan",
-        "pause": 0.15
-       },
-       {
-        "text": "Kirim DM untuk detail dan lokasinya!",
-        "mood": "ajakan"
-       }
-      ]
+      "text": "Yuk, konsultasi dulu. Kirim DM untuk detail dan lokasinya!",
+      "at": 0.3
      }
     ]
    },

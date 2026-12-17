@@ -402,6 +402,18 @@ def timeline(P, build_vo=True):
 # ---------------------------------------------------------------- visual
 ENC = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p',
        '-video_track_timescale', '15360', '-an']
+AUDIO_KBPS = '192k'
+
+
+def set_quality(q):
+    """high: slower, finer x264 encode (keys already differ by quality) and richer audio."""
+    global AUDIO_KBPS
+    if q == 'high':
+        ENC[ENC.index('-preset') + 1] = 'slow'
+        ENC[ENC.index('-crf') + 1] = '14'
+        if '-tune' not in ENC:
+            ENC[2:2] = ['-tune', 'animation', '-profile:v', 'high']
+        AUDIO_KBPS = '256k'
 
 
 def cover(P):
@@ -902,6 +914,7 @@ def cmd_render(a):
         if bad:
             sys.exit(f'No scene with id {", ".join(bad)}')
     t0 = time.time()
+    set_quality(a.quality)
     print(f'{P.name}: {len(P.scenes)} scenes, {P.W}x{P.H} {P.fps}fps, quality {a.quality}')
     rows = timeline(P)
     total = sum(r['dur'] for r in rows)
@@ -924,7 +937,7 @@ def cmd_render(a):
     out = os.path.join(outdir, f'{P.name}-v{v:03d}.mp4')
     cmd = ['ffmpeg', '-v', 'error', '-y', '-i', video]
     if audio:
-        cmd += ['-i', audio, '-c:a', 'aac', '-b:a', '192k']
+        cmd += ['-i', audio, '-c:a', 'aac', '-b:a', AUDIO_KBPS]
     sh(cmd + ['-c:v', 'copy', '-t', f'{total:.3f}', '-movflags', '+faststart', out])
     failed = [r['id'] for r in rows if res[r['id']][2] == 'FAILED']
     changed = [r['id'] for r in rows if res[r['id']][2] == 'built']

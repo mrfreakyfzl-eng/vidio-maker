@@ -1,0 +1,28 @@
+{
+ "v": 15,
+ "at": "2026-12-17 04:00:10",
+ "file": "out/aris-akad-v015.mp4",
+ "duration": 60.0,
+ "quality": "high",
+ "built": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07"
+ ],
+ "audio_changed": true,
+ "note": "v006 dirender ulang kualitas tinggi (delivery, x264 slow CRF 14, audio 256k)"
+}
