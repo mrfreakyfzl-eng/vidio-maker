@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+:root{--bg:#0b3b3b;--deep:#062e2e;--tosca:#1fb8a6;--gold:#f6b92b;--gold2:#ffd970;--cream:#f8f2e4;--red:#e5484d;--ink:#082a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--cream);
+  background:radial-gradient(120% 80% at 50% 30%,#11504d 0%,#0b3b3b 55%,#072d2d 100%)}
+.abs{position:absolute}
+#h1{left:80px;top:150px;font-size:76px;font-weight:700;line-height:1}
+#h2{left:72px;top:225px;font-size:200px;font-weight:900;color:var(--gold);line-height:1;letter-spacing:-.02em}
+#h3{left:80px;top:430px;font-size:76px;font-weight:700;line-height:1}
+#panel{left:60px;top:570px;width:960px;height:560px;background:#062e2e;border-radius:40px}
+#badge{left:600px;top:280px;white-space:nowrap;background:var(--tosca);color:var(--ink);font-size:40px;font-weight:900;padding:14px 28px;border-radius:44px;
+  display:flex;gap:14px;align-items:center;transform-origin:50% 50%}
+#aris{left:330px;top:1150px;height:470px}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="9" data-width="1080" data-height="1920">
+  <div id="h1" class="abs">cicilanmu</div>
+  <div id="h2" class="abs">FLAT</div>
+  <div id="h3" class="abs">sampai lunas</div>
+  <div id="panel" class="abs">
+    <svg width="960" height="560" viewBox="0 0 960 560">
+      <g stroke="#ffffff" stroke-opacity=".08" stroke-width="2"><line x1="70" y1="150" x2="900" y2="150"/><line x1="70" y1="260" x2="900" y2="260"/><line x1="70" y1="370" x2="900" y2="370"/></g>
+      <line x1="70" y1="470" x2="900" y2="470" stroke="#ffffff" stroke-opacity=".3" stroke-width="4"/>
+      <path id="red" d="M70 330 C140 250 190 400 260 300 S380 180 450 280 S580 120 650 220 S790 70 900 130" fill="none" stroke="#e5484d" stroke-width="12" stroke-linecap="round"/>
+      <text id="rl" x="900" y="100" text-anchor="end" font-family="Poppins" font-weight="700" font-size="34" fill="#e5484d">bunga mengambang</text>
+      <line id="gold" x1="70" y1="360" x2="900" y2="360" stroke="#f6b92b" stroke-width="16" stroke-linecap="round"/>
+      <text id="gl" x="900" y="430" text-anchor="end" font-family="Poppins" font-weight="800" font-size="38" fill="#f6b92b">cicilan flat</text>
+      <g id="house"><path d="M-34 -18 L0 -48 L34 -18 Z" fill="#f8f2e4"/><rect x="-26" y="-20" width="52" height="40" rx="4" fill="#f8f2e4"/><rect x="-8" y="0" width="16" height="20" fill="#f6b92b"/></g>
+    </svg>
+  </div>
+  <div id="badge" class="abs"><svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="21" fill="#082a2a"/><polyline points="12,23 19,30 32,15" fill="none" stroke="#1fb8a6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>Nggak ikut naik!</div>
+  <img id="aris" class="abs" src="media/aris/meja.png" alt="">
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id);
+  const red = $('red'), gold = $('gold'), house = $('house'), badge = $('badge'), aris = $('aris');
+  const RL = red.getTotalLength(), GL = 830;
+  red.style.strokeDasharray = RL; gold.style.strokeDasharray = GL;
+  const hs = ['h1', 'h2', 'h3'].map($);
+  window.__timelines["main"] = S.play(function render(t) {
+    hs.forEach((h, i) => { const p = S.seg(t, 0.1 + i * 0.15, 0.5, 'expo.out'); h.style.opacity = p; h.style.transform = `translateX(${(1 - p) * -120}px)`; });
+    red.style.strokeDashoffset = RL * (1 - S.seg(t, 0.6, 1.4, 'power1.inOut'));
+    $('rl').style.opacity = S.seg(t, 1.6, 0.4);
+    const g = S.seg(t, 2.2, 2.0, 'power2.inOut');
+    gold.style.strokeDashoffset = GL * (1 - g);
+    $('gl').style.opacity = S.seg(t, 3.6, 0.4);
+    // the house rides the gold line with small hops
+    const hx = 70 + 830 * S.seg(t, 2.3, 4.6, 'none');
+    const hop = Math.abs(Math.sin((t - 2.3) * Math.PI * 2.2)) * 26 * (t > 2.3 && t < 6.9 ? 1 : 0);
+    house.setAttribute('transform', `translate(${hx} ${340 - hop})`);
+    house.style.opacity = S.seg(t, 2.3, 0.2);
+    const b = S.seg(t, 4.65, 0.5, 'back.out(2.4)');
+    badge.style.opacity = S.seg(t, 4.65, 0.12);
+    badge.style.transform = `scale(${0.6 + 0.4 * b}) rotate(${(1 - b) * -10}deg)`;
+    const a = S.seg(t, 0.3, 0.7, 'expo.out');
+    aris.style.transform = `translateY(${(1 - a) * 500}px)`;
+  }, { loop: false });
+</script>
+</body>
+</html>

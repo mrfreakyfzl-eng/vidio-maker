@@ -1,0 +1,18 @@
+{
+ "v": 3,
+ "at": "2026-12-17 03:14:23",
+ "file": "out/aris-akad-v003.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [
+  "s01",
+  "s05"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s05"
+ ],
+ "audio_changed": false,
+ "note": "badge s05 satu baris, % tidak menutupi caption"
+}

@@ -40,11 +40,20 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
 - `visual`: `{kind: "card", text: "... *accent words* ...", sub, bg, fg, accent, size}`,
   `{kind: "html", src: "scenes/s02"}`, `{kind: "image", src, motion: zoom-in|zoom-out|none,
   amount, pan: left|right}`, `{kind: "video", src, in}`, `{kind: "color", color}`.
-- `vo`: `{text, file?, at, gain, voice, speed, captions?}`. A `file` (the person's
-  recording) wins over the draft voice (espeak-ng, Indonesian).
+- `vo`: `{text, file?, at, gain, voice, speed, captions?}` or `{lines: [{text, at}]}` for
+  several lines placed at seconds in the scene. A `file` (the person's recording) wins
+  over the synthetic voice. Lines that run long are sped up (max 1.3x) to fit; `render`
+  warns.
 - `sfx`: `[{name, at, gain}]`, `at` in seconds from the scene start. Built-in names:
-  whoosh swoosh pop click tick ding boom impact riser typing cash error; or a path in media/.
+  whoosh swoosh pop click tick ding boom impact riser typing cash error glitch stamp chime
+  keys kaching bounce (`python3 studio.py sfx-lib` lists them); or a path in media/.
+  Options: `rate` (pitch, e.g. 1.12 = higher), `dur` (cut to N seconds).
 - `vfx`: `[{fx, at, dur, amount}]`: punch zoom shake flash fade-in fade-out blur vignette
   grain glitch bw, and `text` (`text`, `pos` top|center|bottom|left, `size`, `box`).
-- Project level: `captions` {on, pos, words, size}, `music` {file | synth: "pad", gain, duck},
-  `tts` {engine: espeak|none, voice, speed}, width/height/fps.
+- Project level: `captions` {on, pos, words, chars, size, y, font, color, box, boxcolor},
+  `music` {file | synth: "pad"|"lofi", bpm, gain, duck, duck_ratio, muffle_until},
+  `tts` {engine: espeak|mbrola|google|none, voice, speed, pitch_base, fx: deep|clean|none,
+  deep_pitch, fit, say: {word: respelling}}, width/height/fps.
+- Voice: `mbrola` + `mb-id1` + fx `deep` is the offline deep male voice (synthetic).
+  `google` uses Google Cloud TTS (voice id-ID-Wavenet-C): it needs a key for
+  texttospeech.googleapis.com; ask for it with request_credential, never in chat.

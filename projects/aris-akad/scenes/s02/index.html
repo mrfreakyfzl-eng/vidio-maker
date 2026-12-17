@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+:root{--bg:#0b3b3b;--deep:#062e2e;--tosca:#1fb8a6;--gold:#f6b92b;--gold2:#ffd970;--cream:#f8f2e4;--red:#e5484d;--ink:#082a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--cream);
+  background:radial-gradient(120% 80% at 50% 30%,#11504d 0%,#0b3b3b 55%,#072d2d 100%)}
+.abs{position:absolute}
+#glow{left:90px;top:640px;width:900px;height:900px;border-radius:50%;
+  background:radial-gradient(circle,rgba(246,185,43,.55) 0%,rgba(246,185,43,.18) 40%,rgba(246,185,43,0) 70%)}
+#aris{left:372px;top:640px;height:860px}
+#bub{left:610px;top:560px;background:#fff;color:var(--ink);font-size:46px;font-weight:800;padding:22px 34px;border-radius:40px;
+  transform-origin:12% 100%;white-space:nowrap}
+#bub:after{content:"";position:absolute;left:44px;bottom:-30px;border:20px solid transparent;border-top:22px solid #fff;border-left:16px solid #fff}
+#k1{left:0;right:0;top:170px;text-align:center;font-size:80px;font-weight:700}
+#k2{left:0;right:0;top:262px;text-align:center;font-size:132px;font-weight:900;color:var(--gold);letter-spacing:-.01em;line-height:1.05}
+#chip{left:330px;top:450px;width:420px;height:92px;border-radius:46px;background:var(--tosca);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;gap:18px;font-size:44px;font-weight:800}
+#clock{width:52px;height:52px;border-radius:50%;border:6px solid var(--ink);position:relative}
+#hand{position:absolute;left:17px;top:4px;width:6px;height:18px;background:var(--ink);border-radius:3px;transform-origin:50% 100%}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+  <div id="glow" class="abs"></div>
+  <img id="aris" class="abs" src="media/aris/jempol.png" alt="">
+  <div id="bub" class="abs">Halo, aku Aris!</div>
+  <div id="k1" class="abs">Kenalan sama</div>
+  <div id="k2" class="abs">AKAD SYARIAH</div>
+  <div id="chip" class="abs"><div id="clock"><div id="hand"></div></div>dalam 1 menit</div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id);
+  const aris = $('aris'), glow = $('glow'), bub = $('bub'), k1 = $('k1'), k2 = $('k2'), chip = $('chip'), hand = $('hand');
+  window.__timelines["main"] = S.play(function render(t) {
+    const a = S.seg(t, 0.05, 0.8, 'back.out(1.7)');
+    aris.style.transform = `translateY(${(1 - a) * 1000}px)`;
+    const g = S.seg(t, 0.4, 0.6);
+    glow.style.opacity = g * (0.75 + 0.25 * Math.sin(t * 4));
+    glow.style.transform = `scale(${0.9 + 0.06 * Math.sin(t * 4)})`;
+    const b = S.seg(t, 0.65, 0.45, 'back.out(2.2)');
+    bub.style.opacity = S.seg(t, 0.65, 0.12);
+    bub.style.transform = `scale(${0.6 + 0.4 * b})`;
+    const p = S.seg(t, 1.2, 0.45, 'expo.out');
+    k1.style.opacity = p; k1.style.transform = `translateY(${(1 - p) * 40}px)`;
+    const s = S.seg(t, 1.9, 0.35, 'expo.out');
+    k2.style.opacity = S.seg(t, 1.9, 0.1);
+    k2.style.transform = `scale(${1.35 - 0.35 * s})`;
+    const c = S.seg(t, 3.75, 0.45, 'back.out(2)');
+    chip.style.opacity = S.seg(t, 3.75, 0.12);
+    chip.style.transform = `scale(${0.7 + 0.3 * c})`;
+    hand.style.transform = `rotate(${Math.max(0, t - 3.75) * 240}deg)`;
+  }, { loop: false });
+</script>
+</body>
+</html>

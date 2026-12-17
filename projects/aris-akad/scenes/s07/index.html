@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+:root{--bg:#0b3b3b;--deep:#062e2e;--tosca:#1fb8a6;--gold:#f6b92b;--gold2:#ffd970;--cream:#f8f2e4;--red:#e5484d;--ink:#082a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--cream);
+  background:radial-gradient(120% 80% at 50% 30%,#11504d 0%,#0b3b3b 55%,#072d2d 100%)}
+.abs{position:absolute}
+#t{left:0;right:0;top:140px;text-align:center;font-size:104px;font-weight:900;color:var(--gold);line-height:1.05}
+#s{left:100px;right:100px;top:380px;text-align:center;font-size:48px;font-weight:600;line-height:1.3}
+#btns{left:0;right:0;top:560px;display:flex;justify-content:center;gap:22px}
+.b{height:100px;padding:0 40px;border-radius:50px;display:flex;align-items:center;font-size:42px;font-weight:800;border:5px solid var(--cream)}
+.b.main{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+#aris{left:300px;top:740px;height:710px}
+#dm{left:0;right:0;top:1470px;text-align:center;font-size:42px;font-weight:700}
+#dm b{color:var(--gold)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920">
+  <div id="t" class="abs">Yuk, konsultasi<br>dulu!</div>
+  <div id="s" class="abs">Akad jelas, rumah impian jadi lebih dekat.</div>
+  <div id="btns" class="abs"><div class="b main" id="b0">Kirim DM</div><div class="b" id="b1">Simpan</div><div class="b" id="b2">Bagikan</div></div>
+  <img id="aris" class="abs" src="media/aris/salaman.png" alt="">
+  <div id="dm" class="abs">DM <b>@consumerareabekasi</b></div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id);
+  const tt = $('t'), ss = $('s'), aris = $('aris'), dm = $('dm'), bs = [0, 1, 2].map(i => $('b' + i));
+  const BT = [2.0, 2.4, 2.8];
+  window.__timelines["main"] = S.play(function render(t) {
+    const a = S.seg(t, 0.05, 0.75, 'back.out(1.7)');
+    aris.style.transform = `translateY(${(1 - a) * 900}px)`;
+    const p = S.seg(t, 0.55, 0.5, 'back.out(2)');
+    tt.style.opacity = S.seg(t, 0.55, 0.12); tt.style.transform = `scale(${0.75 + 0.25 * p})`;
+    const q = S.seg(t, 0.95, 0.5, 'expo.out');
+    ss.style.opacity = q; ss.style.transform = `translateY(${(1 - q) * 30}px)`;
+    bs.forEach((b, i) => { const k = S.seg(t, BT[i], 0.4, 'back.out(2.6)');
+      b.style.opacity = S.seg(t, BT[i], 0.1); b.style.transform = `scale(${0.6 + 0.4 * k})`; });
+    // the main button pulses gently once all are in
+    if (t > 3.3) bs[0].style.transform = `scale(${1 + 0.04 * Math.sin((t - 3.3) * 6)})`;
+    const d = S.seg(t, 3.4, 0.5, 'expo.out');
+    dm.style.opacity = d; dm.style.transform = `translateY(${(1 - d) * 30}px)`;
+  }, { loop: false });
+</script>
+</body>
+</html>

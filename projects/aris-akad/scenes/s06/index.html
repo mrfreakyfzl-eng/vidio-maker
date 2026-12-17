@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+:root{--bg:#0b3b3b;--deep:#062e2e;--tosca:#1fb8a6;--gold:#f6b92b;--gold2:#ffd970;--cream:#f8f2e4;--red:#e5484d;--ink:#082a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--cream);
+  background:radial-gradient(120% 80% at 50% 30%,#11504d 0%,#0b3b3b 55%,#072d2d 100%)}
+.abs{position:absolute}
+#q{left:0;right:0;top:330px;text-align:center;font-size:104px;font-weight:900;line-height:1.05}
+#q b{color:var(--gold)}
+#aris{left:226px;top:640px;height:780px}
+#glow{left:140px;top:120px;width:800px;height:560px;border-radius:50%;background:radial-gradient(closest-side,rgba(246,185,43,.45),rgba(246,185,43,0))}
+#cap{left:80px;top:150px;font-size:54px;font-weight:700;line-height:1.1}
+#big{left:0;top:0;transform-origin:0 0;font-weight:900;line-height:.82;letter-spacing:-.04em;
+  background:linear-gradient(180deg,#fff3c4 0%,#ffd970 45%,#f6b92b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+#big span{font-size:.38em;letter-spacing:0}
+.card{position:absolute;width:465px;height:300px;background:var(--cream);border-radius:26px;overflow:hidden;color:var(--ink)}
+.card img{display:block;width:465px;height:137px;object-fit:cover}
+.card .tx{padding:12px 20px 0}
+.loc{font-size:30px;font-weight:800;line-height:1.15;white-space:nowrap}
+.loc small{font-size:21px;font-weight:600;color:#5b6b68}
+.pr{font-size:38px;font-weight:900;color:#c07f00;line-height:1.2}
+.sp{font-size:21px;font-weight:700;color:#2c4744}
+#soon{left:0;right:0;top:1500px;display:flex;justify-content:center}
+#soon div{background:var(--red);color:#fff;font-size:42px;font-weight:900;padding:10px 36px;border-radius:40px;letter-spacing:.02em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="11" data-width="1080" data-height="1920">
+  <div id="A" class="abs" style="inset:0">
+    <div id="q" class="abs">Lagi cari<br><b>rumah?</b></div>
+    <img id="aris" class="abs" src="media/aris/rumah.png" alt="">
+  </div>
+  <div id="glow" class="abs"></div>
+  <div id="cap" class="abs">Harga aset<br>di bawah</div>
+  <div id="big" class="abs">500<span>jt</span></div>
+  <div id="cards" class="abs" style="inset:0"></div>
+  <div id="soon" class="abs"><div>Segera dilelang</div></div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id);
+  // Katalog aset lelang edisi Desember 2026 (dari storyboard dan infografis)
+  const H = [
+    ['media/rumah/cikarang-utara.jpg', 'Cikarang Utara', 'Kab. Bekasi', 'Rp119.200.000', 'LT 60 m² · LB 38 m² · 2 KT'],
+    ['media/rumah/gunung-putri-1.jpg', 'Gunung Putri', 'Bogor', 'Rp248.200.000', 'LT 96 m² · LB 59 m² · 2 KT'],
+    ['media/rumah/karangbahagia.jpg', 'Karangbahagia', 'Kab. Bekasi', 'Rp268.520.000', 'LT 137 m² · LB 36 m² · 2 KT'],
+    ['media/rumah/tambun-selatan.jpg', 'Tambun Selatan', 'Kab. Bekasi', 'Rp299.600.000', 'LT 72 m² · LB 43 m² · 2 KT'],
+    ['media/rumah/gunung-putri-2.jpg', 'Gunung Putri', 'Bogor', 'Rp335.940.000', 'LT 72 m² · LB 77 m² · 3 KT'],
+    ['media/rumah/jati-asih.jpg', 'Jati Asih', 'Kota Bekasi', 'Rp423.700.000', 'LT 72 m² · LB 82 m² · 2 KT']];
+  const box = $('cards'), cards = [];
+  H.forEach((h, i) => {
+    const c = document.createElement('div'); c.className = 'card';
+    c.style.left = (55 + (i % 2) * 505) + 'px'; c.style.top = (510 + Math.floor(i / 2) * 325) + 'px';
+    c.innerHTML = `<img src="${h[0]}" alt=""><div class="tx"><div class="loc">${h[1]} <small>· ${h[2]}</small></div><div class="pr">${h[3]}</div><div class="sp">${h[4]}</div></div>`;
+    box.appendChild(c); cards.push(c);
+  });
+  const A = $('A'), q = $('q'), aris = $('aris'), big = $('big'), cap = $('cap'), glow = $('glow'), soon = $('soon');
+  const SLAM = 4.9, DOCK = 5.9, CARD0 = 6.2;
+  window.__timelines["main"] = S.play(function render(t) {
+    const a = S.seg(t, 0.0, 0.6, 'expo.out');
+    aris.style.transform = `translateX(${(1 - a) * -700}px)`;
+    const qq = S.seg(t, 0.35, 0.45, 'back.out(2)');
+    q.style.opacity = S.seg(t, 0.35, 0.1); q.style.transform = `scale(${0.7 + 0.3 * qq})`;
+    const out = S.seg(t, 4.3, 0.45, 'power3.in');
+    A.style.opacity = 1 - out; A.style.transform = `translateY(${out * 300}px)`;
+    // 500jt slams in big at the centre, then docks top right as the header
+    const s = S.seg(t, SLAM, 0.28, 'power4.in'), d = S.seg(t, DOCK, 0.6, 'power3.inOut');
+    const fs = 420 + (230 - 420) * d;
+    big.style.fontSize = fs + 'px';
+    const w0 = 0.6 * 420 * 3.2, x0 = (1080 - w0) / 2, y0 = 700;
+    const x = x0 + (480 - x0) * d, y = y0 + (150 - y0) * d;
+    big.style.opacity = S.seg(t, SLAM, 0.08);
+    big.style.transform = `translate(${x}px, ${y}px) scale(${1.8 - 0.8 * s})`;
+    glow.style.opacity = S.seg(t, SLAM + 0.2, 0.4) * (0.8 + 0.2 * Math.sin(t * 5));
+    glow.style.transform = `translate(${(1 - d) * -20}px, ${(1 - d) * 420}px)`;
+    const c = S.seg(t, DOCK + 0.1, 0.5, 'expo.out');
+    cap.style.opacity = c; cap.style.transform = `translateX(${(1 - c) * -80}px)`;
+    cards.forEach((el, i) => {
+      const p = S.seg(t, CARD0 + i * 0.4, 0.45, 'back.out(1.8)');
+      el.style.opacity = S.seg(t, CARD0 + i * 0.4, 0.1);
+      el.style.transform = `scale(${0.7 + 0.3 * p})`;
+    });
+    const so = S.seg(t, 8.6, 0.45, 'back.out(2.2)');
+    soon.style.opacity = S.seg(t, 8.6, 0.1);
+    soon.style.transform = `scale(${0.7 + 0.3 * so})`;
+  }, { loop: false });
+</script>
+</body>
+</html>

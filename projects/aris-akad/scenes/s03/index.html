@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+:root{--bg:#0b3b3b;--deep:#062e2e;--tosca:#1fb8a6;--gold:#f6b92b;--gold2:#ffd970;--cream:#f8f2e4;--red:#e5484d;--ink:#082a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--cream);
+  background:radial-gradient(120% 80% at 50% 30%,#11504d 0%,#0b3b3b 55%,#072d2d 100%)}
+.abs{position:absolute}
+#card{left:70px;top:190px;width:940px;height:780px;background:var(--cream);border-radius:44px;color:var(--ink);padding:56px 60px}
+#tag{display:inline-block;background:var(--tosca);color:var(--ink);font-size:50px;font-weight:900;padding:4px 30px;border-radius:30px;letter-spacing:.04em}
+#def{font-size:50px;font-weight:700;margin:18px 0 34px;line-height:1.2}
+.row{display:flex;align-items:center;gap:30px;height:150px;border-top:3px solid #e3dccb}
+.box{width:84px;height:84px;border-radius:20px;border:7px solid var(--tosca);flex:none;position:relative;background:#fff}
+.box svg{position:absolute;left:-4px;top:-14px}
+.lab{font-size:58px;font-weight:800}
+#aris{left:40px;top:930px;height:640px}
+#stamp{left:600px;top:1010px;width:330px;height:330px;border-radius:50%;border:16px solid var(--gold);color:var(--gold);
+  display:flex;align-items:center;justify-content:center;font-size:92px;font-weight:900;letter-spacing:.04em;
+  box-shadow:inset 0 0 0 8px var(--bg),inset 0 0 0 14px var(--gold)}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8.6" data-width="1080" data-height="1920">
+  <div id="card" class="abs">
+    <div id="tag">AKAD</div>
+    <div id="def">= kesepakatan di awal</div>
+    <div class="row" id="r0"><div class="box"><svg width="100" height="100" viewBox="0 0 100 100"><polyline class="ck" points="18,52 42,76 88,22" fill="none" stroke="#0f8f80" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lab">Barangnya apa</div></div>
+    <div class="row" id="r1"><div class="box"><svg width="100" height="100" viewBox="0 0 100 100"><polyline class="ck" points="18,52 42,76 88,22" fill="none" stroke="#0f8f80" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lab">Harganya berapa</div></div>
+    <div class="row" id="r2"><div class="box"><svg width="100" height="100" viewBox="0 0 100 100"><polyline class="ck" points="18,52 42,76 88,22" fill="none" stroke="#0f8f80" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class="lab">Cara bayarnya</div></div>
+  </div>
+  <img id="aris" class="abs" src="media/aris/tablet.png" alt="">
+  <div id="stamp" class="abs">JELAS</div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id);
+  const card = $('card'), aris = $('aris'), stamp = $('stamp');
+  const cks = [...document.querySelectorAll('.ck')], L = cks[0].getTotalLength();
+  const rows = [0, 1, 2].map(i => $('r' + i));
+  const AT = [3.0, 4.6, 6.0];   // when each item is spoken
+  cks.forEach(c => c.style.strokeDasharray = L);
+  window.__timelines["main"] = S.play(function render(t) {
+    const c = S.seg(t, 0.0, 0.55, 'expo.out');
+    card.style.transform = `translateX(${(1 - c) * 1100}px) rotate(${(1 - c) * 6}deg)`;
+    const a = S.seg(t, 0.2, 0.6, 'expo.out');
+    aris.style.transform = `translateX(${(1 - a) * -500}px)`;
+    rows.forEach((r, i) => {
+      const p = S.seg(t, 0.5 + i * 0.12, 0.45, 'power3.out');
+      r.style.opacity = 0.35 + 0.65 * p;
+      cks[i].style.strokeDashoffset = L * (1 - S.seg(t, AT[i], 0.28, 'power2.out'));
+      r.querySelector('.lab').style.color = t > AT[i] ? '#082a2a' : '#6f7d7a';
+    });
+    const s = S.seg(t, 7.15, 0.22, 'power4.in');
+    stamp.style.opacity = s;
+    stamp.style.transform = `scale(${2.2 - 1.2 * s}) rotate(${40 - 52 * s}deg)`;
+  }, { loop: false });
+</script>
+</body>
+</html>

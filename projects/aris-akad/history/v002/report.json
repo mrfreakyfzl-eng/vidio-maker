@@ -1,0 +1,28 @@
+{
+ "v": 2,
+ "at": "2026-12-17 03:13:33",
+ "file": "out/aris-akad-v002.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07"
+ ],
+ "audio_changed": false,
+ "note": "perbaikan tata letak s01, s05, s07 + caption tidak keluar layar"
+}

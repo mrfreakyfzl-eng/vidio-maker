@@ -1,0 +1,632 @@
+{
+ "project": "aris-akad",
+ "title": "Kenalan Akad Syariah bareng Aris",
+ "version": 3,
+ "updated": "2026-12-17 03:16",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 60.0,
+ "style": "tosca + emas, Poppins",
+ "music": {
+  "file": "draft pad",
+  "gain": -17,
+  "duck": true
+ },
+ "full": "media/aris-akad/full-v003-e4db8f1a8c.mp4",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Hook",
+   "type": "HOOK",
+   "start": 0.0,
+   "end": 5.0,
+   "dur": 5.0,
+   "note": "Label % merah berjatuhan, grafik cicilan merah naik, teks \"NAIK TERUS?\" bergetar (glitch di 1,4 dtk). Flash putih di 2,8 dtk, semua hilang, lalu \"Tenang, ada cara lain.\" emas.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s01",
+    "motion": null
+   },
+   "background": "tosca gelap (gradasi #11504d → #072d2d)",
+   "vo": {
+    "text": "Cicilan rumah naik terus gara-gara bunga? Tenang, ada cara lain.",
+    "lines": [
+     {
+      "text": "Cicilan rumah naik terus gara-gara bunga?",
+      "t": 0.25,
+      "len": 2.61
+     },
+     {
+      "text": "Tenang, ada cara lain.",
+      "t": 3.0,
+      "len": 1.63
+     }
+    ],
+    "at": 0.25,
+    "len": 4.38,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.0,
+     "gain": -8
+    },
+    {
+     "name": "glitch",
+     "t": 1.4,
+     "gain": -12
+    },
+    {
+     "name": "riser",
+     "t": 0.8,
+     "gain": -12
+    },
+    {
+     "name": "boom",
+     "t": 2.8,
+     "gain": -4
+    },
+    {
+     "name": "pop",
+     "t": 3.0,
+     "gain": -9
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-akad/s01-3596d2ab9abd.jpg",
+   "clip": "media/aris-akad/s01-3596d2ab9abd.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Cicilan rumah naik terus gara-…\": line is 2.7s for a 2.6s slot; sped up 1.03x"
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Perkenalan",
+   "type": "PERKENALAN",
+   "start": 5.0,
+   "end": 10.0,
+   "dur": 5.0,
+   "note": "Aris (jempol) melompat masuk dengan pantulan, cahaya emas berdenyut. Balon \"Halo, aku Aris!\", judul \"AKAD SYARIAH\" slam, chip \"dalam 1 menit\" dengan jam berputar.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s02",
+    "motion": null
+   },
+   "background": "tosca gelap (gradasi #11504d → #072d2d)",
+   "vo": {
+    "text": "Halo, aku Aris. Yuk kenalan sama akad syariah dalam satu menit!",
+    "lines": [
+     {
+      "text": "Halo, aku Aris. Yuk kenalan sama akad syariah dalam satu menit!",
+      "t": 5.3,
+      "len": 4.56
+     }
+    ],
+    "at": 5.3,
+    "len": 4.56,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 5.0,
+     "gain": -9
+    },
+    {
+     "name": "bounce",
+     "t": 5.65,
+     "gain": -10
+    },
+    {
+     "name": "pop",
+     "t": 5.7,
+     "gain": -9
+    },
+    {
+     "name": "impact",
+     "t": 6.9,
+     "gain": -10
+    },
+    {
+     "name": "tick",
+     "t": 8.8,
+     "gain": -10
+    },
+    {
+     "name": "tick",
+     "t": 9.15,
+     "gain": -10
+    },
+    {
+     "name": "tick",
+     "t": 9.5,
+     "gain": -10
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-akad/s02-cbb55b481532.jpg",
+   "clip": "media/aris-akad/s02-cbb55b481532.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Halo, aku Aris. Yuk kenalan sa…\": line is 4.9s for a 4.5s slot; sped up 1.08x"
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Apa itu akad",
+   "type": "APA ITU AKAD",
+   "start": 10.0,
+   "end": 18.6,
+   "dur": 8.6,
+   "note": "Kartu \"AKAD = kesepakatan di awal\" dengan 3 poin dicentang saat disebut. Aris memegang tablet di kiri. Stempel emas \"JELAS\" berputar masuk.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s03",
+    "motion": null
+   },
+   "background": "tosca gelap (gradasi #11504d → #072d2d)",
+   "vo": {
+    "text": "Akad itu kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal.",
+    "lines": [
+     {
+      "text": "Akad itu kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal.",
+      "t": 10.3,
+      "len": 8.16
+     }
+    ],
+    "at": 10.3,
+    "len": 8.16,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 10.0,
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "t": 10.4,
+     "gain": -10
+    },
+    {
+     "name": "ding",
+     "t": 13.0,
+     "gain": -12
+    },
+    {
+     "name": "ding",
+     "t": 14.6,
+     "gain": -12
+    },
+    {
+     "name": "ding",
+     "t": 16.0,
+     "gain": -12
+    },
+    {
+     "name": "stamp",
+     "t": 17.37,
+     "gain": -3
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-akad/s03-ead41b7f2ba1.jpg",
+   "clip": "media/aris-akad/s03-ead41b7f2ba1.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Akad itu kesepakatan di awal. …\": line is 8.5s for a 8.1s slot; sped up 1.04x"
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "3 akad",
+   "type": "3 AKAD",
+   "start": 18.6,
+   "end": 34.0,
+   "dur": 15.4,
+   "note": "Tiga kartu bergantian: Murabahah (rumah + label harga), Musyarakah Mutanaqisah (kepingan rumah jadi emas bertahap), Ijarah (kalender + kunci berputar). Indikator 1/3–3/3. Aris kecil di kanan bawah.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s04",
+    "motion": null
+   },
+   "background": "tosca gelap (gradasi #11504d → #072d2d)",
+   "vo": {
+    "text": "Ada murabahah, akad jual beli, harga disepakati di awal. Musyarakah mutanaqisah, patungan, porsi bank berkurang bertahap. Dan ijarah, akad sewa, biayanya sesuai kesepakatan akad.",
+    "lines": [
+     {
+      "text": "Ada murabahah, akad jual beli, harga disepakati di awal.",
+      "t": 18.9,
+      "len": 4.03
+     },
+     {
+      "text": "Musyarakah mutanaqisah, patungan, porsi bank berkurang bertahap.",
+      "t": 24.1,
+      "len": 4.54
+     },
+     {
+      "text": "Dan ijarah, akad sewa, biayanya sesuai kesepakatan akad.",
+      "t": 29.0,
+      "len": 3.88
+     }
+    ],
+    "at": 18.9,
+    "len": 13.98,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 18.6,
+     "gain": -9
+    },
+    {
+     "name": "ding",
+     "t": 21.1,
+     "gain": -12
+    },
+    {
+     "name": "whoosh",
+     "t": 23.9,
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "t": 26.5,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 26.74,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 26.98,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 27.22,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 27.46,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 27.7,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 27.94,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 28.18,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 28.42,
+     "gain": -15
+    },
+    {
+     "name": "whoosh",
+     "t": 28.7,
+     "gain": -9
+    },
+    {
+     "name": "keys",
+     "t": 29.75,
+     "gain": -8
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-akad/s04-c48b993230b1.jpg",
+   "clip": "media/aris-akad/s04-c48b993230b1.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s05",
+   "title": "Keuntungan",
+   "type": "KEUNTUNGAN",
+   "start": 34.0,
+   "end": 43.0,
+   "dur": 9.0,
+   "note": "Judul \"cicilanmu FLAT sampai lunas\". Garis merah \"bunga mengambang\" naik-turun, garis emas \"cicilan flat\" lurus, ikon rumah melompat di atasnya. Badge \"Nggak ikut naik!\". Aris di meja kerja.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s05",
+    "motion": null
+   },
+   "background": "tosca gelap (gradasi #11504d → #072d2d)",
+   "vo": {
+    "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas. Nggak ikut naik walau suku bunga naik.",
+    "lines": [
+     {
+      "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas. Nggak ikut naik walau suku bunga naik.",
+      "t": 34.3,
+      "len": 6.83
+     }
+    ],
+    "at": 34.3,
+    "len": 6.83,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 34.1,
+     "gain": -9
+    },
+    {
+     "name": "whoosh",
+     "t": 36.2,
+     "gain": -10
+    },
+    {
+     "name": "chime",
+     "t": 38.65,
+     "gain": -9
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-akad/s05-e53517d40a56.jpg",
+   "clip": "media/aris-akad/s05-e53517d40a56.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s06",
+   "title": "Soft selling",
+   "type": "SOFT SELLING",
+   "start": 43.0,
+   "end": 54.0,
+   "dur": 11.0,
+   "note": "Aris menunjuk rumah: \"Lagi cari rumah?\". Angka 500jt emas menghantam layar lalu pindah ke atas. 6 kartu rumah lelang muncul satu per satu, label \"Segera dilelang\".",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s06",
+    "motion": null
+   },
+   "background": "tosca gelap (gradasi #11504d → #072d2d)",
+   "vo": {
+    "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta di Bekasi dan Bogor, segera dilelang!",
+    "lines": [
+     {
+      "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta di Bekasi dan Bogor, segera dilelang!",
+      "t": 43.3,
+      "len": 8.45
+     }
+    ],
+    "at": 43.3,
+    "len": 8.45,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 43.0,
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "t": 43.4,
+     "gain": -9
+    },
+    {
+     "name": "riser",
+     "t": 47.0,
+     "gain": -12
+    },
+    {
+     "name": "boom",
+     "t": 47.9,
+     "gain": -5
+    },
+    {
+     "name": "kaching",
+     "t": 48.0,
+     "gain": -8
+    },
+    {
+     "name": "pop",
+     "t": 49.2,
+     "gain": -11
+    },
+    {
+     "name": "pop",
+     "t": 49.6,
+     "gain": -11
+    },
+    {
+     "name": "pop",
+     "t": 50.0,
+     "gain": -11
+    },
+    {
+     "name": "pop",
+     "t": 50.4,
+     "gain": -11
+    },
+    {
+     "name": "pop",
+     "t": 50.8,
+     "gain": -11
+    },
+    {
+     "name": "pop",
+     "t": 51.2,
+     "gain": -11
+    },
+    {
+     "name": "swoosh",
+     "t": 51.6,
+     "gain": -10
+    }
+   ],
+   "vfx": [
+    {
+     "fx": "punch",
+     "t": 47.9,
+     "end": 48.3,
+     "amount": 1.05,
+     "text": null
+    }
+   ],
+   "captions": true,
+   "thumb": "media/aris-akad/s06-891414523d73.jpg",
+   "clip": "media/aris-akad/s06-891414523d73.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s07",
+   "title": "Ajakan",
+   "type": "AJAKAN",
+   "start": 54.0,
+   "end": 60.0,
+   "dur": 6.0,
+   "note": "Aris berjabat tangan, bounce-in. \"Yuk, konsultasi dulu!\" dan \"Akad jelas, rumah impian jadi lebih dekat.\" Tombol Kirim DM, Simpan, Bagikan muncul berurutan. DM @consumerareabekasi.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s07",
+    "motion": null
+   },
+   "background": "tosca gelap (gradasi #11504d → #072d2d)",
+   "vo": {
+    "text": "Yuk, konsultasi dulu. Kirim DM untuk detail dan lokasinya!",
+    "lines": [
+     {
+      "text": "Yuk, konsultasi dulu. Kirim DM untuk detail dan lokasinya!",
+      "t": 54.3,
+      "len": 4.61
+     }
+    ],
+    "at": 54.3,
+    "len": 4.61,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 54.0,
+     "gain": -9
+    },
+    {
+     "name": "bounce",
+     "t": 54.55,
+     "gain": -10
+    },
+    {
+     "name": "pop",
+     "t": 54.6,
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "t": 56.0,
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "t": 56.4,
+     "gain": -9
+    },
+    {
+     "name": "pop",
+     "t": 56.8,
+     "gain": -9
+    },
+    {
+     "name": "chime",
+     "t": 58.9,
+     "gain": -10
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/aris-akad/s07-751edfcb7281.jpg",
+   "clip": "media/aris-akad/s07-751edfcb7281.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  }
+ ],
+ "history": [
+  {
+   "v": 1,
+   "at": "2026-12-17 03:12:06",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "failed": [],
+   "note": "versi pertama dari storyboard",
+   "audio_changed": true
+  },
+  {
+   "v": 2,
+   "at": "2026-12-17 03:13:33",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "failed": [],
+   "note": "perbaikan tata letak s01, s05, s07 + caption tidak keluar layar",
+   "audio_changed": false
+  },
+  {
+   "v": 3,
+   "at": "2026-12-17 03:14:23",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s05"
+   ],
+   "failed": [],
+   "note": "badge s05 satu baris, % tidak menutupi caption",
+   "audio_changed": false
+  }
+ ]
+}

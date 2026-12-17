@@ -50,11 +50,19 @@ python3 studio.py render demo --quality high       # render akhir kualitas tingg
 
 ## Batasan saat ini
 
-- **Voice over:** suara draft memakai espeak-ng (bahasa Indonesia, terdengar seperti robot).
-  Untuk hasil akhir, rekam suaramu sendiri dan taruh di `media/`, lalu isi `vo.file` di adegannya.
-  Layanan suara AI (misalnya ElevenLabs) bisa ditambahkan dengan API key kamu.
-- **SFX:** 12 suara bawaan yang dibuat dari sintesis (whoosh, pop, impact, riser, …).
+- **Voice over:** ada tiga pilihan mesin di `tts.engine`:
+  - `mbrola` (suara pria Indonesia `mb-id1`) dengan `fx: "deep"`: suara pria berat, offline.
+    Tetap terdengar sintetis. Perlu paket `mbrola` dan `mbrola-id1`
+    (`apt-get install -y mbrola mbrola-id1`).
+  - `google`: Google Cloud TTS (`id-ID-Wavenet-C`), jauh lebih natural. Perlu API key.
+  - `espeak`: draft paling cepat, terdengar seperti robot.
+  Satu adegan bisa punya beberapa kalimat di detik tertentu: `vo.lines: [{text, at}]`.
+  Ejaan khusus untuk pelafalan: `tts.say: {"kata": "ejaan"}`.
+  Untuk hasil terbaik, rekam suaramu sendiri, taruh di `media/`, lalu isi `vo.file`.
+- **SFX:** 18 suara bawaan dari sintesis (whoosh, pop, impact, riser, glitch, stamp, chime,
+  kaching, bounce, …). `rate` mengubah nada, `dur` memotong panjangnya.
   Untuk suara yang lebih bagus, taruh file wav/mp3 di `media/` dan pakai path-nya.
-- **Musik:** pad draft bawaan, atau file musikmu sendiri (`music.file`).
+- **Musik:** `synth: "pad"`, `synth: "lofi"` (loop lo-fi, `bpm`), atau file musikmu sendiri
+  (`music.file`). `muffle_until` membuat musik teredam sampai detik tertentu.
 - **Transisi** antar adegan berupa potongan langsung (efek fade-in/fade-out bisa dipakai di
   awal atau akhir adegan).

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&display=swap">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<style>
+:root{--bg:#0b3b3b;--deep:#062e2e;--tosca:#1fb8a6;--gold:#f6b92b;--gold2:#ffd970;--cream:#f8f2e4;--red:#e5484d;--ink:#082a2a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:var(--cream);
+  background:radial-gradient(120% 80% at 50% 30%,#11504d 0%,#0b3b3b 55%,#072d2d 100%)}
+.abs{position:absolute}
+.pct{position:absolute;font-weight:900;color:#fff;background:var(--red);border-radius:22px;padding:0 22px;line-height:1.25}
+#t1{left:80px;top:250px;font-size:92px;font-weight:800;line-height:1}
+#t2{left:76px;top:350px;font-size:150px;font-weight:900;line-height:1;color:var(--red);letter-spacing:-.02em}
+#chart{left:90px;top:760px}
+#calm{left:0;right:0;top:760px;text-align:center}
+#calm b{display:block;font-size:150px;font-weight:900;color:var(--gold);line-height:1}
+#calm span{display:block;font-size:92px;font-weight:800;line-height:1.15}
+#line{left:290px;top:1080px;height:10px;width:500px;background:var(--gold);border-radius:5px;transform-origin:left center}
+#flash{inset:0;background:#fff;opacity:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+  <div id="A" class="abs" style="inset:0">
+    <div id="rain" class="abs" style="inset:0"></div>
+    <svg id="chart" class="abs" width="900" height="720" viewBox="0 0 900 720">
+      <g stroke="#ffffff" stroke-opacity=".08" stroke-width="2">
+        <line x1="0" y1="180" x2="900" y2="180"/><line x1="0" y1="360" x2="900" y2="360"/><line x1="0" y1="540" x2="900" y2="540"/>
+      </g>
+      <line x1="0" y1="700" x2="900" y2="700" stroke="#ffffff" stroke-opacity=".25" stroke-width="4"/>
+      <polyline id="up" fill="none" stroke="#e5484d" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"
+        points="10,660 120,610 220,575 320,480 420,445 520,340 620,295 720,180 820,70"/>
+      <polygon id="head" points="842,40 790,62 832,106" fill="#e5484d"/>
+    </svg>
+    <div id="t1" class="abs">Cicilan rumah</div>
+    <div id="t2" class="abs">NAIK TERUS?</div>
+  </div>
+  <div id="calm" class="abs"><b>Tenang,</b><span>ada cara lain.</span></div>
+  <div id="line" class="abs"></div>
+  <div id="flash" class="abs"></div>
+</div>
+<script>
+  const S = STUDIO, $ = id => document.getElementById(id);
+  const rnd = S.rng(7), rain = $('rain'), drops = [];
+  for (let i = 0; i < 16; i++) {
+    const d = document.createElement('div');
+    d.className = 'pct'; d.textContent = '%';
+    const size = 70 + rnd() * 90;
+    d.style.fontSize = size + 'px';
+    rain.appendChild(d);
+    drops.push({ d, x: 30 + rnd() * 940, t0: rnd() * 2.2, v: 650 + rnd() * 500, r: (rnd() - .5) * 120, rv: (rnd() - .5) * 160 });
+  }
+  const up = $('up'), L = up.getTotalLength();
+  up.style.strokeDasharray = L;
+  const A = $('A'), t1 = $('t1'), t2 = $('t2'), calm = $('calm'), line = $('line'), flash = $('flash'), head = $('head');
+  const FREEZE = 2.8;
+  window.__timelines["main"] = S.play(function render(t) {
+    const tf = Math.min(t, FREEZE);           // everything stops at the flash
+    drops.forEach(o => {
+      const k = Math.max(0, tf - o.t0);
+      const y = 560 + k * o.v;
+      o.d.style.opacity = k > 0 ? 0.9 * Math.min(1, k / 0.15) * Math.min(1, Math.max(0, (1420 - y) / 160)) : 0;
+      o.d.style.transform = `translate(${o.x}px, ${560 + k * o.v}px) rotate(${o.r + k * o.rv}deg)`;
+    });
+    up.style.strokeDashoffset = L * (1 - S.seg(tf, 0.3, 2.2, 'power2.in'));
+    head.style.opacity = S.seg(tf, 2.35, 0.15);
+    const a = S.seg(tf, 0.05, 0.45, 'expo.out');
+    t1.style.transform = `translateY(${(1 - a) * 60}px)`; t1.style.opacity = a;
+    const b = S.seg(tf, 0.35, 0.45, 'expo.out');
+    const shake = tf > 0.8 ? 1 : 0, g = tf > 1.4 && tf < 1.56;
+    t2.style.opacity = b;
+    t2.style.transform = `translate(${shake * 7 * Math.sin(tf * 71)}px, ${(1 - b) * 70 + shake * 5 * Math.cos(tf * 53)}px) skewX(${g ? -8 : 0}deg)`;
+    t2.style.textShadow = g ? '12px 0 #1fb8a6, -12px 0 #ffffff' : 'none';
+    A.style.opacity = t < FREEZE ? 1 : 0;
+    flash.style.opacity = t >= FREEZE ? Math.max(0, 1 - (t - FREEZE) / 0.35) : 0;
+    const c = S.seg(t, 3.0, 0.55, 'back.out(2)');
+    calm.style.opacity = S.seg(t, 3.0, 0.2);
+    calm.style.transform = `scale(${0.7 + 0.3 * c})`;
+    line.style.transform = `scaleX(${S.seg(t, 3.5, 0.6, 'power3.out')})`;
+  }, { loop: false });
+</script>
+</body>
+</html>

@@ -124,32 +124,131 @@ class Project:
 
 
 # ---------------------------------------------------------------- voice-over
-def vo_audio(P, sc):
-    """Return (path or None, length in seconds). File wins; else text-to-speech draft."""
+VOICE_FX = {
+    # deep, warm male: lower pitch (formants kept), more chest, a little presence, light room
+    'deep': ('rubberband=pitch={pitch}:formant=preserved,equalizer=f=110:t=q:w=1:g=4,'
+             'equalizer=f=3200:t=q:w=1.5:g=2,highpass=f=60,'
+             'acompressor=threshold=0.1:ratio=3:attack=10:release=150,aecho=0.9:0.5:40:0.12'),
+    'clean': 'highpass=f=70,acompressor=threshold=0.12:ratio=2.5:attack=10:release=150',
+    'none': 'anull',
+}
+
+
+def say_text(text, tts):
+    """Spelling the voice engine reads (captions keep the real text)."""
+    out = text
+    for a, b in (tts.get('say') or {}).items():
+        out = re.sub(r'\b' + re.escape(a) + r'\b', b, out, flags=re.I)
+    if tts.get('engine') == 'mbrola':
+        out = re.sub(r'(?i)sy(?=[aeiou])', lambda m: m.group(0)[0] + 'iy', out)  # id1 has no "sy"
+    return out
+
+
+def google_tts(text, tts, raw):
+    """Google Cloud Text-to-Speech. The key comes from the network proxy (saved credential) or
+    GOOGLE_TTS_API_KEY; it is never printed."""
+    import base64, urllib.request
+    body = {'input': {'text': text},
+            'voice': {'languageCode': tts.get('language', 'id-ID'), 'name': tts.get('voice', 'id-ID-Wavenet-C')},
+            'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 48000,
+                            'speakingRate': float(tts.get('rate', 1.0)), 'pitch': float(tts.get('semitones', -2))}}
+    req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize',
+                                 data=json.dumps(body).encode(), method='POST',
+                                 headers={'Content-Type': 'application/json',
+                                          'X-Goog-Api-Key': os.environ.get('GOOGLE_TTS_API_KEY', 'proxy-injected')})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            open(raw, 'wb').write(base64.b64decode(json.load(r)['audioContent']))
+    except Exception as e:  # noqa: BLE001
+        raise StepError(f'Google TTS failed: {str(e)[:200]}')
+
+
+def tts_line(P, text, tts):
+    """One spoken line -> cached 48 kHz stereo wav. Returns (path, seconds)."""
+    engine = tts.get('engine', 'espeak')
+    fx = tts.get('fx', 'deep' if engine == 'mbrola' else 'none')
+    spoken = say_text(text, tts)
+    key = dhash('vo2', spoken, {k: v for k, v in tts.items() if k != 'say'})
+    out = os.path.join(P.cache, f'vo-{key}.wav')
+    if not os.path.exists(out):
+        raw = out + '.raw.wav'
+        if engine == 'espeak':
+            sh(['espeak-ng', '-v', tts.get('voice', 'id'), '-s', str(int(tts.get('speed', 165))), '-w', raw, spoken])
+        elif engine == 'mbrola':
+            if not os.path.exists('/usr/share/mbrola/id1'):
+                raise StepError('MBROLA voice missing. Install: apt-get install -y mbrola mbrola-id1')
+            sh(['espeak-ng', '-v', tts.get('voice', 'mb-id1'), '-s', str(int(tts.get('speed', 150))),
+                '-p', str(int(tts.get('pitch_base', 35))), '-g', str(int(tts.get('gap', 2))), '-w', raw, spoken])
+        elif engine == 'google':
+            google_tts(spoken, tts, raw)
+        else:
+            raise StepError(f'unknown TTS engine "{engine}" (espeak, mbrola, google, none) or give vo.file')
+        chain = VOICE_FX.get(fx, fx).format(pitch=float(tts.get('deep_pitch', 0.86)))
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
+            f'aresample=48000,{chain},silenceremove=start_periods=1:start_threshold=-50dB,'
+            f'areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,loudnorm=I=-16:TP=-1.5',
+            '-ar', '48000', '-ac', '2', out])
+        os.remove(raw)
+    return out, probe_dur(out)
+
+
+def fit_line(P, path, length, room):
+    """Speed a line up (at most 1.3x) so it ends before `room` seconds."""
+    if room <= 0 or length <= room:
+        return path, length, None
+    f = min(1.3, length / room)
+    out = path.replace('.wav', f'-x{f:.3f}.wav')
+    if not os.path.exists(out):
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', path, '-af', f'atempo={f:.4f}', out])
+    new = probe_dur(out)
+    return out, new, (f'line is {length:.1f}s for a {room:.1f}s slot; sped up {f:.2f}x' +
+                      ('' if new <= room + 0.05 else ', still too long: shorten the text or the slot'))
+
+
+def vo_scene(P, sc, dur):
+    """The scene's voice-over as one track. Returns (path, at, length, lines, warnings);
+    lines = [(text, at, length)] in scene seconds, for captions."""
     vo = sc.get('vo') or {}
     if vo.get('file'):
         p = P.path(vo['file'])
         if not os.path.exists(p):
             raise StepError(f'voice-over file not found: {vo["file"]}')
-        return p, probe_dur(p)
-    text = (vo.get('text') or '').strip()
-    engine = vo.get('engine', P.cfg.get('tts', {}).get('engine', 'espeak'))
-    if not text or engine == 'none':
-        return None, 0.0
-    tts = P.cfg.get('tts', {})
-    voice = vo.get('voice', tts.get('voice', 'id'))
-    speed = int(vo.get('speed', tts.get('speed', 165)))
-    key = dhash('vo', text, engine, voice, speed)
-    out = os.path.join(P.cache, f'vo-{key}.wav')
+        n = probe_dur(p)
+        at = float(vo.get('at', 0))
+        return p, at, n, [((vo.get('captions') or vo.get('text') or ''), at, n)], []
+    tts = dict(P.cfg.get('tts', {}))
+    tts.update({k: v for k, v in vo.items() if k not in ('text', 'lines', 'at', 'gain', 'captions', 'file')})
+    lines = vo.get('lines') or ([{'text': vo['text'], 'at': vo.get('at', 0.3)}] if vo.get('text') else [])
+    lines = [l for l in lines if (l.get('text') or '').strip()]
+    if not lines or tts.get('engine') == 'none':
+        return None, 0.0, 0.0, [], []
+    built, warns = [], []
+    for i, l in enumerate(lines):
+        p, n = tts_line(P, l['text'].strip(), tts)
+        at = float(l.get('at', 0.3))
+        nxt = float(lines[i + 1].get('at', 0)) if i + 1 < len(lines) else (dur if dur else 0)
+        if vo.get('fit', P.cfg.get('tts', {}).get('fit', True)) and nxt:
+            p, n, w = fit_line(P, p, n, nxt - at - 0.15)
+            if w:
+                warns.append(f'"{l["text"][:30]}…": {w}')
+        built.append((p, at, n, l['text'].strip()))
+    first = built[0][1]
+    if len(built) == 1:
+        p, at, n, t = built[0]
+        return p, at, n, [(t, at, n)], warns
+    key = dhash('voscene', [(fhash(p), at) for p, at, _, _ in built])
+    out = os.path.join(P.cache, f'voscene-{key}.wav')
     if not os.path.exists(out):
-        if engine != 'espeak':
-            raise StepError(f'unknown TTS engine "{engine}". Use "espeak", "none", or give vo.file')
-        raw = out + '.raw.wav'
-        sh(['espeak-ng', '-v', voice, '-s', str(speed), '-w', raw, text])
-        sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af', 'loudnorm=I=-16:TP=-1.5,aresample=48000',
-            '-ac', '2', out])
-        os.remove(raw)
-    return out, probe_dur(out)
+        cmd, flt = ['ffmpeg', '-v', 'error', '-y'], []
+        for i, (p, at, _, _) in enumerate(built):
+            cmd += ['-i', p]
+            ms = int(round((at - first) * 1000))
+            flt.append(f'[{i}:a]adelay={ms}:all=1[l{i}]')
+        flt.append(''.join(f'[l{i}]' for i in range(len(built))) +
+                   f'amix=inputs={len(built)}:normalize=0:duration=longest[o]')
+        sh(cmd + ['-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '2', '-ar', str(SR), out])
+    end = max(at + n for _, at, n, _ in built)
+    return out, first, end - first, [(t, at, n) for _, at, n, t in built], warns
 
 
 # ---------------------------------------------------------------- timing
@@ -157,25 +256,21 @@ def timeline(P, build_vo=True):
     """Resolve every scene's start, length and voice-over. Returns list of dicts."""
     rows, t = [], 0.0
     for sc in P.scenes:
-        err, vo_path, vo_len = None, None, 0.0
+        err, vo_path, vo_len, vo_at, lines, warn = None, None, 0.0, 0.0, [], []
+        d = sc.get('dur', 'auto')
+        fixed = None if d in (None, 'auto') else float(d)
         if build_vo:
             try:
-                vo_path, vo_len = vo_audio(P, sc)
+                vo_path, vo_at, vo_len, lines, warn = vo_scene(P, sc, fixed)
             except StepError as e:
                 err = str(e)
-        vo_at = float((sc.get('vo') or {}).get('at', 0.3 if vo_len else 0))
-        d = sc.get('dur', 'auto')
-        if d in (None, 'auto'):
-            dur = max(2.0, vo_at + vo_len + float(sc.get('pad', 0.5)))
-        else:
-            dur = float(d)
+        dur = fixed if fixed else max(2.0, vo_at + vo_len + float(sc.get('pad', 0.5)))
         frames = max(1, round(dur * P.fps))
         dur = frames / P.fps
-        warn = []
         if vo_len and vo_at + vo_len > dur + 0.05:
             warn.append(f'voice-over ends at {vo_at + vo_len:.1f}s but the scene is {dur:.1f}s')
         rows.append(dict(sc=sc, id=sc['id'], start=t, dur=dur, frames=frames, vo=vo_path,
-                         vo_len=vo_len, vo_at=vo_at, err=err, warn=warn))
+                         vo_len=vo_len, vo_at=vo_at, lines=lines, err=err, warn=warn))
         t += dur
     return rows
 
@@ -338,9 +433,15 @@ def fx_filter(P, f, dur):
                     'vignette, grain, glitch, bw, text)')
 
 
-def caption_chunks(text, words_per, start, length):
-    words = text.split()
-    chunks = [' '.join(words[i:i + words_per]) for i in range(0, len(words), words_per)]
+def caption_chunks(text, words_per, start, length, max_chars=0):
+    words, chunks, cur = text.split(), [], []
+    for w in words:  # at most `words_per` words, and at most `max_chars` characters when set
+        if cur and (len(cur) >= words_per or (max_chars and len(' '.join(cur + [w])) > max_chars)):
+            chunks.append(' '.join(cur))
+            cur = []
+        cur.append(w)
+    if cur:
+        chunks.append(' '.join(cur))
     total = sum(len(c) + 1 for c in chunks) or 1
     out, t = [], start
     for c in chunks:
@@ -350,15 +451,18 @@ def caption_chunks(text, words_per, start, length):
     return out
 
 
-def drawtext(P, tf, a, b, pos, size, box=True, color='white'):
+def drawtext(P, tf, a, b, pos, size, box=True, color='white', fontfile=None, y=None, boxcolor='black@0.55'):
+    yy = y
     y = {'top': f'h*0.1', 'center': '(h-text_h)/2', 'bottom': 'h*0.82-text_h/2'}.get(pos, 'h*0.82-text_h/2')
     x = 'w*0.07' if pos == 'left' else '(w-text_w)/2'
     if pos == 'left':
         y = '(h-text_h)/2'
-    s = (f"drawtext=fontfile='{font()}':textfile='{tf}':fontsize={size}:fontcolor={color}:"
+    if yy is not None:
+        y = f'h*{float(yy)}-text_h/2'
+    s = (f"drawtext=fontfile='{fontfile or font()}':textfile='{tf}':fontsize={size}:fontcolor={color}:"
          f"x={x}:y={y}:enable='between(t,{a:.3f},{b:.3f})'")
     if box:
-        s += f":box=1:boxcolor=black@0.55:boxborderw={int(size * 0.35)}"
+        s += f":box=1:boxcolor={boxcolor}:boxborderw={int(size * 0.35)}"
     return s
 
 
@@ -369,11 +473,15 @@ def build_post(P, sc, row, vis_path, vis_key):
     if isinstance(cap, dict):
         capcfg.update(cap)
         cap = capcfg.get('on', True)
-    text = ((sc.get('vo') or {}).get('captions') or (sc.get('vo') or {}).get('text') or '').strip()
-    use_cap = bool(cap and text and row['vo_len'])
+    lines = row.get('lines') or []
+    over = (sc.get('vo') or {}).get('captions')
+    if over and len(lines) == 1:
+        lines = [(over, lines[0][1], lines[0][2])]
+    use_cap = bool(cap and lines and row['vo_len'])
+    cfont = P.path(capcfg['font']) if capcfg.get('font') else font()
     if not vfx and not use_cap:
         return vis_path, vis_key, False
-    key = dhash('post', vis_key, vfx, use_cap and [text, capcfg, row['vo_len'], row['vo_at']], font())
+    key = dhash('post', vis_key, vfx, use_cap and [lines, capcfg], cfont, fhash(cfont))
     out = os.path.join(P.cache, f'post-{sc["id"]}-{key}.mp4')
     if os.path.exists(out):
         return out, key, False
@@ -399,8 +507,11 @@ def build_post(P, sc, row, vis_path, vis_key):
                                   f.get('box', False), f.get('color', 'white')))
     if use_cap:
         size = int(float(capcfg.get('size', 0.05)) * P.H)
-        for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), row['vo_at'], row['vo_len']):
-            chain.append(drawtext(P, tfile(c), a, b, capcfg.get('pos', 'bottom'), size))
+        for text, at, ln in lines:
+            for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0))):
+                chain.append(drawtext(P, tfile(c), a, b, capcfg.get('pos', 'bottom'), size,
+                                      capcfg.get('box', True), capcfg.get('color', 'white'),
+                                      fontfile=cfont, y=capcfg.get('y'), boxcolor=capcfg.get('boxcolor', 'black@0.55')))
     chain.append('format=yuv420p')
     tmp = out + '.tmp.mp4'
     sh(['ffmpeg', '-v', 'error', '-y', '-i', vis_path, '-vf', ','.join(chain), '-frames:v', str(row['frames'])]
@@ -437,6 +548,12 @@ SFX_RECIPES = {
     'typing': (1.0, "anoisesrc=d=1:c=white:a=0.7", "highpass=f=2500,volume='if(lt(mod(t,0.11),0.02),1,0)':eval=frame"),
     'cash': (0.8, "sine=f=2093:d=0.8", "afade=t=out:st=0.01:d=0.79,volume=0.6"),
     'error': (0.5, "sine=f=180:d=0.5", "afade=t=out:st=0.3:d=0.2,volume=0.8"),
+    'glitch': (0.4, "anoisesrc=d=0.4:c=white:a=0.8", "volume='if(lt(mod(t,0.05),0.025),1,0.1)':eval=frame,bandpass=f=1800:w=2500,acrusher=bits=4:mode=log:aa=1,afade=t=out:st=0.3:d=0.1"),
+    'stamp': (0.5, "anoisesrc=d=0.5:c=brown:a=1", "lowpass=f=260,afade=t=out:st=0.01:d=0.45,volume=3"),
+    'chime': (1.6, "aevalsrc='0.35*sin(2*PI*1046.5*t)*exp(-3*t)+0.3*sin(2*PI*1568*t)*exp(-3*(t-0.12))*gte(t,0.12)+0.25*sin(2*PI*2093*t)*exp(-3*(t-0.24))*gte(t,0.24)':s=48000:d=1.6", "aecho=0.8:0.6:90:0.25"),
+    'keys': (0.7, "aevalsrc='0.3*sin(2*PI*3520*t)*exp(-14*t)+0.25*sin(2*PI*4186*(t-0.09))*exp(-14*(t-0.09))*gte(t,0.09)+0.25*sin(2*PI*3951*(t-0.21))*exp(-14*(t-0.21))*gte(t,0.21)':s=48000:d=0.7", "highpass=f=1500"),
+    'kaching': (1.2, "aevalsrc='0.5*(random(0)-0.5)*exp(-25*t)+0.35*sin(2*PI*2637*(t-0.08))*exp(-4*(t-0.08))*gte(t,0.08)+0.3*sin(2*PI*3136*(t-0.08))*exp(-4*(t-0.08))*gte(t,0.08)':s=48000:d=1.2", "aecho=0.8:0.5:60:0.2"),
+    'bounce': (0.3, "aevalsrc='0.6*sin(2*PI*(180+900*t)*t)*exp(-9*t)':s=48000:d=0.3", "anull"),
 }
 
 
@@ -463,6 +580,23 @@ def sfx_path(P, name):
     return p
 
 
+def sfx_rate(P, path, rate):
+    """Same sound, pitched by `rate` (1.122 = +2 semitones)."""
+    out = os.path.join(P.cache, f'sfx-{fhash(path)[:10]}-r{rate:.4f}.wav')
+    if not os.path.exists(out):
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', path, '-af', f'asetrate={int(SR * rate)},aresample={SR}', out])
+    return out
+
+
+def sfx_trim(P, path, dur):
+    """Cut a sound to `dur` seconds with a short fade."""
+    out = os.path.join(P.cache, f'sfx-{fhash(path)[:10]}-d{dur:.3f}.wav')
+    if not os.path.exists(out):
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', path, '-af',
+            f'atrim=0:{dur:.3f},afade=t=out:st={max(0, dur - 0.05):.3f}:d=0.05', out])
+    return out
+
+
 def music_path(P):
     m = P.cfg.get('music') or {}
     if m.get('file'):
@@ -470,6 +604,12 @@ def music_path(P):
         if not os.path.exists(p):
             raise StepError(f'music file not found: {m["file"]}')
         return p
+    if m.get('synth') == 'lofi':
+        bpm = int(m.get('bpm', 100))
+        out = os.path.join(VENDOR, f'music-lofi-{bpm}.wav')
+        if not os.path.exists(out):
+            sh([sys.executable, os.path.join(ROOT, 'lofi.py'), out, '--bpm', str(bpm)])
+        return out
     if m.get('synth'):
         out = os.path.join(VENDOR, 'music-pad.wav')
         if not os.path.exists(out):
@@ -490,7 +630,12 @@ def audio_items(P, rows):
         if r['vo']:
             items.append(('vo', r['vo'], r['start'] + r['vo_at'], float((sc.get('vo') or {}).get('gain', 0)), r['id']))
         for s in sc.get('sfx') or []:
-            items.append(('sfx', sfx_path(P, s['name']), r['start'] + float(s.get('at', 0)),
+            path = sfx_path(P, s['name'])
+            if s.get('rate') and float(s['rate']) != 1:
+                path = sfx_rate(P, path, float(s['rate']))
+            if s.get('dur'):
+                path = sfx_trim(P, path, float(s['dur']))
+            items.append(('sfx', path, r['start'] + float(s.get('at', 0)),
                           float(s.get('gain', -6)), s['name']))
     return items
 
@@ -526,9 +671,11 @@ def build_audio(P, rows, total):
         cmd += ['-stream_loop', '-1', '-i', mp]
         fo = max(0, total - 1.5)
         flt.append(f'[{j}:a]aformat=sample_rates={SR}:channel_layouts=stereo,atrim=0:{total:.3f},'
-                   f'volume={float(m.get("gain", -18))}dB,afade=t=in:d=0.8,afade=t=out:st={fo:.3f}:d=1.5[mu]')
+                   f'volume={float(m.get("gain", -18))}dB,afade=t=in:d=0.8,afade=t=out:st={fo:.3f}:d=1.5'
+                   + (f",lowpass=f=450:enable='lt(t,{float(m['muffle_until']):.3f})'" if m.get('muffle_until') else '')
+                   + '[mu]')
         if vo and m.get('duck', True):
-            flt.append('[mu][key]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[mud]')
+            flt.append(f'[mu][key]sidechaincompress=threshold=0.02:ratio={float(m.get("duck_ratio", 10))}:attack=15:release=350[mud]')
             buses.append('[mud]')
         else:
             buses.append('[mu]')
@@ -783,7 +930,9 @@ def cmd_sheet(a):
             note=sc.get('note', ''), visual=dict(kind=vis.get('kind'), text=vis.get('text'),
                                                   src=vis.get('src'), motion=vis.get('motion')),
             background=sc.get('background') or (vis.get('bg') and f'colour {vis.get("bg")}') or '',
-            vo=dict(text=(sc.get('vo') or {}).get('text', ''), at=round(r['start'] + r['vo_at'], 3),
+            vo=dict(text=' '.join(t for t, _, _ in r['lines']) or (sc.get('vo') or {}).get('text', ''),
+                    lines=[dict(text=t, t=round(r['start'] + a, 3), len=round(n, 2)) for t, a, n in r['lines']],
+                    at=round(r['start'] + r['vo_at'], 3),
                     len=round(r['vo_len'], 2), source='file' if (sc.get('vo') or {}).get('file') else
                     ('draft voice' if r['vo'] else 'none')),
             sfx=[dict(name=s['name'], t=round(r['start'] + float(s.get('at', 0)), 3), gain=s.get('gain', -6))
