@@ -45,7 +45,43 @@ Always give a `fallback` so a render never fails when a network voice is missing
 - `fit: true` speeds a line up to 1.3× to fit its slot; if `render` warns, lengthen the
   scene `dur` or shorten the line rather than going faster.
 
-## 3. Positive backsound that stays under the voice
+## 3. Emotion and intonation per phrase (don't read flat)
+
+Give every line, or every phrase inside a line, a `mood` that matches what it says. Each
+mood shifts speed, pitch and loudness from the base voice (works for edge, google and
+mbrola). Split a line into `parts`; they are joined with short pauses (`pause`, seconds,
+default 0.12) and captions show the joined text.
+
+```json
+"vo": {"lines": [
+  {"at": 0.3, "parts": [
+    {"text": "Kerennya,", "mood": "wow", "pause": 0.2},
+    {"text": "cicilanmu flat sampai lunas!", "mood": "tegas", "pause": 0.15},
+    {"text": "Nggak ikut naik, walau suku bunga naik.", "mood": "semangat"}]},
+  {"at": 5.5, "text": "Yuk, konsultasi dulu!", "mood": "ajakan"}
+]}
+```
+
+| mood | use for | rate % / pitch Hz / volume % |
+|---|---|---|
+| `tanya` | questions, curiosity ("Lagi cari rumah?") | -3 / +16 / +2 |
+| `semangat` | excitement, good news | +10 / +20 / +12 |
+| `wow` | amazement ("Kerennya,") | -6 / +26 / +10 |
+| `tegas` | the key point, a promise | -8 / -6 / +12 |
+| `jelas` | explaining facts, definitions | -5 / -2 / 0 |
+| `hangat` | greeting, friendly | -3 / +8 / +2 |
+| `lega` | relief, reassurance ("Tenang…") | -12 / -6 / -3 |
+| `ajakan` | call to action | +6 / +14 / +12 |
+| `segera` | urgency ("segera dilelang!") | +12 / +10 / +14 |
+| `netral` | no change | 0 / 0 / 0 |
+
+Custom or tuned moods: `tts.moods: {"bisik": {"rate": -10, "pitch": -4, "volume": -8}}`.
+Tips: contrast drives emotion: put a calm `jelas` phrase before a `semangat` or `tegas`
+one; end questions with "?" and excitement with "!"; a comma after a hook word ("Nah,",
+"Kerennya,") plus `pause` 0.2 gives a natural beat. Pauses and slow moods make a line longer:
+check `render` for "sped up" warnings and give the scene more time if needed.
+
+## 4. Positive backsound that stays under the voice
 
 ```json
 "music": {"synth": "upbeat", "bpm": 118, "gain": -21, "duck": true, "duck_ratio": 8}
@@ -57,13 +93,13 @@ Always give a `fallback` so a render never fails when a network voice is missing
   `ffmpeg -i out.mp4 -af volumedetect -f null -` (mean around -19 dB, max under -1 dB).
 - A real track the person owns goes in `media/` as `music.file`.
 
-## 4. Positive vibes on screen
+## 5. Positive vibes on screen
 
 Prefer warm and happy cues: gold/tosca, sparkles, confetti, bounce and elastic ease,
 `chime`, `ding` (`rate` 1.12 = higher, happier), `pop`, `kaching`, `bounce`.
 Avoid alarming cues unless asked: red warnings, shakes, glitch, `boom`, `impact`, `error`.
 
-## 5. Check before saying it is done
+## 6. Check before saying it is done
 
 1. `render`, then read the render's warnings (fallback used? lines sped up?).
 2. Listen proxy: `volumedetect` on the output; look at stills of changed scenes.

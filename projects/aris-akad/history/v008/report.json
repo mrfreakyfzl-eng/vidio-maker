@@ -1,0 +1,28 @@
+{
+ "v": 8,
+ "at": "2026-12-17 03:33:58",
+ "file": "out/aris-akad-v008.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07"
+ ],
+ "audio_changed": true,
+ "note": "Kontras emosi suara diperbesar"
+}

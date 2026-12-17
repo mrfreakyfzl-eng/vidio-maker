@@ -1,0 +1,12 @@
+{
+ "v": 11,
+ "at": "2026-12-17 03:35:25",
+ "file": "out/aris-akad-v011.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [],
+ "failed": [],
+ "changed": [],
+ "audio_changed": true,
+ "note": "Limiter tanpa auto-level: puncak di bawah -1 dB"
+}

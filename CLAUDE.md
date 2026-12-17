@@ -41,7 +41,8 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
   `{kind: "html", src: "scenes/s02"}`, `{kind: "image", src, motion: zoom-in|zoom-out|none,
   amount, pan: left|right}`, `{kind: "video", src, in}`, `{kind: "color", color}`.
 - `vo`: `{text, file?, at, gain, voice, speed, captions?}` or `{lines: [{text, at}]}` for
-  several lines placed at seconds in the scene. A `file` (the person's recording) wins
+  several lines placed at seconds in the scene. A line can have `mood` (tanya semangat wow
+  tegas jelas hangat lega ajakan segera netral) or `parts: [{text, mood, pause}]` for intonation. A `file` (the person's recording) wins
   over the synthetic voice. Lines that run long are sped up (max 1.3x) to fit; `render`
   warns.
 - `sfx`: `[{name, at, gain}]`, `at` in seconds from the scene start. Built-in names:

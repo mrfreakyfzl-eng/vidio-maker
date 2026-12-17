@@ -186,8 +186,8 @@ def edge_tts(text, tts, raw):
     except ImportError:
         raise StepError('edge-tts missing. Install: pip install edge-tts')
     cmd = [sys.executable, '-m', 'edge_tts', '--voice', tts.get('voice', 'id-ID-ArdiNeural'),
-           '--rate', tts.get('rate', '+0%'), '--pitch', tts.get('pitch', '+0Hz'),
-           '--volume', tts.get('volume', '+0%'), '--text', text, '--write-media', raw]
+           f"--rate={tts.get('rate', '+0%')}", f"--pitch={tts.get('pitch', '+0Hz')}",
+           f"--volume={tts.get('volume', '+0%')}", '--text', text, '--write-media', raw]
     proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
     if proxy:  # edge-tts (aiohttp) ignores proxy variables unless told
         cmd[3:3] = ['--proxy', proxy]
@@ -196,12 +196,91 @@ def edge_tts(text, tts, raw):
         raise StepError(f'edge-tts failed: {(r.stderr or r.stdout).strip().splitlines()[-1:] or "no audio"}')
 
 
+# Emotions as changes to speed (%), pitch (Hz) and loudness (%) from the base voice. A line or a
+# part of a line picks one with "mood"; project tts.moods can add or override presets.
+MOODS = {
+    'netral':   {'rate': 0,   'pitch': 0,   'volume': 0},
+    'tanya':    {'rate': -3, 'pitch': 16, 'volume': 2},    # curious question
+    'semangat': {'rate': 10, 'pitch': 20, 'volume': 12},   # excited
+    'wow':      {'rate': -6, 'pitch': 26, 'volume': 10},    # amazed, "kerennya"
+    'tegas':    {'rate': -8, 'pitch': -6, 'volume': 12},   # confident, the key point
+    'jelas':    {'rate': -5, 'pitch': -2, 'volume': 0},    # explaining, easy to follow
+    'hangat':   {'rate': -3, 'pitch': 8, 'volume': 2},    # friendly, warm
+    'lega':     {'rate': -12, 'pitch': -6, 'volume': -3},   # relief, "tenang"
+    'ajakan':   {'rate': 6, 'pitch': 14, 'volume': 12},   # call to action
+    'segera':   {'rate': 12, 'pitch': 10, 'volume': 14},   # urgency, "segera"
+}
+
+
+def _num(v, default=0.0):
+    m = re.match(r'\s*([+-]?\d+(?:\.\d+)?)', str(v if v is not None else default))
+    return float(m.group(1)) if m else float(default)
+
+
+def apply_mood(tts, mood):
+    """Return tts settings with a mood applied, in the terms each engine understands."""
+    if not mood:
+        return tts
+    presets = {**MOODS, **(tts.get('moods') or {})}
+    m = presets.get(mood) if isinstance(mood, str) else mood
+    if m is None:
+        raise StepError(f'unknown mood "{mood}" (moods: {", ".join(sorted(presets))})')
+    r, pt, vl = float(m.get('rate', 0)), float(m.get('pitch', 0)), float(m.get('volume', 0))
+    t = {k: v for k, v in tts.items() if k != 'moods'}
+    e = t.get('engine', 'espeak')
+    if e == 'edge':
+        t['rate'] = f"{int(round(_num(t.get('rate'), 0) + r)):+d}%"
+        t['pitch'] = f"{int(round(_num(t.get('pitch'), 0) + pt)):+d}Hz"
+        t['volume'] = f"{int(round(_num(t.get('volume'), 0) + vl)):+d}%"
+    elif e == 'google':
+        t['rate'] = round(float(t.get('rate', 1.0)) * (1 + r / 100), 3)
+        if 'Chirp' not in str(t.get('voice', '')):
+            t['semitones'] = round(float(t.get('semitones') or 0) + pt / 8, 2)
+    else:  # mbrola / espeak
+        t['speed'] = int(round(float(t.get('speed', 160)) * (1 + r / 100)))
+        t['pitch_base'] = int(max(0, min(99, float(t.get('pitch_base', 50)) + pt * 1.2)))
+    if vl:
+        t['gain_db'] = round(vl * 0.12, 2)  # loudness after normalisation (+10% -> +1.2 dB)
+    if t.get('fallback'):
+        t['fallback'] = apply_mood({**t['fallback'], 'moods': tts.get('moods')}, mood)
+    return t
+
+
+def line_text(l):
+    """A vo line's words: its text, or its parts joined."""
+    if l.get('parts'):
+        return ' '.join((p.get('text') or '').strip() for p in l['parts'] if (p.get('text') or '').strip())
+    return (l.get('text') or '').strip()
+
+
+def tts_parts(P, l, tts):
+    """A line made of parts, each with its own mood, joined with short pauses."""
+    if not l.get('parts'):
+        return tts_line(P, l['text'].strip(), apply_mood(tts, l.get('mood')))
+    segs = []
+    for i, part in enumerate(l['parts']):
+        if not (part.get('text') or '').strip():
+            continue
+        p, _ = tts_line(P, part['text'].strip(), apply_mood(tts, part.get('mood') or l.get('mood')))
+        segs.append((p, float(part.get('pause', 0.12)) if i < len(l['parts']) - 1 else 0.0))
+    key = dhash('parts', [(fhash(p), pz) for p, pz in segs])
+    out = os.path.join(P.cache, f'voline-{key}.wav')
+    if not os.path.exists(out):
+        cmd, flt = ['ffmpeg', '-v', 'error', '-y'], []
+        for i, (p, pz) in enumerate(segs):
+            cmd += ['-i', p]
+            flt.append(f'[{i}:a]apad=pad_dur={pz}[s{i}]')
+        flt.append(''.join(f'[s{i}]' for i in range(len(segs))) + f'concat=n={len(segs)}:v=0:a=1[o]')
+        sh(cmd + ['-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '2', '-ar', str(SR), out])
+    return out, probe_dur(out)
+
+
 def tts_line(P, text, tts):
     """One spoken line -> cached 48 kHz stereo wav. Returns (path, seconds)."""
     engine = tts.get('engine', 'espeak')
     fx = tts.get('fx', 'deep' if engine == 'mbrola' else 'none')
     spoken = say_text(text, tts)
-    key = dhash('vo2', spoken, {k: v for k, v in tts.items() if k != 'say'})
+    key = dhash('vo3', spoken, {k: v for k, v in tts.items() if k != 'say'})
     out = os.path.join(P.cache, f'vo-{key}.wav')
     if not os.path.exists(out):
         raw = out + '.raw.wav'
@@ -230,7 +309,8 @@ def tts_line(P, text, tts):
         chain = VOICE_FX.get(fx, fx).format(pitch=float(tts.get('deep_pitch', 0.86)))
         sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
             f'aresample=48000,{chain},silenceremove=start_periods=1:start_threshold=-50dB,'
-            f'areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,loudnorm=I=-16:TP=-1.5',
+            f'areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse,loudnorm=I=-16:TP=-1.5'
+            + (f",volume={tts['gain_db']}dB,alimiter=limit=0.89:level=disabled" if tts.get('gain_db') else ''),
             '-ar', '48000', '-ac', '2', out])
         os.remove(raw)
     return out, probe_dur(out)
@@ -261,21 +341,21 @@ def vo_scene(P, sc, dur):
         at = float(vo.get('at', 0))
         return p, at, n, [((vo.get('captions') or vo.get('text') or ''), at, n)], []
     tts = dict(P.cfg.get('tts', {}))
-    tts.update({k: v for k, v in vo.items() if k not in ('text', 'lines', 'at', 'gain', 'captions', 'file')})
+    tts.update({k: v for k, v in vo.items() if k not in ('text', 'lines', 'at', 'gain', 'captions', 'file', 'mood')})
     lines = vo.get('lines') or ([{'text': vo['text'], 'at': vo.get('at', 0.3)}] if vo.get('text') else [])
-    lines = [l for l in lines if (l.get('text') or '').strip()]
+    lines = [l for l in lines if line_text(l)]
     if not lines or tts.get('engine') == 'none':
         return None, 0.0, 0.0, [], []
     built, warns = [], []
     for i, l in enumerate(lines):
-        p, n = tts_line(P, l['text'].strip(), tts)
+        p, n = tts_parts(P, l, tts)
         at = float(l.get('at', 0.3))
         nxt = float(lines[i + 1].get('at', 0)) if i + 1 < len(lines) else (dur if dur else 0)
         if vo.get('fit', P.cfg.get('tts', {}).get('fit', True)) and nxt:
             p, n, w = fit_line(P, p, n, nxt - at - 0.15)
             if w:
-                warns.append(f'"{l["text"][:30]}…": {w}')
-        built.append((p, at, n, l['text'].strip()))
+                warns.append(f'"{line_text(l)[:30]}…": {w}')
+        built.append((p, at, n, line_text(l)))
     first = built[0][1]
     if len(built) == 1:
         p, at, n, t = built[0]
@@ -689,7 +769,7 @@ def build_audio(P, rows, total):
     items = audio_items(P, rows)
     m = P.cfg.get('music') or {}
     mp = music_path(P)
-    key = dhash('audio', [(k, fhash(p), round(t, 3), g) for k, p, t, g, _ in items],
+    key = dhash('audio3', [(k, fhash(p), round(t, 3), g) for k, p, t, g, _ in items],
                 mp and fhash(mp), m, round(total, 3))
     out = os.path.join(P.cache, f'audio-{key}.wav')
     if os.path.exists(out):
@@ -728,7 +808,7 @@ def build_audio(P, rows, total):
         sh(['ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', f'anullsrc=r={SR}:cl=stereo', '-t', f'{total:.3f}', out])
         return out, key, True
     flt.append(f'{"".join(buses)}amix=inputs={len(buses)}:normalize=0:duration=longest,'
-               f'apad,atrim=0:{total:.3f},alimiter=limit=0.95[out]')
+               f'apad,atrim=0:{total:.3f},alimiter=limit=0.84:level=disabled[out]')
     sh(cmd + ['-filter_complex', ';'.join(flt), '-map', '[out]', '-ac', '2', '-ar', str(SR), out + '.tmp.wav'])
     os.replace(out + '.tmp.wav', out)
     return out, key, True

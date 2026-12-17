@@ -1,0 +1,18 @@
+{
+ "v": 9,
+ "at": "2026-12-17 03:34:21",
+ "file": "out/aris-akad-v009.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [
+  "s03",
+  "s05"
+ ],
+ "failed": [],
+ "changed": [
+  "s03",
+  "s05"
+ ],
+ "audio_changed": true,
+ "note": "Kontras emosi suara diperbesar (perbaikan nada negatif)"
+}

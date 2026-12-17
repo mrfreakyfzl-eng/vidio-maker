@@ -1,0 +1,24 @@
+{
+ "v": 12,
+ "at": "2026-12-17 03:36:07",
+ "file": "out/aris-akad-v012.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [
+  "s01",
+  "s02",
+  "s04",
+  "s06",
+  "s07"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s02",
+  "s04",
+  "s06",
+  "s07"
+ ],
+ "audio_changed": true,
+ "note": "Suara dibangun ulang: volume per emosi kini terasa"
+}

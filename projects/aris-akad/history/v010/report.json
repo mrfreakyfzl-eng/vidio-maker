@@ -1,0 +1,12 @@
+{
+ "v": 10,
+ "at": "2026-12-17 03:35:11",
+ "file": "out/aris-akad-v010.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [],
+ "failed": [],
+ "changed": [],
+ "audio_changed": true,
+ "note": "Puncak audio diturunkan ke sekitar -1.5 dB"
+}
