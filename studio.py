@@ -124,12 +124,20 @@ class Project:
 
 
 # ---------------------------------------------------------------- voice-over
+def warn(msg):
+    print(f'  ! {msg}', file=sys.stderr, flush=True)
+
+
 VOICE_FX = {
     # deep, warm male: lower pitch (formants kept), more chest, a little presence, light room
     'deep': ('rubberband=pitch={pitch}:formant=preserved,equalizer=f=110:t=q:w=1:g=4,'
              'equalizer=f=3200:t=q:w=1.5:g=2,highpass=f=60,'
              'acompressor=threshold=0.1:ratio=3:attack=10:release=150,aecho=0.9:0.5:40:0.12'),
     'clean': 'highpass=f=70,acompressor=threshold=0.12:ratio=2.5:attack=10:release=150',
+    # energetic, upfront male: a little lower (formants kept), presence and air, firmer compression
+    'energetic': ('rubberband=pitch={pitch}:formant=preserved,highpass=f=80,equalizer=f=150:t=q:w=1:g=2,'
+                  'equalizer=f=3000:t=q:w=1.2:g=3.5,equalizer=f=8000:t=q:w=1.5:g=2,'
+                  'acompressor=threshold=0.08:ratio=4:attack=5:release=90'),
     'none': 'anull',
 }
 
@@ -148,10 +156,13 @@ def google_tts(text, tts, raw):
     """Google Cloud Text-to-Speech. The key comes from the network proxy (saved credential) or
     GOOGLE_TTS_API_KEY; it is never printed."""
     import base64, urllib.request
+    voice = tts.get('voice', 'id-ID-Wavenet-C')
+    audio = {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 48000, 'speakingRate': float(tts.get('rate', 1.0))}
+    if 'Chirp' not in voice and tts.get('semitones') is not None:  # Chirp 3 HD voices take no pitch
+        audio['pitch'] = float(tts['semitones'])
     body = {'input': {'text': text},
-            'voice': {'languageCode': tts.get('language', 'id-ID'), 'name': tts.get('voice', 'id-ID-Wavenet-C')},
-            'audioConfig': {'audioEncoding': 'LINEAR16', 'sampleRateHertz': 48000,
-                            'speakingRate': float(tts.get('rate', 1.0)), 'pitch': float(tts.get('semitones', -2))}}
+            'voice': {'languageCode': tts.get('language', 'id-ID'), 'name': voice},
+            'audioConfig': audio}
     req = urllib.request.Request('https://texttospeech.googleapis.com/v1/text:synthesize',
                                  data=json.dumps(body).encode(), method='POST',
                                  headers={'Content-Type': 'application/json',
@@ -180,7 +191,14 @@ def tts_line(P, text, tts):
             sh(['espeak-ng', '-v', tts.get('voice', 'mb-id1'), '-s', str(int(tts.get('speed', 150))),
                 '-p', str(int(tts.get('pitch_base', 35))), '-g', str(int(tts.get('gap', 2))), '-w', raw, spoken])
         elif engine == 'google':
-            google_tts(spoken, tts, raw)
+            try:
+                google_tts(spoken, tts, raw)
+            except StepError as e:
+                fb = tts.get('fallback')
+                if not fb:
+                    raise
+                warn(f'{e}; using the fallback voice ({fb.get("engine")}) for this render')
+                return tts_line(P, text, {**{k: v for k, v in tts.items() if k == 'say'}, **fb})
         else:
             raise StepError(f'unknown TTS engine "{engine}" (espeak, mbrola, google, none) or give vo.file')
         chain = VOICE_FX.get(fx, fx).format(pitch=float(tts.get('deep_pitch', 0.86)))

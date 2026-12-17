@@ -53,7 +53,8 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
 - Project level: `captions` {on, pos, words, chars, size, y, font, color, box, boxcolor},
   `music` {file | synth: "pad"|"lofi", bpm, gain, duck, duck_ratio, muffle_until},
   `tts` {engine: espeak|mbrola|google|none, voice, speed, pitch_base, fx: deep|clean|none,
-  deep_pitch, fit, say: {word: respelling}}, width/height/fps.
+  deep_pitch, fit, rate, semitones, say: {word: respelling}, fallback: {tts used when google
+  fails, e.g. no key yet}}, width/height/fps. fx `energetic` = bright, upfront voice.
 - Voice: `mbrola` + `mb-id1` + fx `deep` is the offline deep male voice (synthetic).
   `google` uses Google Cloud TTS (voice id-ID-Wavenet-C): it needs a key for
   texttospeech.googleapis.com; ask for it with request_credential, never in chat.

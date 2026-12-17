@@ -1,8 +1,8 @@
 {
  "project": "aris-akad",
  "title": "Kenalan Akad Syariah bareng Aris",
- "version": 3,
- "updated": "2026-12-17 03:16",
+ "version": 4,
+ "updated": "2026-12-17 03:21",
  "width": 1080,
  "height": 1920,
  "fps": 30,
@@ -13,7 +13,7 @@
   "gain": -17,
   "duck": true
  },
- "full": "media/aris-akad/full-v003-e4db8f1a8c.mp4",
+ "full": "media/aris-akad/full-v004-6b89a69619.mp4",
  "scenes": [
   {
    "id": "s01",
@@ -36,16 +36,16 @@
      {
       "text": "Cicilan rumah naik terus gara-gara bunga?",
       "t": 0.25,
-      "len": 2.61
+      "len": 2.31
      },
      {
       "text": "Tenang, ada cara lain.",
       "t": 3.0,
-      "len": 1.63
+      "len": 1.39
      }
     ],
     "at": 0.25,
-    "len": 4.38,
+    "len": 4.14,
     "source": "draft voice"
    },
    "sfx": [
@@ -77,13 +77,11 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s01-3596d2ab9abd.jpg",
-   "clip": "media/aris-akad/s01-3596d2ab9abd.mp4",
+   "thumb": "media/aris-akad/s01-e11da5e8bc15.jpg",
+   "clip": "media/aris-akad/s01-e11da5e8bc15.mp4",
    "status": "ok",
    "error": [],
-   "warnings": [
-    "\"Cicilan rumah naik terus gara-…\": line is 2.7s for a 2.6s slot; sped up 1.03x"
-   ]
+   "warnings": []
   },
   {
    "id": "s02",
@@ -106,11 +104,11 @@
      {
       "text": "Halo, aku Aris. Yuk kenalan sama akad syariah dalam satu menit!",
       "t": 5.3,
-      "len": 4.56
+      "len": 4.19
      }
     ],
     "at": 5.3,
-    "len": 4.56,
+    "len": 4.19,
     "source": "draft voice"
    },
    "sfx": [
@@ -152,13 +150,11 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s02-cbb55b481532.jpg",
-   "clip": "media/aris-akad/s02-cbb55b481532.mp4",
+   "thumb": "media/aris-akad/s02-912945b8b358.jpg",
+   "clip": "media/aris-akad/s02-912945b8b358.mp4",
    "status": "ok",
    "error": [],
-   "warnings": [
-    "\"Halo, aku Aris. Yuk kenalan sa…\": line is 4.9s for a 4.5s slot; sped up 1.08x"
-   ]
+   "warnings": []
   },
   {
    "id": "s03",
@@ -181,11 +177,11 @@
      {
       "text": "Akad itu kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal.",
       "t": 10.3,
-      "len": 8.16
+      "len": 7.19
      }
     ],
     "at": 10.3,
-    "len": 8.16,
+    "len": 7.19,
     "source": "draft voice"
    },
    "sfx": [
@@ -222,13 +218,11 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s03-ead41b7f2ba1.jpg",
-   "clip": "media/aris-akad/s03-ead41b7f2ba1.mp4",
+   "thumb": "media/aris-akad/s03-de72aa535962.jpg",
+   "clip": "media/aris-akad/s03-de72aa535962.mp4",
    "status": "ok",
    "error": [],
-   "warnings": [
-    "\"Akad itu kesepakatan di awal. …\": line is 8.5s for a 8.1s slot; sped up 1.04x"
-   ]
+   "warnings": []
   },
   {
    "id": "s04",
@@ -251,21 +245,21 @@
      {
       "text": "Ada murabahah, akad jual beli, harga disepakati di awal.",
       "t": 18.9,
-      "len": 4.03
+      "len": 3.42
      },
      {
       "text": "Musyarakah mutanaqisah, patungan, porsi bank berkurang bertahap.",
       "t": 24.1,
-      "len": 4.54
+      "len": 3.91
      },
      {
       "text": "Dan ijarah, akad sewa, biayanya sesuai kesepakatan akad.",
       "t": 29.0,
-      "len": 3.88
+      "len": 3.35
      }
     ],
     "at": 18.9,
-    "len": 13.98,
+    "len": 13.45,
     "source": "draft voice"
    },
    "sfx": [
@@ -342,8 +336,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s04-c48b993230b1.jpg",
-   "clip": "media/aris-akad/s04-c48b993230b1.mp4",
+   "thumb": "media/aris-akad/s04-f8729459de7f.jpg",
+   "clip": "media/aris-akad/s04-f8729459de7f.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -369,11 +363,11 @@
      {
       "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas. Nggak ikut naik walau suku bunga naik.",
       "t": 34.3,
-      "len": 6.83
+      "len": 5.85
      }
     ],
     "at": 34.3,
-    "len": 6.83,
+    "len": 5.85,
     "source": "draft voice"
    },
    "sfx": [
@@ -395,8 +389,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s05-e53517d40a56.jpg",
-   "clip": "media/aris-akad/s05-e53517d40a56.mp4",
+   "thumb": "media/aris-akad/s05-e772368dd0b3.jpg",
+   "clip": "media/aris-akad/s05-e772368dd0b3.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -422,11 +416,11 @@
      {
       "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta di Bekasi dan Bogor, segera dilelang!",
       "t": 43.3,
-      "len": 8.45
+      "len": 7.23
      }
     ],
     "at": 43.3,
-    "len": 8.45,
+    "len": 7.23,
     "source": "draft voice"
    },
    "sfx": [
@@ -501,8 +495,8 @@
     }
    ],
    "captions": true,
-   "thumb": "media/aris-akad/s06-891414523d73.jpg",
-   "clip": "media/aris-akad/s06-891414523d73.mp4",
+   "thumb": "media/aris-akad/s06-329ddd6a4f24.jpg",
+   "clip": "media/aris-akad/s06-329ddd6a4f24.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -528,11 +522,11 @@
      {
       "text": "Yuk, konsultasi dulu. Kirim DM untuk detail dan lokasinya!",
       "t": 54.3,
-      "len": 4.61
+      "len": 3.96
      }
     ],
     "at": 54.3,
-    "len": 4.61,
+    "len": 3.96,
     "source": "draft voice"
    },
    "sfx": [
@@ -574,8 +568,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s07-751edfcb7281.jpg",
-   "clip": "media/aris-akad/s07-751edfcb7281.mp4",
+   "thumb": "media/aris-akad/s07-3c726431fbe0.jpg",
+   "clip": "media/aris-akad/s07-3c726431fbe0.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -627,6 +621,23 @@
    "failed": [],
    "note": "badge s05 satu baris, % tidak menutupi caption",
    "audio_changed": false
+  },
+  {
+   "v": 4,
+   "at": "2026-12-17 03:20:20",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "failed": [],
+   "note": "VO lebih energik: Google Chirp3-HD Puck (cadangan MBROLA energik jika belum ada key)",
+   "audio_changed": true
   }
  ]
 }

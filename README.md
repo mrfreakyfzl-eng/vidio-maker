@@ -54,7 +54,8 @@ python3 studio.py render demo --quality high       # render akhir kualitas tingg
   - `mbrola` (suara pria Indonesia `mb-id1`) dengan `fx: "deep"`: suara pria berat, offline.
     Tetap terdengar sintetis. Perlu paket `mbrola` dan `mbrola-id1`
     (`apt-get install -y mbrola mbrola-id1`).
-  - `google`: Google Cloud TTS (`id-ID-Wavenet-C`), jauh lebih natural. Perlu API key.
+  - `google`: Google Cloud TTS (mis. `id-ID-Chirp3-HD-Puck`, energik), jauh lebih natural. Perlu API key.
+    Selama key belum ada, `tts.fallback` dipakai otomatis.
   - `espeak`: draft paling cepat, terdengar seperti robot.
   Satu adegan bisa punya beberapa kalimat di detik tertentu: `vo.lines: [{text, at}]`.
   Ejaan khusus untuk pelafalan: `tts.say: {"kata": "ejaan"}`.

@@ -5,13 +5,21 @@
  "fps": 30,
  "style": "tosca + emas, Poppins",
  "tts": {
-  "engine": "mbrola",
-  "voice": "mb-id1",
-  "speed": 150,
-  "pitch_base": 35,
-  "fx": "deep",
-  "deep_pitch": 0.86,
-  "fit": true
+  "engine": "google",
+  "voice": "id-ID-Chirp3-HD-Puck",
+  "rate": 1.1,
+  "fx": "energetic",
+  "deep_pitch": 0.97,
+  "fit": true,
+  "fallback": {
+   "engine": "mbrola",
+   "voice": "mb-id1",
+   "speed": 172,
+   "pitch_base": 55,
+   "fx": "energetic",
+   "deep_pitch": 0.93,
+   "fit": true
+  }
  },
  "captions": {
   "on": true,
