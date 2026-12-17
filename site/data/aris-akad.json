@@ -1,8 +1,8 @@
 {
  "project": "aris-akad",
  "title": "Kenalan Akad Syariah bareng Aris",
- "version": 12,
- "updated": "2026-12-17 03:36",
+ "version": 13,
+ "updated": "2026-12-17 03:47",
  "width": 1080,
  "height": 1920,
  "fps": 30,
@@ -13,7 +13,7 @@
   "gain": -21,
   "duck": true
  },
- "full": "media/aris-akad/full-v012-3494b547e7.mp4",
+ "full": "media/aris-akad/full-v013-19b3ebfbce.mp4",
  "scenes": [
   {
    "id": "s01",
@@ -82,8 +82,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s01-682403f0c7f6.jpg",
-   "clip": "media/aris-akad/s01-682403f0c7f6.mp4",
+   "thumb": "media/aris-akad/s01-eda6e512f752.jpg",
+   "clip": "media/aris-akad/s01-eda6e512f752.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -155,8 +155,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s02-749483aab834.jpg",
-   "clip": "media/aris-akad/s02-749483aab834.mp4",
+   "thumb": "media/aris-akad/s02-ffb9cec3b97f.jpg",
+   "clip": "media/aris-akad/s02-ffb9cec3b97f.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -223,8 +223,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s03-55e7ff2afd99.jpg",
-   "clip": "media/aris-akad/s03-55e7ff2afd99.mp4",
+   "thumb": "media/aris-akad/s03-0351c1bd7a33.jpg",
+   "clip": "media/aris-akad/s03-0351c1bd7a33.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -341,8 +341,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s04-044987c949fa.jpg",
-   "clip": "media/aris-akad/s04-044987c949fa.mp4",
+   "thumb": "media/aris-akad/s04-822591761a15.jpg",
+   "clip": "media/aris-akad/s04-822591761a15.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -394,8 +394,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s05-ba7d94167b1b.jpg",
-   "clip": "media/aris-akad/s05-ba7d94167b1b.mp4",
+   "thumb": "media/aris-akad/s05-2f4d4f66d13e.jpg",
+   "clip": "media/aris-akad/s05-2f4d4f66d13e.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -495,8 +495,8 @@
     }
    ],
    "captions": true,
-   "thumb": "media/aris-akad/s06-755ac2ea8afc.jpg",
-   "clip": "media/aris-akad/s06-755ac2ea8afc.mp4",
+   "thumb": "media/aris-akad/s06-5e08a9f71cfd.jpg",
+   "clip": "media/aris-akad/s06-5e08a9f71cfd.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -508,7 +508,7 @@
    "start": 54.0,
    "end": 60.0,
    "dur": 6.0,
-   "note": "Aris berjabat tangan, bounce-in. \"Yuk, konsultasi dulu!\" dan \"Akad jelas, rumah impian jadi lebih dekat.\" Tombol Kirim DM, Simpan, Bagikan muncul berurutan. DM @consumerareabekasi.",
+   "note": "Aris berjabat tangan, bounce-in. \"Yuk, konsultasi dulu!\" dan \"Akad jelas, rumah impian jadi lebih dekat.\" Tombol Kirim DM, Simpan, Bagikan muncul berurutan. Teks \"DM untuk detail & lokasi\" (tanpa nama akun).",
    "visual": {
     "kind": "html",
     "text": null,
@@ -568,8 +568,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s07-82a0650fc91d.jpg",
-   "clip": "media/aris-akad/s07-82a0650fc91d.mp4",
+   "thumb": "media/aris-akad/s07-88fe6288c8df.jpg",
+   "clip": "media/aris-akad/s07-88fe6288c8df.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -745,6 +745,17 @@
    "failed": [],
    "note": "Suara dibangun ulang: volume per emosi kini terasa",
    "audio_changed": true
+  },
+  {
+   "v": 13,
+   "at": "2026-12-17 03:46:24",
+   "duration": 60.0,
+   "changed": [
+    "s07"
+   ],
+   "failed": [],
+   "note": "Nama akun Instagram dihapus dari adegan Ajakan",
+   "audio_changed": false
   }
  ]
 }
