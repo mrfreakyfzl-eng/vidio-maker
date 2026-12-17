@@ -1,8 +1,8 @@
 {
  "project": "aris-akad",
  "title": "Kenalan Akad Syariah bareng Aris",
- "version": 4,
- "updated": "2026-12-17 03:21",
+ "version": 6,
+ "updated": "2026-12-17 03:27",
  "width": 1080,
  "height": 1920,
  "fps": 30,
@@ -10,10 +10,10 @@
  "style": "tosca + emas, Poppins",
  "music": {
   "file": "draft pad",
-  "gain": -17,
+  "gain": -21,
   "duck": true
  },
- "full": "media/aris-akad/full-v004-6b89a69619.mp4",
+ "full": "media/aris-akad/full-v006-2130c73b2b.mp4",
  "scenes": [
   {
    "id": "s01",
@@ -22,7 +22,7 @@
    "start": 0.0,
    "end": 5.0,
    "dur": 5.0,
-   "note": "Label % merah berjatuhan, grafik cicilan merah naik, teks \"NAIK TERUS?\" bergetar (glitch di 1,4 dtk). Flash putih di 2,8 dtk, semua hilang, lalu \"Tenang, ada cara lain.\" emas.",
+   "note": "Aris berjalan masuk dengan ceria, kilau emas naik, judul \"Pengin cicilan rumah / YANG TENANG?\", lalu \"Ada caranya, lho!\" dengan konfeti.",
    "visual": {
     "kind": "html",
     "text": null,
@@ -31,54 +31,59 @@
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
    "vo": {
-    "text": "Cicilan rumah naik terus gara-gara bunga? Tenang, ada cara lain.",
+    "text": "Pengin cicilan rumah yang bikin hati tenang? Ada caranya, lho!",
     "lines": [
      {
-      "text": "Cicilan rumah naik terus gara-gara bunga?",
+      "text": "Pengin cicilan rumah yang bikin hati tenang?",
       "t": 0.25,
-      "len": 2.31
+      "len": 1.56
      },
      {
-      "text": "Tenang, ada cara lain.",
+      "text": "Ada caranya, lho!",
       "t": 3.0,
-      "len": 1.39
+      "len": 1.24
      }
     ],
     "at": 0.25,
-    "len": 4.14,
+    "len": 3.99,
     "source": "draft voice"
    },
    "sfx": [
     {
      "name": "whoosh",
-     "t": 0.0,
-     "gain": -8
+     "t": 0.1,
+     "gain": -6
     },
     {
-     "name": "glitch",
-     "t": 1.4,
-     "gain": -12
+     "name": "pop",
+     "t": 0.3,
+     "gain": -6
     },
     {
-     "name": "riser",
-     "t": 0.8,
-     "gain": -12
+     "name": "bounce",
+     "t": 0.6,
+     "gain": -6
     },
     {
-     "name": "boom",
-     "t": 2.8,
-     "gain": -4
+     "name": "chime",
+     "t": 0.7,
+     "gain": -6
     },
     {
      "name": "pop",
      "t": 3.0,
-     "gain": -9
+     "gain": -6
+    },
+    {
+     "name": "kaching",
+     "t": 3.05,
+     "gain": -4
     }
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s01-e11da5e8bc15.jpg",
-   "clip": "media/aris-akad/s01-e11da5e8bc15.mp4",
+   "thumb": "media/aris-akad/s01-519d98261858.jpg",
+   "clip": "media/aris-akad/s01-519d98261858.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -104,11 +109,11 @@
      {
       "text": "Halo, aku Aris. Yuk kenalan sama akad syariah dalam satu menit!",
       "t": 5.3,
-      "len": 4.19
+      "len": 3.96
      }
     ],
     "at": 5.3,
-    "len": 4.19,
+    "len": 3.96,
     "source": "draft voice"
    },
    "sfx": [
@@ -128,7 +133,7 @@
      "gain": -9
     },
     {
-     "name": "impact",
+     "name": "ding",
      "t": 6.9,
      "gain": -10
     },
@@ -150,8 +155,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s02-912945b8b358.jpg",
-   "clip": "media/aris-akad/s02-912945b8b358.mp4",
+   "thumb": "media/aris-akad/s02-be31ecb70cde.jpg",
+   "clip": "media/aris-akad/s02-be31ecb70cde.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -177,11 +182,11 @@
      {
       "text": "Akad itu kesepakatan di awal. Barangnya apa, harganya berapa, dan cara bayarnya bagaimana. Semua jelas sejak awal.",
       "t": 10.3,
-      "len": 7.19
+      "len": 7.75
      }
     ],
     "at": 10.3,
-    "len": 7.19,
+    "len": 7.75,
     "source": "draft voice"
    },
    "sfx": [
@@ -218,8 +223,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s03-de72aa535962.jpg",
-   "clip": "media/aris-akad/s03-de72aa535962.mp4",
+   "thumb": "media/aris-akad/s03-4b10b2d84160.jpg",
+   "clip": "media/aris-akad/s03-4b10b2d84160.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -245,21 +250,21 @@
      {
       "text": "Ada murabahah, akad jual beli, harga disepakati di awal.",
       "t": 18.9,
-      "len": 3.42
+      "len": 3.44
      },
      {
       "text": "Musyarakah mutanaqisah, patungan, porsi bank berkurang bertahap.",
       "t": 24.1,
-      "len": 3.91
+      "len": 3.43
      },
      {
       "text": "Dan ijarah, akad sewa, biayanya sesuai kesepakatan akad.",
       "t": 29.0,
-      "len": 3.35
+      "len": 3.37
      }
     ],
     "at": 18.9,
-    "len": 13.45,
+    "len": 13.47,
     "source": "draft voice"
    },
    "sfx": [
@@ -336,8 +341,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s04-f8729459de7f.jpg",
-   "clip": "media/aris-akad/s04-f8729459de7f.mp4",
+   "thumb": "media/aris-akad/s04-1f17789b0471.jpg",
+   "clip": "media/aris-akad/s04-1f17789b0471.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -363,11 +368,11 @@
      {
       "text": "Kerennya, di akad jual beli, cicilanmu flat sampai lunas. Nggak ikut naik walau suku bunga naik.",
       "t": 34.3,
-      "len": 5.85
+      "len": 5.61
      }
     ],
     "at": 34.3,
-    "len": 5.85,
+    "len": 5.61,
     "source": "draft voice"
    },
    "sfx": [
@@ -389,8 +394,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s05-e772368dd0b3.jpg",
-   "clip": "media/aris-akad/s05-e772368dd0b3.mp4",
+   "thumb": "media/aris-akad/s05-ce4648fda614.jpg",
+   "clip": "media/aris-akad/s05-ce4648fda614.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -416,11 +421,11 @@
      {
       "text": "Nah, lagi cari rumah? Ada rumah lelang dengan harga aset di bawah 500 juta di Bekasi dan Bogor, segera dilelang!",
       "t": 43.3,
-      "len": 7.23
+      "len": 6.33
      }
     ],
     "at": 43.3,
-    "len": 7.23,
+    "len": 6.33,
     "source": "draft voice"
    },
    "sfx": [
@@ -433,16 +438,6 @@
      "name": "pop",
      "t": 43.4,
      "gain": -9
-    },
-    {
-     "name": "riser",
-     "t": 47.0,
-     "gain": -12
-    },
-    {
-     "name": "boom",
-     "t": 47.9,
-     "gain": -5
     },
     {
      "name": "kaching",
@@ -483,6 +478,11 @@
      "name": "swoosh",
      "t": 51.6,
      "gain": -10
+    },
+    {
+     "name": "chime",
+     "t": 47.8,
+     "gain": -4
     }
    ],
    "vfx": [
@@ -495,8 +495,8 @@
     }
    ],
    "captions": true,
-   "thumb": "media/aris-akad/s06-329ddd6a4f24.jpg",
-   "clip": "media/aris-akad/s06-329ddd6a4f24.mp4",
+   "thumb": "media/aris-akad/s06-59177a0016b3.jpg",
+   "clip": "media/aris-akad/s06-59177a0016b3.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -522,11 +522,11 @@
      {
       "text": "Yuk, konsultasi dulu. Kirim DM untuk detail dan lokasinya!",
       "t": 54.3,
-      "len": 3.96
+      "len": 4.0
      }
     ],
     "at": 54.3,
-    "len": 3.96,
+    "len": 4.0,
     "source": "draft voice"
    },
    "sfx": [
@@ -568,8 +568,8 @@
    ],
    "vfx": [],
    "captions": true,
-   "thumb": "media/aris-akad/s07-3c726431fbe0.jpg",
-   "clip": "media/aris-akad/s07-3c726431fbe0.mp4",
+   "thumb": "media/aris-akad/s07-42faffed76b5.jpg",
+   "clip": "media/aris-akad/s07-42faffed76b5.mp4",
    "status": "ok",
    "error": [],
    "warnings": []
@@ -638,6 +638,34 @@
    "failed": [],
    "note": "VO lebih energik: Google Chirp3-HD Puck (cadangan MBROLA energik jika belum ada key)",
    "audio_changed": true
+  },
+  {
+   "v": 5,
+   "at": "2026-12-17 03:26:56",
+   "duration": 60.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07"
+   ],
+   "failed": [],
+   "note": "Suara natural energik (edge-tts Ardi), backsound upbeat pelan, hook positif",
+   "audio_changed": true
+  },
+  {
+   "v": 6,
+   "at": "2026-12-17 03:27:30",
+   "duration": 60.0,
+   "changed": [
+    "s01"
+   ],
+   "failed": [],
+   "note": "Judul hook dikecilkan agar tidak menyentuh tepi",
+   "audio_changed": false
   }
  ]
 }

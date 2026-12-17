@@ -51,10 +51,12 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
 - `vfx`: `[{fx, at, dur, amount}]`: punch zoom shake flash fade-in fade-out blur vignette
   grain glitch bw, and `text` (`text`, `pos` top|center|bottom|left, `size`, `box`).
 - Project level: `captions` {on, pos, words, chars, size, y, font, color, box, boxcolor},
-  `music` {file | synth: "pad"|"lofi", bpm, gain, duck, duck_ratio, muffle_until},
-  `tts` {engine: espeak|mbrola|google|none, voice, speed, pitch_base, fx: deep|clean|none,
+  `music` {file | synth: "pad"|"lofi"|"upbeat", bpm, gain, duck, duck_ratio, muffle_until},
+  `tts` {engine: edge|google|mbrola|espeak|none, voice, speed, pitch_base, fx: deep|clean|none,
   deep_pitch, fit, rate, semitones, say: {word: respelling}, fallback: {tts used when google
   fails, e.g. no key yet}}, width/height/fps. fx `energetic` = bright, upfront voice.
-- Voice: `mbrola` + `mb-id1` + fx `deep` is the offline deep male voice (synthetic).
+- Voice: read the skill `voice-over-indonesia` (.claude/skills) before any voice or music
+  change. `edge` (edge-tts, id-ID-ArdiNeural, fx `bright`) is the natural default; it needs
+  speech.platform.bing.com allowed. `mbrola` + `mb-id1` is the offline synthetic fallback.
   `google` uses Google Cloud TTS (voice id-ID-Wavenet-C): it needs a key for
   texttospeech.googleapis.com; ask for it with request_credential, never in chat.

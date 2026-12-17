@@ -5,11 +5,11 @@
  "fps": 30,
  "style": "tosca + emas, Poppins",
  "tts": {
-  "engine": "google",
-  "voice": "id-ID-Chirp3-HD-Puck",
-  "rate": 1.1,
-  "fx": "energetic",
-  "deep_pitch": 0.97,
+  "engine": "edge",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+12%",
+  "pitch": "+4Hz",
+  "fx": "bright",
   "fit": true,
   "fallback": {
    "engine": "mbrola",
@@ -31,12 +31,11 @@
   "chars": 24
  },
  "music": {
-  "synth": "lofi",
-  "bpm": 100,
-  "gain": -17,
+  "synth": "upbeat",
+  "bpm": 118,
+  "gain": -21,
   "duck": true,
-  "duck_ratio": 6,
-  "muffle_until": 2.8
+  "duck_ratio": 8
  },
  "scenes": [
   {
@@ -47,11 +46,11 @@
    "vo": {
     "lines": [
      {
-      "text": "Cicilan rumah naik terus gara-gara bunga?",
+      "text": "Pengin cicilan rumah yang bikin hati tenang?",
       "at": 0.25
      },
      {
-      "text": "Tenang, ada cara lain.",
+      "text": "Ada caranya, lho!",
       "at": 3.0
      }
     ]
@@ -61,33 +60,33 @@
     "src": "scenes/s01"
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
-   "note": "Label % merah berjatuhan, grafik cicilan merah naik, teks \"NAIK TERUS?\" bergetar (glitch di 1,4 dtk). Flash putih di 2,8 dtk, semua hilang, lalu \"Tenang, ada cara lain.\" emas.",
+   "note": "Aris berjalan masuk dengan ceria, kilau emas naik, judul \"Pengin cicilan rumah / YANG TENANG?\", lalu \"Ada caranya, lho!\" dengan konfeti.",
    "sfx": [
     {
      "name": "whoosh",
-     "at": 0.0,
-     "gain": -8
-    },
-    {
-     "name": "glitch",
-     "at": 1.4,
-     "gain": -12
-    },
-    {
-     "name": "riser",
-     "at": 0.8,
-     "dur": 2.0,
-     "gain": -12
-    },
-    {
-     "name": "boom",
-     "at": 2.8,
-     "gain": -4
+     "at": 0.1
     },
     {
      "name": "pop",
-     "at": 3.0,
-     "gain": -9
+     "at": 0.3
+    },
+    {
+     "name": "bounce",
+     "at": 0.6
+    },
+    {
+     "name": "chime",
+     "at": 0.7,
+     "gain": -6
+    },
+    {
+     "name": "pop",
+     "at": 3.0
+    },
+    {
+     "name": "kaching",
+     "at": 3.05,
+     "gain": -4
     }
    ]
   },
@@ -128,9 +127,10 @@
      "gain": -9
     },
     {
-     "name": "impact",
+     "name": "ding",
      "at": 1.9,
-     "gain": -10
+     "gain": -10,
+     "rate": 1.12
     },
     {
      "name": "tick",
@@ -381,17 +381,6 @@
      "gain": -9
     },
     {
-     "name": "riser",
-     "at": 4.0,
-     "dur": 0.9,
-     "gain": -12
-    },
-    {
-     "name": "boom",
-     "at": 4.9,
-     "gain": -5
-    },
-    {
      "name": "kaching",
      "at": 5.0,
      "gain": -8
@@ -430,6 +419,11 @@
      "name": "swoosh",
      "at": 8.6,
      "gain": -10
+    },
+    {
+     "name": "chime",
+     "at": 4.8,
+     "gain": -4
     }
    ],
    "vfx": [

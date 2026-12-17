@@ -50,7 +50,9 @@ python3 studio.py render demo --quality high       # render akhir kualitas tingg
 
 ## Batasan saat ini
 
-- **Voice over:** ada tiga pilihan mesin di `tts.engine`:
+- **Voice over:** pilihan mesin di `tts.engine` (panduan lengkap: skill `voice-over-indonesia`):
+  - `edge` (edge-tts, suara `id-ID-ArdiNeural`): natural dan energik, gratis tanpa key.
+    Perlu `pip install edge-tts` dan host `speech.platform.bing.com` diizinkan.
   - `mbrola` (suara pria Indonesia `mb-id1`) dengan `fx: "deep"`: suara pria berat, offline.
     Tetap terdengar sintetis. Perlu paket `mbrola` dan `mbrola-id1`
     (`apt-get install -y mbrola mbrola-id1`).
@@ -63,7 +65,7 @@ python3 studio.py render demo --quality high       # render akhir kualitas tingg
 - **SFX:** 18 suara bawaan dari sintesis (whoosh, pop, impact, riser, glitch, stamp, chime,
   kaching, bounce, …). `rate` mengubah nada, `dur` memotong panjangnya.
   Untuk suara yang lebih bagus, taruh file wav/mp3 di `media/` dan pakai path-nya.
-- **Musik:** `synth: "pad"`, `synth: "lofi"` (loop lo-fi, `bpm`), atau file musikmu sendiri
+- **Musik:** `synth: "upbeat"` (pop ceria), `synth: "lofi"` (santai), `synth: "pad"`, atau file musikmu sendiri
   (`music.file`). `muffle_until` membuat musik teredam sampai detik tertentu.
 - **Transisi** antar adegan berupa potongan langsung (efek fade-in/fade-out bisa dipakai di
   awal atau akhir adegan).

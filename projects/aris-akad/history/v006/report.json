@@ -1,0 +1,16 @@
+{
+ "v": 6,
+ "at": "2026-12-17 03:27:30",
+ "file": "out/aris-akad-v006.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [
+  "s01"
+ ],
+ "failed": [],
+ "changed": [
+  "s01"
+ ],
+ "audio_changed": false,
+ "note": "Judul hook dikecilkan agar tidak menyentuh tepi"
+}

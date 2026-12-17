@@ -138,6 +138,9 @@ VOICE_FX = {
     'energetic': ('rubberband=pitch={pitch}:formant=preserved,highpass=f=80,equalizer=f=150:t=q:w=1:g=2,'
                   'equalizer=f=3000:t=q:w=1.2:g=3.5,equalizer=f=8000:t=q:w=1.5:g=2,'
                   'acompressor=threshold=0.08:ratio=4:attack=5:release=90'),
+    # bright, natural voice (no pitch change): clarity, presence, a little air, even level
+    'bright': ('highpass=f=75,equalizer=f=250:t=q:w=1:g=-1.5,equalizer=f=3500:t=q:w=1.2:g=2.5,'
+               'equalizer=f=9000:t=q:w=1.5:g=2,acompressor=threshold=0.1:ratio=3:attack=5:release=100'),
     'none': 'anull',
 }
 
@@ -174,6 +177,25 @@ def google_tts(text, tts, raw):
         raise StepError(f'Google TTS failed: {str(e)[:200]}')
 
 
+def edge_tts(text, tts, raw):
+    """Microsoft Edge neural voices through edge-tts (github.com/rany2/edge-tts): free, no key.
+    Needs speech.platform.bing.com on the network. Indonesian: id-ID-ArdiNeural (male),
+    id-ID-GadisNeural (female)."""
+    try:
+        import edge_tts as _  # noqa: F401
+    except ImportError:
+        raise StepError('edge-tts missing. Install: pip install edge-tts')
+    cmd = [sys.executable, '-m', 'edge_tts', '--voice', tts.get('voice', 'id-ID-ArdiNeural'),
+           '--rate', tts.get('rate', '+0%'), '--pitch', tts.get('pitch', '+0Hz'),
+           '--volume', tts.get('volume', '+0%'), '--text', text, '--write-media', raw]
+    proxy = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
+    if proxy:  # edge-tts (aiohttp) ignores proxy variables unless told
+        cmd[3:3] = ['--proxy', proxy]
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+    if r.returncode != 0 or not os.path.exists(raw) or os.path.getsize(raw) < 1000:
+        raise StepError(f'edge-tts failed: {(r.stderr or r.stdout).strip().splitlines()[-1:] or "no audio"}')
+
+
 def tts_line(P, text, tts):
     """One spoken line -> cached 48 kHz stereo wav. Returns (path, seconds)."""
     engine = tts.get('engine', 'espeak')
@@ -190,9 +212,13 @@ def tts_line(P, text, tts):
                 raise StepError('MBROLA voice missing. Install: apt-get install -y mbrola mbrola-id1')
             sh(['espeak-ng', '-v', tts.get('voice', 'mb-id1'), '-s', str(int(tts.get('speed', 150))),
                 '-p', str(int(tts.get('pitch_base', 35))), '-g', str(int(tts.get('gap', 2))), '-w', raw, spoken])
-        elif engine == 'google':
+        elif engine in ('google', 'edge'):
             try:
-                google_tts(spoken, tts, raw)
+                if engine == 'google':
+                    google_tts(spoken, tts, raw)
+                else:
+                    raw = out + '.raw.mp3'
+                    edge_tts(spoken, tts, raw)
             except StepError as e:
                 fb = tts.get('fallback')
                 if not fb:
@@ -200,7 +226,7 @@ def tts_line(P, text, tts):
                 warn(f'{e}; using the fallback voice ({fb.get("engine")}) for this render')
                 return tts_line(P, text, {**{k: v for k, v in tts.items() if k == 'say'}, **fb})
         else:
-            raise StepError(f'unknown TTS engine "{engine}" (espeak, mbrola, google, none) or give vo.file')
+            raise StepError(f'unknown TTS engine "{engine}" (edge, google, mbrola, espeak, none) or give vo.file')
         chain = VOICE_FX.get(fx, fx).format(pitch=float(tts.get('deep_pitch', 0.86)))
         sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
             f'aresample=48000,{chain},silenceremove=start_periods=1:start_threshold=-50dB,'
@@ -622,11 +648,12 @@ def music_path(P):
         if not os.path.exists(p):
             raise StepError(f'music file not found: {m["file"]}')
         return p
-    if m.get('synth') == 'lofi':
-        bpm = int(m.get('bpm', 100))
-        out = os.path.join(VENDOR, f'music-lofi-{bpm}.wav')
+    if m.get('synth') in ('lofi', 'upbeat'):
+        kind = m['synth']
+        bpm = int(m.get('bpm', 100 if kind == 'lofi' else 118))
+        out = os.path.join(VENDOR, f'music-{kind}-{bpm}.wav')
         if not os.path.exists(out):
-            sh([sys.executable, os.path.join(ROOT, 'lofi.py'), out, '--bpm', str(bpm)])
+            sh([sys.executable, os.path.join(ROOT, f'{kind}.py'), out, '--bpm', str(bpm)])
         return out
     if m.get('synth'):
         out = os.path.join(VENDOR, 'music-pad.wav')
