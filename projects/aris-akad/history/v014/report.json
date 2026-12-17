@@ -1,0 +1,14 @@
+{
+ "v": 14,
+ "at": "2026-12-17 03:53:12",
+ "file": "out/aris-akad-v014.mp4",
+ "duration": 60.0,
+ "quality": "draft",
+ "built": [],
+ "failed": [],
+ "changed": [
+  "s07"
+ ],
+ "audio_changed": false,
+ "note": "Kembali ke v012 atas permintaan (nama akun Instagram tampil lagi)"
+}

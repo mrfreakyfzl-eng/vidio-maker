@@ -573,7 +573,7 @@
     "src": "scenes/s07"
    },
    "background": "tosca gelap (gradasi #11504d → #072d2d)",
-   "note": "Aris berjabat tangan, bounce-in. \"Yuk, konsultasi dulu!\" dan \"Akad jelas, rumah impian jadi lebih dekat.\" Tombol Kirim DM, Simpan, Bagikan muncul berurutan. Teks \"DM untuk detail & lokasi\" (tanpa nama akun).",
+   "note": "Aris berjabat tangan, bounce-in. \"Yuk, konsultasi dulu!\" dan \"Akad jelas, rumah impian jadi lebih dekat.\" Tombol Kirim DM, Simpan, Bagikan muncul berurutan. DM @consumerareabekasi.",
    "sfx": [
     {
      "name": "whoosh",
