@@ -56,6 +56,8 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
   `tts` {engine: edge|elevenlabs|google|mbrola|espeak|none, voice, speed, pitch_base, fx: deep|clean|none,
   deep_pitch, fit, rate, semitones, say: {word: respelling}, fallback: {tts used when google
   fails, e.g. no key yet}}, width/height/fps. fx `energetic` = bright, upfront voice.
+- Default voice for new projects: `voice-default.json` (creator style: fast, casual, punchy;
+  ElevenLabs when `elevenlabs.voice` is set, else edge Ardi, then mbrola). `studio.py new` uses it.
 - Voice: read the skill `voice-over-indonesia` (.claude/skills) before any voice or music
   change. `edge` (edge-tts, id-ID-ArdiNeural, fx `bright`) is the natural default; it needs
   speech.platform.bing.com allowed. `mbrola` + `mb-id1` is the offline synthetic fallback.

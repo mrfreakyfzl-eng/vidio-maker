@@ -1253,6 +1253,24 @@ def cmd_restore(a):
           f'Render again; scenes that match the cache are not rebuilt.')
 
 
+def default_voice_cfg():
+    p = os.path.join(ROOT, 'voice-default.json')
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+def default_tts():
+    """The studio's default voice (voice-default.json): ElevenLabs when a voice_id is set,
+    else edge; each falls back to the next one so a render never stops."""
+    d = default_voice_cfg()
+    if not d:
+        return dict(engine='espeak', voice='id', speed=165)
+    chain = [d[k] for k in ('elevenlabs', 'edge', 'offline') if d.get(k) and (k != 'elevenlabs' or d[k].get('voice'))]
+    tts = dict(chain[-1])
+    for t in reversed(chain[:-1]):
+        tts = {**t, 'fallback': tts}
+    return tts
+
+
 def cmd_new(a):
     d = os.path.join(PROJECTS, a.name)
     if os.path.exists(d):
@@ -1261,9 +1279,9 @@ def cmd_new(a):
     os.makedirs(os.path.join(d, 'scenes'))
     os.makedirs(os.path.join(d, 'media'))
     cfg = dict(title=a.name, width=W, height=H, fps=30, style=a.style or '',
-               tts=dict(engine='espeak', voice='id', speed=165),
+               tts=default_tts(),
                captions=dict(on=True, pos='bottom', words=4, size=0.05),
-               music=dict(synth='pad', gain=-20, duck=True),
+               music=default_voice_cfg().get('music') or dict(synth='pad', gain=-20, duck=True),
                scenes=[dict(id='s01', title='Pembuka', type='CARD', dur='auto',
                             visual=dict(kind='card', text='Judul *video* kamu', sub='subjudul', bg='#101010'),
                             vo=dict(text='Halo, ini adalah adegan pertama.'),
