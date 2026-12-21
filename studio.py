@@ -17,6 +17,7 @@ Commands (python3 studio.py <command> -h for details):
   notes <name> <file>    list review notes (exported from the sheet) by time and scene
   history <name>         list saved versions
   restore <name> <v>     put a saved version's project.json back
+  clone <voice> <files> --mine  clone your OWN voice with ElevenLabs and make it the default
   eleven-voices [--shared]  list ElevenLabs voice ids (Indonesian library voices with --shared)
   sfx-lib                (re)make the built-in sound effects
 """
@@ -181,14 +182,14 @@ def google_tts(text, tts, raw):
 ELEVEN_API = 'https://api.elevenlabs.io'
 
 
-def eleven_request(path, body=None, timeout=90):
+def eleven_request(path, body=None, timeout=90, raw_body=None):
     """Call the ElevenLabs API. The key comes from the network proxy (a network secret saved on
     the environment for api.elevenlabs.io) or ELEVENLABS_API_KEY; it is never printed."""
     import urllib.request, urllib.error
     key = os.environ.get('ELEVENLABS_API_KEY') or 'sk_proxyinjectedkey0000000000000000000000000000000'
-    req = urllib.request.Request(ELEVEN_API + path, method='POST' if body is not None else 'GET',
-                                 data=json.dumps(body).encode() if body is not None else None,
-                                 headers={'xi-api-key': key, 'Content-Type': 'application/json'})
+    data, ctype = raw_body or ((json.dumps(body).encode(), 'application/json') if body is not None else (None, 'application/json'))
+    req = urllib.request.Request(ELEVEN_API + path, method='POST' if data is not None else 'GET',
+                                 data=data, headers={'xi-api-key': key, 'Content-Type': ctype})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return r.read()
@@ -197,6 +198,21 @@ def eleven_request(path, body=None, timeout=90):
         raise StepError(f'ElevenLabs {e.code}: {detail}')
     except Exception as e:  # noqa: BLE001
         raise StepError(f'ElevenLabs failed: {str(e)[:200]}')
+
+
+def eleven_multipart(path, fields, files, timeout=180):
+    """POST multipart/form-data to ElevenLabs. files = [(field, filepath)]. Returns bytes."""
+    import uuid, mimetypes
+    b = uuid.uuid4().hex
+    out = []
+    for k, v in fields.items():
+        out += [f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()]
+    for k, fp in files:
+        mt = mimetypes.guess_type(fp)[0] or 'application/octet-stream'
+        out += [f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="{os.path.basename(fp)}"\r\n'
+                f'Content-Type: {mt}\r\n\r\n'.encode(), open(fp, 'rb').read(), b'\r\n']
+    out.append(f'--{b}--\r\n'.encode())
+    return eleven_request(path, raw_body=(b''.join(out), f'multipart/form-data; boundary={b}'), timeout=timeout)
 
 
 def eleven_tts(text, tts, raw):
@@ -1290,6 +1306,41 @@ def cmd_new(a):
     print(f'new project: {os.path.relpath(d, ROOT)}  ({W}x{H})')
 
 
+def cmd_clone(a):
+    """Clone the person's OWN voice (or one whose owner agreed) with ElevenLabs Instant Voice
+    Clone: clean each recording (music and noise out), upload, and make it the studio default."""
+    if not a.mine:
+        sys.exit('Clone only your own voice or one whose owner agreed; pass --mine to confirm.')
+    vd = os.path.join(ROOT, 'voices', a.name)  # voices/ is git-ignored: recordings stay off GitHub
+    os.makedirs(vd, exist_ok=True)
+    clean = []
+    for i, src in enumerate(a.files):
+        wav = os.path.join(vd, f'src{i}.mp3')
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', src, '-vn', '-ac', '1', '-ar', '44100', '-b:a', '192k', wav])
+        out = os.path.join(vd, f'clean{i}.mp3')
+        if a.no_isolate:
+            shutil.copy(wav, out)
+        else:
+            print(f'cleaning {os.path.basename(src)} (voice isolator)...')
+            data = eleven_multipart('/v1/audio-isolation', {}, [('audio', wav)])
+            open(out, 'wb').write(data)
+        clean.append(out)
+    print('creating the voice...')
+    r = json.loads(eleven_multipart('/v1/voices/add',
+                                    {'name': a.name, 'description': 'Studio voice (own voice, consented)',
+                                     'remove_background_noise': 'false' if not a.no_isolate else 'true'},
+                                    [('files', p) for p in clean]))
+    vid = r['voice_id']
+    print(f'voice_id: {vid}')
+    if not a.no_default:
+        p = os.path.join(ROOT, 'voice-default.json')
+        d = json.load(open(p))
+        d['elevenlabs']['voice'] = vid
+        d['elevenlabs']['voice_name'] = a.name
+        json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
+        print('voice-default.json: new projects now use this voice')
+
+
 def cmd_eleven_voices(a):
     """List ElevenLabs voices: your own, then (with --shared) Indonesian voices from the library."""
     mine = json.loads(eleven_request('/v1/voices'))
@@ -1327,6 +1378,7 @@ def main():
     p = sp.add_parser('history'); p.add_argument('name'); p.set_defaults(f=cmd_history)
     p = sp.add_parser('restore'); p.add_argument('name'); p.add_argument('version'); p.set_defaults(f=cmd_restore)
     p = sp.add_parser('eleven-voices'); p.add_argument('--shared', action='store_true', help='also list Indonesian library voices'); p.add_argument('--gender', default='male'); p.set_defaults(f=cmd_eleven_voices)
+    p = sp.add_parser('clone'); p.add_argument('name'); p.add_argument('files', nargs='+'); p.add_argument('--mine', action='store_true', help='I confirm this is my own voice or the owner agreed'); p.add_argument('--no-isolate', action='store_true'); p.add_argument('--no-default', action='store_true'); p.set_defaults(f=cmd_clone)
     p = sp.add_parser('sfx-lib'); p.add_argument('--force', action='store_true')
     p.set_defaults(f=lambda a: print('\n'.join(sfx_lib(a.force))))
     a = ap.parse_args()
