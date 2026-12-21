@@ -17,6 +17,7 @@ Commands (python3 studio.py <command> -h for details):
   notes <name> <file>    list review notes (exported from the sheet) by time and scene
   history <name>         list saved versions
   restore <name> <v>     put a saved version's project.json back
+  eleven-voices [--shared]  list ElevenLabs voice ids (Indonesian library voices with --shared)
   sfx-lib                (re)make the built-in sound effects
 """
 import argparse, hashlib, json, math, os, re, shutil, subprocess, sys, time
@@ -177,6 +178,53 @@ def google_tts(text, tts, raw):
         raise StepError(f'Google TTS failed: {str(e)[:200]}')
 
 
+ELEVEN_API = 'https://api.elevenlabs.io'
+
+
+def eleven_request(path, body=None, timeout=90):
+    """Call the ElevenLabs API. The key comes from the network proxy (a network secret saved on
+    the environment for api.elevenlabs.io) or ELEVENLABS_API_KEY; it is never printed."""
+    import urllib.request, urllib.error
+    key = os.environ.get('ELEVENLABS_API_KEY') or 'sk_proxyinjectedkey0000000000000000000000000000000'
+    req = urllib.request.Request(ELEVEN_API + path, method='POST' if body is not None else 'GET',
+                                 data=json.dumps(body).encode() if body is not None else None,
+                                 headers={'xi-api-key': key, 'Content-Type': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return r.read()
+    except urllib.error.HTTPError as e:
+        detail = e.read()[:300].decode('utf-8', 'replace')
+        raise StepError(f'ElevenLabs {e.code}: {detail}')
+    except Exception as e:  # noqa: BLE001
+        raise StepError(f'ElevenLabs failed: {str(e)[:200]}')
+
+
+def eleven_tts(text, tts, raw):
+    """ElevenLabs text to speech (multilingual models speak Indonesian). tts: voice (voice_id),
+    model (eleven_multilingual_v2 | eleven_v3 | eleven_turbo_v2_5), stability, similarity, style,
+    speed (0.7-1.2), boost. Moods change speed, stability and style."""
+    voice = tts.get('voice')
+    if not voice or str(voice).startswith('id-ID'):
+        raise StepError('ElevenLabs needs a voice_id in tts.voice (list them: python3 studio.py eleven-voices)')
+    model = tts.get('model', 'eleven_multilingual_v2')
+    vs = {'stability': float(tts.get('stability', 0.38)),
+          'similarity_boost': float(tts.get('similarity', 0.8)),
+          'style': float(tts.get('style', 0.45)),
+          'use_speaker_boost': bool(tts.get('boost', True)),
+          'speed': max(0.7, min(1.2, float(tts.get('speed', 1.0))))}
+    if model == 'eleven_v3':  # v3 takes stability only as 0, 0.5 or 1
+        vs['stability'] = min((0.0, 0.5, 1.0), key=lambda x: abs(x - vs['stability']))
+    body = {'text': text, 'model_id': model, 'voice_settings': vs}
+    if model != 'eleven_v3':
+        body['language_code'] = tts.get('language', 'id')
+    if tts.get('seed') is not None:
+        body['seed'] = int(tts['seed'])
+    data = eleven_request(f'/v1/text-to-speech/{voice}?output_format=mp3_44100_192', body, timeout=120)
+    if len(data) < 1000:
+        raise StepError('ElevenLabs returned no audio')
+    open(raw, 'wb').write(data)
+
+
 def edge_tts(text, tts, raw):
     """Microsoft Edge neural voices through edge-tts (github.com/rany2/edge-tts): free, no key.
     Needs speech.platform.bing.com on the network. Indonesian: id-ID-ArdiNeural (male),
@@ -232,6 +280,12 @@ def apply_mood(tts, mood):
         t['rate'] = f"{int(round(_num(t.get('rate'), 0) + r)):+d}%"
         t['pitch'] = f"{int(round(_num(t.get('pitch'), 0) + pt)):+d}Hz"
         t['volume'] = f"{int(round(_num(t.get('volume'), 0) + vl)):+d}%"
+    elif e == 'elevenlabs':
+        t['speed'] = round(max(0.7, min(1.2, float(t.get('speed', 1.0)) * (1 + r / 100))), 3)
+        lift = max(0.0, (pt + vl) / 40)  # livelier moods: less stable, more style
+        t['stability'] = round(max(0.15, float(t.get('stability', 0.38)) - 0.12 * lift), 3)
+        t['style'] = round(min(1.0, float(t.get('style', 0.45)) + 0.2 * lift), 3)
+        vl = 0  # loudness is evened out after synthesis; keep the voice's own dynamics
     elif e == 'google':
         t['rate'] = round(float(t.get('rate', 1.0)) * (1 + r / 100), 3)
         if 'Chirp' not in str(t.get('voice', '')):
@@ -291,10 +345,13 @@ def tts_line(P, text, tts):
                 raise StepError('MBROLA voice missing. Install: apt-get install -y mbrola mbrola-id1')
             sh(['espeak-ng', '-v', tts.get('voice', 'mb-id1'), '-s', str(int(tts.get('speed', 150))),
                 '-p', str(int(tts.get('pitch_base', 35))), '-g', str(int(tts.get('gap', 2))), '-w', raw, spoken])
-        elif engine in ('google', 'edge'):
+        elif engine in ('google', 'edge', 'elevenlabs'):
             try:
                 if engine == 'google':
                     google_tts(spoken, tts, raw)
+                elif engine == 'elevenlabs':
+                    raw = out + '.raw.mp3'
+                    eleven_tts(spoken, tts, raw)
                 else:
                     raw = out + '.raw.mp3'
                     edge_tts(spoken, tts, raw)
@@ -305,7 +362,7 @@ def tts_line(P, text, tts):
                 warn(f'{e}; using the fallback voice ({fb.get("engine")}) for this render')
                 return tts_line(P, text, {**{k: v for k, v in tts.items() if k == 'say'}, **fb})
         else:
-            raise StepError(f'unknown TTS engine "{engine}" (edge, google, mbrola, espeak, none) or give vo.file')
+            raise StepError(f'unknown TTS engine "{engine}" (edge, elevenlabs, google, mbrola, espeak, none) or give vo.file')
         chain = VOICE_FX.get(fx, fx).format(pitch=float(tts.get('deep_pitch', 0.86)))
         sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
             f'aresample=48000,{chain},silenceremove=start_periods=1:start_threshold=-50dB,'
@@ -1215,6 +1272,21 @@ def cmd_new(a):
     print(f'new project: {os.path.relpath(d, ROOT)}  ({W}x{H})')
 
 
+def cmd_eleven_voices(a):
+    """List ElevenLabs voices: your own, then (with --shared) Indonesian voices from the library."""
+    mine = json.loads(eleven_request('/v1/voices'))
+    print('Your voices:')
+    for v in mine.get('voices', []):
+        lab = v.get('labels') or {}
+        print(f"  {v['voice_id']}  {v['name']:<22} {lab.get('gender', ''):<7} {lab.get('accent', '')} {lab.get('description', '')} {lab.get('use_case', '')}")
+    if a.shared:
+        q = f"/v1/shared-voices?page_size=40&language=id&gender={a.gender}&sort=usage_character_count_7d"
+        lib = json.loads(eleven_request(q))
+        print('\nLibrary voices (Indonesian):')
+        for v in lib.get('voices', []):
+            print(f"  {v['voice_id']}  {v['name'][:28]:<28} {v.get('gender', ''):<7} {v.get('age', ''):<12} {v.get('use_case', '')}  {(v.get('descriptive') or '')}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
@@ -1236,6 +1308,7 @@ def main():
     p = sp.add_parser('notes'); p.add_argument('name'); p.add_argument('file'); p.set_defaults(f=cmd_notes)
     p = sp.add_parser('history'); p.add_argument('name'); p.set_defaults(f=cmd_history)
     p = sp.add_parser('restore'); p.add_argument('name'); p.add_argument('version'); p.set_defaults(f=cmd_restore)
+    p = sp.add_parser('eleven-voices'); p.add_argument('--shared', action='store_true', help='also list Indonesian library voices'); p.add_argument('--gender', default='male'); p.set_defaults(f=cmd_eleven_voices)
     p = sp.add_parser('sfx-lib'); p.add_argument('--force', action='store_true')
     p.set_defaults(f=lambda a: print('\n'.join(sfx_lib(a.force))))
     a = ap.parse_args()

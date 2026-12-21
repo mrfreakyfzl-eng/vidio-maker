@@ -13,6 +13,7 @@ The person speaks Indonesian: answer in Indonesian. Everything goes in
 
 | engine | voice | sound | needs |
 |---|---|---|---|
+| `elevenlabs` | a stock voice_id (`python3 studio.py eleven-voices --shared` lists Indonesian library voices; pick a native Indonesian male, young, conversational) | most expressive, best for "gaya YouTuber" | API key for `api.elevenlabs.io`, saved by the person as a network secret (header `xi-api-key`) or env `ELEVENLABS_API_KEY`. Never in chat. Host must be allowed. |
 | `edge` | `id-ID-ArdiNeural` (pria), `id-ID-GadisNeural` (wanita) | neural, natural, lively | `pip install edge-tts` ([rany2/edge-tts](https://github.com/rany2/edge-tts)) and host `speech.platform.bing.com` allowed. No key. |
 | `google` | `id-ID-Chirp3-HD-Puck` (pria, ceria), `id-ID-Chirp3-HD-Fenrir` (pria, semangat), `id-ID-Chirp3-HD-Charon` (pria, kalem), `id-ID-Wavenet-B/C` (pria) | neural, very natural | API key for `texttospeech.googleapis.com`, saved as a network secret (header `X-Goog-Api-Key`). Ask with request_credential, never in chat. |
 | `mbrola` | `mb-id1` | synthetic, offline | `apt-get install -y mbrola mbrola-id1` |
@@ -32,6 +33,25 @@ Always give a `fallback` so a render never fails when a network voice is missing
 ```
 
 ## 2. Energetic, not stiff, not deep
+
+**Gaya kreator tech-explainer (cepat, santai, punchy), with a stock voice:**
+
+```json
+"tts": {
+  "engine": "elevenlabs", "voice": "<voice_id>", "model": "eleven_multilingual_v2",
+  "speed": 1.1, "stability": 0.32, "similarity": 0.8, "style": 0.55, "boost": true,
+  "fx": "clean", "fit": true,
+  "fallback": {"engine": "edge", "voice": "id-ID-ArdiNeural", "rate": "+15%", "pitch": "+4Hz", "fx": "bright", "fit": true}
+}
+```
+- Copy the *style* of a reference (tempo, energy, punch on key words), never a real
+  person's voice. Clone only the person's own voice, or one whose owner agreed.
+- Script for that style: very short phrases, spoken slang ("dipadatin", "coba kita buka",
+  "nah", "ternyata"), a hook question first, one `semangat`/`wow` word per line, `pause` 0.05–0.1.
+- `speed` 0.7–1.2 (1.05–1.12 = lively). Lower `stability` (0.25–0.4) = more emotion;
+  `style` 0.4–0.65 = more character. Moods adjust speed, stability and style per part.
+- `eleven_v3` is the most expressive model (stability snaps to 0 / 0.5 / 1); try it when
+  v2 sounds flat. `seed` keeps a take repeatable.
 
 - **edge:** `rate` "+8%" … "+15%" (faster = more energy; over +20% sounds rushed),
   `pitch` "+2Hz" … "+8Hz" (brighter; never negative for "energik"), `volume` "+0%".

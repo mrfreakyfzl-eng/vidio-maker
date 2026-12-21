@@ -53,11 +53,14 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
   grain glitch bw, and `text` (`text`, `pos` top|center|bottom|left, `size`, `box`).
 - Project level: `captions` {on, pos, words, chars, size, y, font, color, box, boxcolor},
   `music` {file | synth: "pad"|"lofi"|"upbeat", bpm, gain, duck, duck_ratio, muffle_until},
-  `tts` {engine: edge|google|mbrola|espeak|none, voice, speed, pitch_base, fx: deep|clean|none,
+  `tts` {engine: edge|elevenlabs|google|mbrola|espeak|none, voice, speed, pitch_base, fx: deep|clean|none,
   deep_pitch, fit, rate, semitones, say: {word: respelling}, fallback: {tts used when google
   fails, e.g. no key yet}}, width/height/fps. fx `energetic` = bright, upfront voice.
 - Voice: read the skill `voice-over-indonesia` (.claude/skills) before any voice or music
   change. `edge` (edge-tts, id-ID-ArdiNeural, fx `bright`) is the natural default; it needs
   speech.platform.bing.com allowed. `mbrola` + `mb-id1` is the offline synthetic fallback.
+  `elevenlabs` (stock voice_id in `voice`, `model`, `speed`, `stability`, `style`) needs
+  api.elevenlabs.io allowed and a key saved by the person as a network secret; list voices with
+  `python3 studio.py eleven-voices --shared`. Never clone a real person's voice without their consent.
   `google` uses Google Cloud TTS (voice id-ID-Wavenet-C): it needs a key for
   texttospeech.googleapis.com; ask for it with request_credential, never in chat.
