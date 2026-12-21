@@ -1,0 +1,26 @@
+{
+ "v": 3,
+ "at": "2026-12-21 05:40:24",
+ "file": "out/take-over-v003.mp4",
+ "duration": 103.0,
+ "quality": "high",
+ "built": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s07",
+  "s10"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s07",
+  "s10"
+ ],
+ "audio_changed": true,
+ "note": "KPR dan OJK dibaca natural (Ka Pe Er, O Je Ka), bukan Ka-A-Pe-Er"
+}
