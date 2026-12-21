@@ -17,7 +17,7 @@ Commands (python3 studio.py <command> -h for details):
   notes <name> <file>    list review notes (exported from the sheet) by time and scene
   history <name>         list saved versions
   restore <name> <v>     put a saved version's project.json back
-  clone <voice> <files> --mine  clone your OWN voice with ElevenLabs and make it the default
+  clone <voice> <files> --mine  clone your OWN voice (local, free) and make it the default
   eleven-voices [--shared]  list ElevenLabs voice ids (Indonesian library voices with --shared)
   sfx-lib                (re)make the built-in sound effects
 """
@@ -345,12 +345,39 @@ def tts_parts(P, l, tts):
     return out, probe_dur(out)
 
 
+VC_PYTHON = os.environ.get('STUDIO_VC_PYTHON') or os.path.join(ROOT, '.venv-vc', 'bin', 'python')
+VC_SETUP = ('python3 -m venv .venv-vc && .venv-vc/bin/pip install chatterbox-tts onnxruntime soundfile "setuptools<81"'
+            ' (needs huggingface.co and us.aws.cdn.hf.co allowed)')
+
+
+def clone_ref(c):
+    ref = c.get('ref') if isinstance(c, dict) else c
+    p = ref if os.path.isabs(ref) else os.path.join(ROOT, ref)
+    if not os.path.exists(p):
+        raise StepError(f'clone reference missing: {ref}. Make it: python3 studio.py clone <name> <recording> --mine')
+    return p
+
+
+def clone_voice(raw, c):
+    """Turn a synthetic take into the cloned voice (tools/voiceclone.py, Chatterbox, local)."""
+    if not os.path.exists(VC_PYTHON):
+        raise StepError(f'voice clone tools missing. Install: {VC_SETUP}')
+    out = raw.rsplit('.', 1)[0] + '.vc.wav'
+    r = subprocess.run([VC_PYTHON, '-I', os.path.join(ROOT, 'tools', 'voiceclone.py'), clone_ref(c), raw, out],
+                       capture_output=True, text=True, timeout=1800)
+    if r.returncode != 0 or not os.path.exists(out):
+        raise StepError('voice clone failed: ' + ((r.stderr or r.stdout).strip().splitlines() or ['?'])[-1])
+    os.remove(raw)
+    return out
+
+
 def tts_line(P, text, tts):
     """One spoken line -> cached 48 kHz stereo wav. Returns (path, seconds)."""
     engine = tts.get('engine', 'espeak')
     fx = tts.get('fx', 'deep' if engine == 'mbrola' else 'none')
     spoken = say_text(text, tts)
-    key = dhash('vo3', spoken, {k: v for k, v in tts.items() if k != 'say'})
+    key = dhash('vo3', spoken, {k: v for k, v in tts.items() if k != 'say'},
+                fhash(clone_ref(tts['clone'])) if tts.get('clone') else '')
     out = os.path.join(P.cache, f'vo-{key}.wav')
     if not os.path.exists(out):
         raw = out + '.raw.wav'
@@ -379,6 +406,11 @@ def tts_line(P, text, tts):
                 return tts_line(P, text, {**{k: v for k, v in tts.items() if k == 'say'}, **fb})
         else:
             raise StepError(f'unknown TTS engine "{engine}" (edge, elevenlabs, google, mbrola, espeak, none) or give vo.file')
+        if tts.get('clone'):
+            try:
+                raw = clone_voice(raw, tts['clone'])
+            except StepError as e:
+                warn(f'{e}; this line keeps the base voice')
         chain = VOICE_FX.get(fx, fx).format(pitch=float(tts.get('deep_pitch', 0.86)))
         sh(['ffmpeg', '-v', 'error', '-y', '-i', raw, '-af',
             f'aresample=48000,{chain},silenceremove=start_periods=1:start_threshold=-50dB,'
@@ -1281,6 +1313,8 @@ def default_tts():
     if not d:
         return dict(engine='espeak', voice='id', speed=165)
     chain = [d[k] for k in ('elevenlabs', 'edge', 'offline') if d.get(k) and (k != 'elevenlabs' or d[k].get('voice'))]
+    if d.get('clone'):  # the clone sits on top of whichever voice speaks the line
+        chain = [{**t, 'clone': d['clone']['ref'], 'fx': 'clean'} for t in chain]
     tts = dict(chain[-1])
     for t in reversed(chain[:-1]):
         tts = {**t, 'fallback': tts}
@@ -1307,10 +1341,14 @@ def cmd_new(a):
 
 
 def cmd_clone(a):
-    """Clone the person's OWN voice (or one whose owner agreed) with ElevenLabs Instant Voice
-    Clone: clean each recording (music and noise out), upload, and make it the studio default."""
+    """Clone the person's OWN voice (or one whose owner agreed). Local (default): take the voice
+    out of the music with Kim Vocal 2 (tools/mdx.py), keep the clearest 10 s as the reference,
+    and make it the studio default: every line is spoken by the base voice, then converted.
+    With --eleven: ElevenLabs Instant Voice Clone instead."""
     if not a.mine:
         sys.exit('Clone only your own voice or one whose owner agreed; pass --mine to confirm.')
+    if not a.eleven:
+        return clone_local(a)
     vd = os.path.join(ROOT, 'voices', a.name)  # voices/ is git-ignored: recordings stay off GitHub
     os.makedirs(vd, exist_ok=True)
     clean = []
@@ -1339,6 +1377,54 @@ def cmd_clone(a):
         d['elevenlabs']['voice_name'] = a.name
         json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
         print('voice-default.json: new projects now use this voice')
+
+
+MDX_URL = 'https://huggingface.co/Acapellas/Kim_Vocal_2.onnx/resolve/main/Kim_Vocal_2.onnx'
+
+
+def clone_local(a):
+    vd = os.path.join(ROOT, 'voices', a.name)  # voices/ is git-ignored: recordings stay off GitHub
+    os.makedirs(vd, exist_ok=True)
+    if not os.path.exists(VC_PYTHON):
+        sys.exit(f'voice clone tools missing. Install: {VC_SETUP}')
+    mix = os.path.join(vd, 'mix44.wav')
+    parts = []
+    for i, f in enumerate(a.files):
+        sh(['ffmpeg', '-v', 'error', '-y', '-i', f, '-vn', '-ac', '2', '-ar', '44100', mix + f'.{i}.wav'])
+        parts.append(mix + f'.{i}.wav')
+    lst = os.path.join(vd, 'list.txt')
+    open(lst, 'w').write(''.join(f"file '{p}'\n" for p in parts))
+    sh(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', mix])
+    voc = os.path.join(vd, 'vocals.wav')
+    if a.no_isolate:
+        shutil.copy(mix, voc)
+    else:
+        model = os.path.join(ROOT, 'voices', '_models', 'Kim_Vocal_2.onnx')
+        if not os.path.exists(model):
+            os.makedirs(os.path.dirname(model), exist_ok=True)
+            print('downloading the vocal separator (66 MB)...')
+            sh(['curl', '-sSfL', '-m', '900', '-o', model, MDX_URL])
+        print('taking the voice out of the music...')
+        sh([VC_PYTHON, '-I', os.path.join(ROOT, 'tools', 'mdx.py'), model, mix, voc])
+    # the clearest 10 s: loudest steady window of speech
+    import wave, array
+    tmp = os.path.join(vd, 'mono16.wav')
+    sh(['ffmpeg', '-v', 'error', '-y', '-i', voc, '-ac', '1', '-ar', '16000', tmp])
+    w = wave.open(tmp); x = array.array('h', w.readframes(w.getnframes())); w.close()
+    sec = [math.sqrt(sum(v * v for v in x[i:i + 16000]) / 16000) for i in range(0, len(x) - 16000, 16000)]
+    span = min(10, len(sec))
+    best = max(range(len(sec) - span + 1), key=lambda i: min(sec[i:i + span]) + sum(sec[i:i + span]) / span)
+    ref = os.path.join(vd, 'ref.wav')
+    sh(['ffmpeg', '-v', 'error', '-y', '-ss', str(best), '-t', str(span), '-i', voc, '-ac', '1', '-ar', '24000',
+        '-af', 'highpass=f=70,loudnorm=I=-18:TP=-2', ref])
+    os.remove(tmp)
+    print(f'reference: voices/{a.name}/ref.wav ({best}-{best + span} s of the clean voice)')
+    if not a.no_default:
+        p = os.path.join(ROOT, 'voice-default.json')
+        d = json.load(open(p))
+        d['clone'] = {'ref': f'voices/{a.name}/ref.wav', 'name': a.name}
+        json.dump(d, open(p, 'w'), indent=1, ensure_ascii=False)
+        print('voice-default.json: new projects now speak in this voice')
 
 
 def cmd_eleven_voices(a):
@@ -1378,7 +1464,7 @@ def main():
     p = sp.add_parser('history'); p.add_argument('name'); p.set_defaults(f=cmd_history)
     p = sp.add_parser('restore'); p.add_argument('name'); p.add_argument('version'); p.set_defaults(f=cmd_restore)
     p = sp.add_parser('eleven-voices'); p.add_argument('--shared', action='store_true', help='also list Indonesian library voices'); p.add_argument('--gender', default='male'); p.set_defaults(f=cmd_eleven_voices)
-    p = sp.add_parser('clone'); p.add_argument('name'); p.add_argument('files', nargs='+'); p.add_argument('--mine', action='store_true', help='I confirm this is my own voice or the owner agreed'); p.add_argument('--no-isolate', action='store_true'); p.add_argument('--no-default', action='store_true'); p.set_defaults(f=cmd_clone)
+    p = sp.add_parser('clone'); p.add_argument('name'); p.add_argument('files', nargs='+'); p.add_argument('--mine', action='store_true', help='I confirm this is my own voice or the owner agreed'); p.add_argument('--no-isolate', action='store_true'); p.add_argument('--no-default', action='store_true'); p.add_argument('--eleven', action='store_true', help='use ElevenLabs instead of the local clone'); p.set_defaults(f=cmd_clone)
     p = sp.add_parser('sfx-lib'); p.add_argument('--force', action='store_true')
     p.set_defaults(f=lambda a: print('\n'.join(sfx_lib(a.force))))
     a = ap.parse_args()

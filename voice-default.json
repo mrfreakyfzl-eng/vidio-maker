@@ -1,11 +1,43 @@
 {
  "_doc": "Default voice for every new project (python3 studio.py new). Creator style: fast, casual, punchy. Set elevenlabs.voice to a stock voice_id (python3 studio.py eleven-voices --shared) to make ElevenLabs the default; until then edge (Ardi) is used.",
- "elevenlabs": {"engine": "elevenlabs", "voice": "", "model": "eleven_multilingual_v2",
-                "speed": 1.1, "stability": 0.32, "similarity": 0.8, "style": 0.55, "boost": true,
-                "fx": "clean", "fit": true},
- "edge": {"engine": "edge", "voice": "id-ID-ArdiNeural", "rate": "+15%", "pitch": "+4Hz",
-          "fx": "bright", "fit": true},
- "offline": {"engine": "mbrola", "voice": "mb-id1", "speed": 178, "pitch_base": 55,
-             "fx": "energetic", "deep_pitch": 0.93, "fit": true},
- "music": {"synth": "upbeat", "bpm": 118, "gain": -21, "duck": true, "duck_ratio": 8}
+ "elevenlabs": {
+  "engine": "elevenlabs",
+  "voice": "",
+  "model": "eleven_multilingual_v2",
+  "speed": 1.1,
+  "stability": 0.32,
+  "similarity": 0.8,
+  "style": 0.55,
+  "boost": true,
+  "fx": "clean",
+  "fit": true
+ },
+ "edge": {
+  "engine": "edge",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+15%",
+  "pitch": "+4Hz",
+  "fx": "bright",
+  "fit": true
+ },
+ "offline": {
+  "engine": "mbrola",
+  "voice": "mb-id1",
+  "speed": 178,
+  "pitch_base": 55,
+  "fx": "energetic",
+  "deep_pitch": 0.93,
+  "fit": true
+ },
+ "music": {
+  "synth": "upbeat",
+  "bpm": 118,
+  "gain": -21,
+  "duck": true,
+  "duck_ratio": 8
+ },
+ "clone": {
+  "ref": "voices/suara-saya/ref.wav",
+  "name": "suara-saya"
+ }
 }

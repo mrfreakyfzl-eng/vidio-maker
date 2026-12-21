@@ -19,7 +19,8 @@ The person speaks Indonesian: answer in Indonesian. Everything goes in
 | `mbrola` | `mb-id1` | synthetic, offline | `apt-get install -y mbrola mbrola-id1` |
 | `espeak` | `id` | robot, drafts only | espeak-ng |
 
-The person's own recording (`vo.file`) always wins and sounds best.
+The person's own recording (`vo.file`) always wins and sounds best. Next best: their cloned
+voice (`tts.clone`, see CLAUDE.md: base voice with moods, converted locally with Chatterbox).
 
 Always give a `fallback` so a render never fails when a network voice is missing:
 

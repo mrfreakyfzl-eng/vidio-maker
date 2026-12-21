@@ -2,3 +2,4 @@ projects/*/build/
 projects/*/out/
 __pycache__/
 voices/
+.venv-vc

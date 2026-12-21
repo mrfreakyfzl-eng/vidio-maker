@@ -56,6 +56,13 @@ from scratch to change one thing: edit project.json (or one scene's HTML) and ru
   `tts` {engine: edge|elevenlabs|google|mbrola|espeak|none, voice, speed, pitch_base, fx: deep|clean|none,
   deep_pitch, fit, rate, semitones, say: {word: respelling}, fallback: {tts used when google
   fails, e.g. no key yet}}, width/height/fps. fx `energetic` = bright, upfront voice.
+- Cloned voice (local, free): `python3 studio.py clone <name> <recording> --mine` takes the voice
+  out of the music (tools/mdx.py, Kim Vocal 2 ONNX), keeps the clearest 10 s as `voices/<name>/ref.wav`
+  and sets `clone` in voice-default.json. Each line is spoken by the base voice (edge Ardi, with moods),
+  then converted to the cloned voice (tools/voiceclone.py, Chatterbox VC, ~5x realtime on CPU).
+  A project can set `tts.clone: "voices/<name>/ref.wav"`. Needs `.venv-vc` (chatterbox-tts) and
+  huggingface.co + us.aws.cdn.hf.co allowed. `voices/` is git-ignored: the repo is public, never commit
+  a voice recording. Clone only the person's own voice or one whose owner agreed.
 - Default voice for new projects: `voice-default.json` (creator style: fast, casual, punchy;
   ElevenLabs when `elevenlabs.voice` is set, else edge Ardi, then mbrola). `studio.py new` uses it.
 - Voice: read the skill `voice-over-indonesia` (.claude/skills) before any voice or music
