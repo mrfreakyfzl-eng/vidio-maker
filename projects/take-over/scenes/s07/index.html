@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<script src="media/rig/to.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2FBF9}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+#stage{position:absolute;inset:0;transform-origin:50% 55%}
+.cut{position:absolute;inset:0}
+.hl{position:absolute;z-index:20;font-weight:800;font-size:66px;line-height:1.13;color:#12403E;letter-spacing:-.01em;
+ text-shadow:0 0 18px #fff,0 0 8px #fff,0 3px 0 rgba(255,255,255,.9)}
+.hl .w{display:inline-block;padding:0 2px}
+.hl .g{color:#E58A00;background:linear-gradient(transparent 58%,rgba(247,168,27,.30) 58%,rgba(247,168,27,.30) 92%,transparent 92%)}
+.hl .tl{color:#00A39D}
+.hl .co{color:#E85D3F}
+.hl.c{text-align:center;left:60px;right:60px}
+.num{position:absolute;z-index:21;font-weight:900;font-size:300px;line-height:1;color:#F7A81B;
+ background:linear-gradient(#FFE38F,#F7A81B 55%,#D88E0E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 6px 0 #C9820B) drop-shadow(0 12px 0 #9C6608) drop-shadow(0 26px 22px rgba(11,79,76,.25));-webkit-text-stroke:5px #FFF6D8}
+.chip{position:absolute;z-index:22;font-weight:700;font-size:31px;line-height:1.3;color:#12403E;background:rgba(255,255,255,.93);
+ border:4px solid #00A39D;border-radius:26px;padding:12px 26px;box-shadow:0 10px 24px rgba(11,79,76,.14)}
+.chip b{font-weight:800;color:#E58A00}
+.chip i{font-style:normal;font-weight:800;color:#00A39D}
+.chip u{text-decoration:none;font-weight:800;color:#E85D3F}
+.chip.small{font-size:24px;border-width:3px;padding:8px 18px;color:#3C6664}
+.handle{position:absolute;right:36px;top:58px;z-index:30;font-weight:700;font-size:27px;color:#fff;background:rgba(0,163,157,.85);padding:6px 18px;border-radius:30px}
+.lbl{position:absolute;z-index:22;font-weight:800;font-size:34px;line-height:1.12;color:#12403E;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.lbl small{display:block;font-size:22px;font-weight:700;color:#00A39D;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10.7" data-width="1080" data-height="1920"><div id="stage"></div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, stage = document.getElementById('stage');
+const seg = S.seg, C = TO.C, D = 10.7, AT = [0.7, 6.31], END = 10.15, LEN = [5.46, 4.15];
+const ST = TO.studio(stage);
+const L = TO.svgLayer(stage, 5);        // objects behind Sari
+const SA = TO.sari(stage, 10);
+const F = TO.svgLayer(stage, 12);       // objects in front of Sari
+TO.handle(root);
+function base(t) { ST.set(t); stage.style.transform = `scale(${1 + 0.03 * t / D})`; }
+// number scene helpers: checklist row at top with the current tile, big gold number, title
+function numScene(n, title, titleStyle) {
+  const CL = TO.checklist(L, L, 455, 176, 96, 16);
+  const N = TO.bigNum(stage, String(n), 58, 250);
+  const T = TO.words(stage, 'hl', title, 'left:300px;right:50px;top:300px;' + (titleStyle || ''));
+  return {
+    CL, N, T,
+    set(t, checkAt) {
+      const checks = [0, 1, 2, 3, 4].map(i => i < n - 1 ? -1 : (i === n - 1 ? checkAt : null));
+      CL.set(t, { checks, current: n - 1, dim: 0.55 });
+      N.set(t, 0.25);
+      T.set(t, 0.65);
+    },
+  };
+}
+// HAL 5: dokumen & riwayat bayar. Folders open, papers stack, calendar months get checks.
+const NS_ = numScene(5, 'Siapkan *dokumen* &amp; *riwayat bayar*', 'font-size:60px');
+const F1 = TO.folder(L, L, 'teal'), F2 = TO.folder(L, L, 'gold');
+const papers = [];
+for (let i = 0; i < 10; i++) { const p = TO.g(L); TO.slab(p, L, { w: 150, h: 40, r: 10, d: 6, gloss: false }); papers.push(p); }
+const CAL = TO.calendar(F, F);
+const list = TO.chip(stage, 'KTP · KK · Buku nikah · NPWP · Slip gaji · Rekening · <b>Salinan sertifikat</b> · IMB/PBG · PBB · <b>Akad lama</b>', 'left:540px;right:40px;top:600px;font-size:27px;line-height:1.45');
+const slik = TO.chip(stage, 'Cek riwayat kredit di <b>SLIK OJK</b>', 'left:560px;right:40px;top:630px;font-size:33px;border-color:#F7A81B');
+function render(t) {
+  base(t);
+  SA.set({ t, pose: 'hold', pose2: t < D - 2 ? 'present' : 'up', mix: seg(t, 1.9, 0.35) - seg(t, 4.2, 0.4) + seg(t, D - 1.5, 0.3), x: 250, y: 1770, h: 880, look: 0.5 });
+  TO.pop(F1.g, t, 1.0, 680, 1180, 0.95, { float: 5 });
+  TO.pop(F2.g, t, 1.2, 930, 1180, 0.95, { float: 5, ph: 1 });
+  F1.set(seg(t, 1.5, 0.4)); F2.set(seg(t, 1.7, 0.4));
+  papers.forEach((p, i) => {
+    const t0 = 2.0 + i * 0.16, pr = seg(t, t0, 0.45, 'power2.out');
+    const left = i % 2 === 0, sx = left ? 690 : 920, ex = left ? 690 : 920;
+    const ey = 1080 - Math.floor(i / 2) * 22;
+    const x = sx + (ex - sx) * pr, y = 1180 + (ey - 1180) * pr - Math.sin(Math.PI * pr) * 220;
+    TO.tf(p, x, y, (1 - pr) * (left ? -160 : 160), 0.8);
+    p.setAttribute('opacity', t > t0 ? 1 : 0);
+  });
+  TO.pop(CAL.g, t, AT[1] - 0.2, 810, 1430, 0.85, { float: 4 });
+  CAL.set(t, AT[1] + 0.5, 0.2);
+  NS_.set(t, D - 1.3);
+  NS_.CL.set(t, { checks: [-1, -1, -1, -1, D - 1.3], current: 4, dim: 0.55, glowAll: seg(t, D - 1.0, 0.3) * 0.9 });
+  list.set(t, 2.2, AT[1] - 0.3);
+  slik.set(t, AT[1] + 2.0);
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>

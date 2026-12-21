@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<script src="media/rig/to.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2FBF9}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+#stage{position:absolute;inset:0;transform-origin:50% 55%}
+.cut{position:absolute;inset:0}
+.hl{position:absolute;z-index:20;font-weight:800;font-size:66px;line-height:1.13;color:#12403E;letter-spacing:-.01em;
+ text-shadow:0 0 18px #fff,0 0 8px #fff,0 3px 0 rgba(255,255,255,.9)}
+.hl .w{display:inline-block;padding:0 2px}
+.hl .g{color:#E58A00;background:linear-gradient(transparent 58%,rgba(247,168,27,.30) 58%,rgba(247,168,27,.30) 92%,transparent 92%)}
+.hl .tl{color:#00A39D}
+.hl .co{color:#E85D3F}
+.hl.c{text-align:center;left:60px;right:60px}
+.num{position:absolute;z-index:21;font-weight:900;font-size:300px;line-height:1;color:#F7A81B;
+ background:linear-gradient(#FFE38F,#F7A81B 55%,#D88E0E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 6px 0 #C9820B) drop-shadow(0 12px 0 #9C6608) drop-shadow(0 26px 22px rgba(11,79,76,.25));-webkit-text-stroke:5px #FFF6D8}
+.chip{position:absolute;z-index:22;font-weight:700;font-size:31px;line-height:1.3;color:#12403E;background:rgba(255,255,255,.93);
+ border:4px solid #00A39D;border-radius:26px;padding:12px 26px;box-shadow:0 10px 24px rgba(11,79,76,.14)}
+.chip b{font-weight:800;color:#E58A00}
+.chip i{font-style:normal;font-weight:800;color:#00A39D}
+.chip u{text-decoration:none;font-weight:800;color:#E85D3F}
+.chip.small{font-size:24px;border-width:3px;padding:8px 18px;color:#3C6664}
+.handle{position:absolute;right:36px;top:58px;z-index:30;font-weight:700;font-size:27px;color:#fff;background:rgba(0,163,157,.85);padding:6px 18px;border-radius:30px}
+.lbl{position:absolute;z-index:22;font-weight:800;font-size:34px;line-height:1.12;color:#12403E;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.lbl small{display:block;font-size:22px;font-weight:700;color:#00A39D;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="11.8" data-width="1080" data-height="1920"><div id="stage"></div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, stage = document.getElementById('stage');
+const seg = S.seg, C = TO.C, D = 11.8, AT = [0.7], END = 11.25, LEN = [11.39];
+const ST = TO.studio(stage);
+const L = TO.svgLayer(stage, 5);        // objects behind Sari
+const SA = TO.sari(stage, 10);
+const F = TO.svgLayer(stage, 12);       // objects in front of Sari
+TO.handle(root);
+function base(t) { ST.set(t); stage.style.transform = `scale(${1 + 0.03 * t / D})`; }
+// ALUR: five icon balls rise like stairs toward the house; labels appear one by one.
+const T = TO.words(stage, 'hl c', 'Alurnya *gampang*, kok!', 'top:250px;font-size:76px');
+const H = TO.house(stage, 6);
+const icons = ['chat', 'folder', 'search', 'pen', 'cert'];
+const names = ['Konsultasi<br>&amp; simulasi', 'Pengajuan', 'Analisis<br>&amp; appraisal', 'Akad baru', 'Pelunasan<br>&amp; sertifikat'];
+const at = [2.7, 4.4, 5.6, 7.3, 8.5];
+const balls = icons.map(ic => { const b = TO.g(F); TO.iconBall(b, F, ic, 70); return b; });
+const pos = icons.map((_, i) => [590 + (i % 2) * 70, 1500 - i * 190]);
+const rail = TO.el('path', { d: 'M ' + pos.map(p => p.join(',')).join(' L '), stroke: L.url('goldH'), 'stroke-width': 14, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': 1000, 'stroke-dashoffset': 1000 }, L);
+const labs = names.map((n, i) => { const d = document.createElement('div'); d.className = 'lbl'; d.innerHTML = `<small>LANGKAH ${i + 1}</small>${n}`; d.style.cssText = `left:${pos[i][0] + 95}px;top:${pos[i][1] - 52}px;font-size:36px`; stage.appendChild(d); return d; });
+function render(t) {
+  base(t);
+  SA.set({ t, pose: 'hold', pose2: 'up', mix: seg(t, 2.4, 0.4), x: 240, y: 1770, h: 870, look: 0.7, rot: -2 * seg(t, 2.4, 1) });
+  T.set(t, 0.4, null, 0.08);
+  let lit = 0;
+  balls.forEach((b, i) => { const p = TO.pop(b, t, at[i], pos[i][0], pos[i][1], 1, { float: 4, ph: i, dy: 70 }); if (p > 0.5) lit = i + 1; });
+  rail.setAttribute('stroke-dashoffset', 1000 * (1 - seg(t, at[0], at[4] - at[0] + 0.4, 'none')));
+  labs.forEach((l, i) => { const p = seg(t, at[i] + 0.12, 0.4, 'back.out(2)'); l.style.opacity = Math.min(1, p * 1.5); l.style.transform = `translateX(${(1 - p) * -40}px)`; });
+  const hp = seg(t, at[4] + 0.6, 0.6, 'back.out(1.8)');
+  H.set(860, 470 + Math.sin(t * 1.7) * 8, 0.7 * hp + 0.001, 0, hp);
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>

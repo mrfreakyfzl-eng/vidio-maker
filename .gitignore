@@ -3,3 +3,5 @@ projects/*/out/
 __pycache__/
 voices/
 .venv-vc
+projects/take-over/media/src/
+projects/take-over/media/cut/

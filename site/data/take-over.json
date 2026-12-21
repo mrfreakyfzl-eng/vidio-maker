@@ -1,0 +1,1106 @@
+{
+ "project": "take-over",
+ "title": "5 Hal Sebelum Take Over KPR ke Syariah",
+ "version": 2,
+ "updated": "2026-12-21 05:09",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "duration": 103.0,
+ "style": "3D bersih cerah, studio putih-mint, tosca #00A39D dan emas #F7A81B, presenter Sari",
+ "music": {
+  "file": "media/music/cheer.wav",
+  "gain": -17,
+  "duck": true
+ },
+ "full": "media/take-over/full-v002-3f22410018.mp4",
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "Pembuka",
+   "type": "PEMBUKA",
+   "start": 0.0,
+   "end": 8.0,
+   "dur": 8.0,
+   "note": "Sari melangkah masuk sambil melambai, rumah 3D melayang, lima kotak checklist pop-in.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s01",
+    "motion": null
+   },
+   "background": "Studio putih-mint, busur emas",
+   "vo": {
+    "text": "Mau pindahin KPR dari konvensional ke syariah? Bisa! Tapi sebelum itu, cek lima hal ini dulu, ya.",
+    "lines": [
+     {
+      "text": "Mau pindahin KPR dari konvensional ke syariah? Bisa!",
+      "t": 0.45,
+      "len": 3.75
+     },
+     {
+      "text": "Tapi sebelum itu, cek lima hal ini dulu, ya.",
+      "t": 4.34,
+      "len": 3.25
+     }
+    ],
+    "at": 0.45,
+    "len": 7.14,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 0.0,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/step.wav",
+     "t": 0.15,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/step.wav",
+     "t": 0.55,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/step.wav",
+     "t": 0.95,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/step.wav",
+     "t": 1.35,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 1.0,
+     "gain": -10
+    },
+    {
+     "name": "pop",
+     "t": 3.45,
+     "gain": -9
+    },
+    {
+     "name": "swoosh",
+     "t": 4.36,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 5.54,
+     "gain": -8
+    },
+    {
+     "name": "pop",
+     "t": 5.84,
+     "gain": -8
+    },
+    {
+     "name": "pop",
+     "t": 6.14,
+     "gain": -8
+    },
+    {
+     "name": "pop",
+     "t": 6.44,
+     "gain": -8
+    },
+    {
+     "name": "pop",
+     "t": 6.74,
+     "gain": -8
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s01-86625371963e.jpg",
+   "clip": "media/take-over/s01-86625371963e.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Mau pindahin KPR dari konvensi…\": line is 3.9s for a 3.7s slot; sped up 1.04x"
+   ]
+  },
+  {
+   "id": "s02",
+   "title": "Apa itu take over",
+   "type": "PENGERTIAN",
+   "start": 8.0,
+   "end": 16.2,
+   "dur": 8.2,
+   "note": "Panah emas dari dokumen abu-abu ke dokumen tosca, rumah tetap di tempat.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s02",
+    "motion": null
+   },
+   "background": "Studio, rumah 3D + dua dokumen",
+   "vo": {
+    "text": "Take over itu memindahkan KPR yang sedang berjalan ke pembiayaan syariah. Rumahnya tetap, yang pindah pembiayaannya.",
+    "lines": [
+     {
+      "text": "Take over itu memindahkan KPR yang sedang berjalan ke pembiayaan syariah.",
+      "t": 8.45,
+      "len": 4.39
+     },
+     {
+      "text": "Rumahnya tetap, yang pindah pembiayaannya.",
+      "t": 12.98,
+      "len": 2.8
+     }
+    ],
+    "at": 8.45,
+    "len": 7.33,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 8.2,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 9.0,
+     "gain": -11
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 9.3,
+     "gain": -11
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 10.1,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/ting.wav",
+     "t": 11.0,
+     "gain": -8
+    },
+    {
+     "name": "swoosh",
+     "t": 12.98,
+     "gain": -14
+    },
+    {
+     "name": "pop",
+     "t": 13.58,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 14.38,
+     "gain": -15
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s02-8b223ecda511.jpg",
+   "clip": "media/take-over/s02-8b223ecda511.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Take over itu memindahkan KPR …\": line is 4.6s for a 4.4s slot; sped up 1.04x"
+   ]
+  },
+  {
+   "id": "s03",
+   "title": "Hal 1: Sisa pokok & tenor",
+   "type": "HAL 1",
+   "start": 16.2,
+   "end": 27.9,
+   "dur": 11.7,
+   "note": "Angka 1 emas mendarat, laporan dengan dua bar tumbuh, kaca pembesar berputar, centang 1.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s03",
+    "motion": null
+   },
+   "background": "Studio, laporan 3D",
+   "vo": {
+    "text": "Pertama, cek sisa pokok dan sisa tenor KPR-mu. Datanya bisa kamu minta lewat surat keterangan sisa pinjaman, atau cek di aplikasi dan lembar tagihan.",
+    "lines": [
+     {
+      "text": "Pertama, cek sisa pokok dan sisa tenor KPR-mu.",
+      "t": 16.9,
+      "len": 4.2
+     },
+     {
+      "text": "Datanya bisa kamu minta lewat surat keterangan sisa pinjaman, atau cek di aplikasi dan lembar tagihan.",
+      "t": 21.25,
+      "len": 6.5
+     }
+    ],
+    "at": 16.9,
+    "len": 10.85,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/dum.wav",
+     "t": 16.65,
+     "gain": -6
+    },
+    {
+     "name": "swoosh",
+     "t": 16.85,
+     "gain": -16
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 17.2,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/blip.wav",
+     "t": 18.2,
+     "gain": -9
+    },
+    {
+     "name": "media/sfx/blip.wav",
+     "t": 18.7,
+     "gain": -9
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 19.6,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 21.55,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 24.85,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 26.6,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s03-039185f88f77.jpg",
+   "clip": "media/take-over/s03-039185f88f77.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Pertama, cek sisa pokok dan si…\": line is 4.4s for a 4.2s slot; sped up 1.04x",
+    "\"Datanya bisa kamu minta lewat …\": line is 6.5s for a 6.5s slot; sped up 1.01x"
+   ]
+  },
+  {
+   "id": "s04",
+   "title": "Hal 2: Aturan pelunasan",
+   "type": "HAL 2",
+   "start": 27.9,
+   "end": 39.9,
+   "dur": 12.0,
+   "note": "Angka 2, dokumen perjanjian terbuka dengan bagian menyala kuning, jam pasir berputar, centang 2.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s04",
+    "motion": null
+   },
+   "background": "Studio, dokumen perjanjian",
+   "vo": {
+    "text": "Kedua, baca aturan pelunasan di perjanjian KPR lamamu. Biasanya ada biaya pelunasan dipercepat, dan aturannya bisa berbeda kalau masih dalam masa bunga tetap.",
+    "lines": [
+     {
+      "text": "Kedua, baca aturan pelunasan di perjanjian KPR lamamu.",
+      "t": 28.6,
+      "len": 4.66
+     },
+     {
+      "text": "Biasanya ada biaya pelunasan dipercepat, dan aturannya bisa berbeda kalau masih dalam masa bunga tetap.",
+      "t": 33.41,
+      "len": 6.33
+     }
+    ],
+    "at": 28.6,
+    "len": 11.14,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/dum.wav",
+     "t": 28.35,
+     "gain": -6
+    },
+    {
+     "name": "swoosh",
+     "t": 28.55,
+     "gain": -16
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 28.9,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/flip.wav",
+     "t": 29.4,
+     "gain": -6
+    },
+    {
+     "name": "media/sfx/flip.wav",
+     "t": 29.7,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/tiktok.wav",
+     "t": 30.6,
+     "gain": -11
+    },
+    {
+     "name": "media/sfx/tiktok.wav",
+     "t": 32.2,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/ting.wav",
+     "t": 33.66,
+     "gain": -10
+    },
+    {
+     "name": "pop",
+     "t": 33.71,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 36.61,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 38.6,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s04-e5dadb7945e9.jpg",
+   "clip": "media/take-over/s04-e5dadb7945e9.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Kedua, baca aturan pelunasan d…\": line is 4.9s for a 4.7s slot; sped up 1.05x",
+    "\"Biasanya ada biaya pelunasan d…\": line is 6.4s for a 6.3s slot; sped up 1.01x"
+   ]
+  },
+  {
+   "id": "s05",
+   "title": "Hal 3: Biaya pindah",
+   "type": "HAL 3",
+   "start": 39.9,
+   "end": 54.4,
+   "dur": 14.5,
+   "note": "Angka 3, kalkulator, empat koin biaya masuk ke timbangan yang akhirnya seimbang, centang 3.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s05",
+    "motion": null
+   },
+   "background": "Studio, kalkulator + timbangan",
+   "vo": {
+    "text": "Ketiga, hitung biaya pindahnya: appraisal, notaris, asuransi, dan administrasi. Lalu bandingkan dengan manfaatnya. Minta simulasi tertulis supaya keputusanmu berdasarkan angka.",
+    "lines": [
+     {
+      "text": "Ketiga, hitung biaya pindahnya: appraisal, notaris, asuransi, dan administrasi.",
+      "t": 40.6,
+      "len": 7.08
+     },
+     {
+      "text": "Lalu bandingkan dengan manfaatnya. Minta simulasi tertulis supaya keputusanmu berdasarkan angka.",
+      "t": 47.83,
+      "len": 6.41
+     }
+    ],
+    "at": 40.6,
+    "len": 13.64,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/dum.wav",
+     "t": 40.35,
+     "gain": -6
+    },
+    {
+     "name": "swoosh",
+     "t": 40.55,
+     "gain": -16
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 40.9,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 42.6,
+     "gain": -17
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 43.6,
+     "gain": -17
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 44.5,
+     "gain": -17
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 45.5,
+     "gain": -17
+    },
+    {
+     "name": "media/sfx/cling.wav",
+     "t": 43.05,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/cling.wav",
+     "t": 44.05,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/cling.wav",
+     "t": 44.95,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/cling.wav",
+     "t": 45.95,
+     "gain": -8
+    },
+    {
+     "name": "bounce",
+     "t": 46.2,
+     "gain": -14
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 47.53,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 47.93,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 48.19,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 48.45,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 48.71,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 48.97,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 49.23,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 49.49,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 49.75,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/beep.wav",
+     "t": 50.01,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 49.83,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 53.1,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s05-56634f2e3588.jpg",
+   "clip": "media/take-over/s05-56634f2e3588.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Ketiga, hitung biaya pindahnya…\": line is 7.5s for a 7.1s slot; sped up 1.06x"
+   ]
+  },
+  {
+   "id": "s06",
+   "title": "Hal 4: Akad",
+   "type": "HAL 4",
+   "start": 54.4,
+   "end": 67.5,
+   "dur": 13.1,
+   "note": "Angka 4, kartu rumah dengan label harga digembok, garis grafik lurus tergambar, centang 4.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s06",
+    "motion": null
+   },
+   "background": "Studio, kartu harga + garis lurus",
+   "vo": {
+    "text": "Keempat, pahami akadnya. Di akad murabahah, harga jual dan margin disepakati di awal, jadi cicilannya tetap sampai lunas. Tanyakan akad yang dipakai sebelum tanda tangan.",
+    "lines": [
+     {
+      "text": "Keempat, pahami akadnya.",
+      "t": 55.1,
+      "len": 2.21
+     },
+     {
+      "text": "Di akad murabahah, harga jual dan margin disepakati di awal, jadi cicilannya tetap sampai lunas.",
+      "t": 57.46,
+      "len": 6.56
+     },
+     {
+      "text": "Tanyakan akad yang dipakai sebelum tanda tangan.",
+      "t": 64.15,
+      "len": 2.98
+     }
+    ],
+    "at": 55.1,
+    "len": 12.03,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/dum.wav",
+     "t": 54.85,
+     "gain": -6
+    },
+    {
+     "name": "swoosh",
+     "t": 55.05,
+     "gain": -16
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 55.4,
+     "gain": -10
+    },
+    {
+     "name": "pop",
+     "t": 57.86,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 60.06,
+     "gain": -14
+    },
+    {
+     "name": "media/sfx/padlock.wav",
+     "t": 60.46,
+     "gain": -6
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 61.06,
+     "gain": -11
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "t": 61.46,
+     "gain": -12
+    },
+    {
+     "name": "media/sfx/blip.wav",
+     "t": 61.51,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/blip.wav",
+     "t": 61.86,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/blip.wav",
+     "t": 62.21,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/blip.wav",
+     "t": 62.56,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 62.46,
+     "gain": -12
+    },
+    {
+     "name": "pop",
+     "t": 64.25,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 66.2,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s06-3fa12b2437e1.jpg",
+   "clip": "media/take-over/s06-3fa12b2437e1.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Keempat, pahami akadnya.…\": line is 2.2s for a 2.2s slot; sped up 1.01x",
+    "\"Di akad murabahah, harga jual …\": line is 6.9s for a 6.5s slot; sped up 1.06x"
+   ]
+  },
+  {
+   "id": "s07",
+   "title": "Hal 5: Dokumen & riwayat bayar",
+   "type": "HAL 5",
+   "start": 67.5,
+   "end": 78.2,
+   "dur": 10.7,
+   "note": "Angka 5, dua map terbuka, kertas tersusun, kalender dengan centang hijau, centang 5 bersinar.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s07",
+    "motion": null
+   },
+   "background": "Studio, map + kalender",
+   "vo": {
+    "text": "Kelima, siapkan dokumen diri dan dokumen rumah, dan pastikan riwayat bayarmu lancar. Riwayat kredit bisa kamu cek mandiri lewat layanan SLIK OJK.",
+    "lines": [
+     {
+      "text": "Kelima, siapkan dokumen diri dan dokumen rumah, dan pastikan riwayat bayarmu lancar.",
+      "t": 68.2,
+      "len": 5.47
+     },
+     {
+      "text": "Riwayat kredit bisa kamu cek mandiri lewat layanan SLIK OJK.",
+      "t": 73.81,
+      "len": 4.15
+     }
+    ],
+    "at": 68.2,
+    "len": 9.76,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/dum.wav",
+     "t": 67.95,
+     "gain": -6
+    },
+    {
+     "name": "swoosh",
+     "t": 68.15,
+     "gain": -16
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 68.5,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 68.7,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/flip.wav",
+     "t": 69.0,
+     "gain": -9
+    },
+    {
+     "name": "media/sfx/shuffle.wav",
+     "t": 69.5,
+     "gain": -8
+    },
+    {
+     "name": "pop",
+     "t": 69.7,
+     "gain": -13
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 73.61,
+     "gain": -10
+    },
+    {
+     "name": "tick",
+     "t": 74.31,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 74.51,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 74.71,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 74.91,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 75.11,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 75.31,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 75.51,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 75.71,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 75.91,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 76.11,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 76.31,
+     "gain": -15
+    },
+    {
+     "name": "tick",
+     "t": 76.51,
+     "gain": -15
+    },
+    {
+     "name": "pop",
+     "t": 75.81,
+     "gain": -12
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "t": 77.1,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 76.9,
+     "gain": -6
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s07-27ec251e3eaf.jpg",
+   "clip": "media/take-over/s07-27ec251e3eaf.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Kelima, siapkan dokumen diri d…\": line is 5.7s for a 5.5s slot; sped up 1.05x"
+   ]
+  },
+  {
+   "id": "s08",
+   "title": "Alur singkat",
+   "type": "ALUR",
+   "start": 78.2,
+   "end": 90.0,
+   "dur": 11.8,
+   "note": "Lima ikon bulat naik seperti tangga menuju rumah, label muncul satu per satu.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s08",
+    "motion": null
+   },
+   "background": "Studio, tangga ikon",
+   "vo": {
+    "text": "Kalau semuanya siap, alurnya: konsultasi dan simulasi, pengajuan, analisis dan appraisal, akad baru, lalu pelunasan ke bank lama dan pengurusan sertifikat.",
+    "lines": [
+     {
+      "text": "Kalau semuanya siap, alurnya: konsultasi dan simulasi, pengajuan, analisis dan appraisal, akad baru, lalu pelunasan ke bank lama dan pengurusan sertifikat.",
+      "t": 78.9,
+      "len": 10.95
+     }
+    ],
+    "at": 78.9,
+    "len": 10.95,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "swoosh",
+     "t": 78.55,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 80.9,
+     "gain": -7
+    },
+    {
+     "name": "pop",
+     "t": 82.6,
+     "gain": -7
+    },
+    {
+     "name": "pop",
+     "t": 83.8,
+     "gain": -7
+    },
+    {
+     "name": "pop",
+     "t": 85.5,
+     "gain": -7
+    },
+    {
+     "name": "pop",
+     "t": 86.7,
+     "gain": -7
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "t": 87.35,
+     "gain": -8
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s08-e512867e6d94.jpg",
+   "clip": "media/take-over/s08-e512867e6d94.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": [
+    "\"Kalau semuanya siap, alurnya: …\": line is 11.4s for a 11.0s slot; sped up 1.04x"
+   ]
+  },
+  {
+   "id": "s09",
+   "title": "Rekap",
+   "type": "REKAP",
+   "start": 90.0,
+   "end": 95.1,
+   "dur": 5.1,
+   "note": "Lima kotak tercentang bersinar, confetti, Sari lega.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s09",
+    "motion": null
+   },
+   "background": "Studio, confetti",
+   "vo": {
+    "text": "Lima-limanya beres, pindahnya jadi lebih tenang.",
+    "lines": [
+     {
+      "text": "Lima-limanya beres, pindahnya jadi lebih tenang.",
+      "t": 90.45,
+      "len": 3.24
+     }
+    ],
+    "at": 90.45,
+    "len": 3.24,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/check.wav",
+     "t": 90.4,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 90.6,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 90.8,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 91.0,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "t": 91.2,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/pff.wav",
+     "t": 91.3,
+     "gain": -5
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "t": 91.5,
+     "gain": -9
+    },
+    {
+     "name": "bounce",
+     "t": 91.4,
+     "gain": -15
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s09-4c402ed42eb5.jpg",
+   "clip": "media/take-over/s09-4c402ed42eb5.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  },
+  {
+   "id": "s10",
+   "title": "Penutup",
+   "type": "END CARD",
+   "start": 95.1,
+   "end": 103.0,
+   "dur": 7.9,
+   "note": "Sari melambai, end card putih dengan WhatsApp dan handle.",
+   "visual": {
+    "kind": "html",
+    "text": null,
+    "src": "scenes/s10",
+    "motion": null
+   },
+   "background": "End card putih tosca-emas",
+   "vo": {
+    "text": "Mau dicek bareng? Kirim data KPR-mu ke pulangkerumahid, nanti kita bantu hitung.",
+    "lines": [
+     {
+      "text": "Mau dicek bareng? Kirim data KPR-mu ke pulangkerumahid, nanti kita bantu hitung.",
+      "t": 95.55,
+      "len": 5.72
+     }
+    ],
+    "at": 95.55,
+    "len": 5.72,
+    "source": "draft voice"
+   },
+   "sfx": [
+    {
+     "name": "whoosh",
+     "t": 95.2,
+     "gain": -10
+    },
+    {
+     "name": "chime",
+     "t": 95.7,
+     "gain": -13
+    },
+    {
+     "name": "pop",
+     "t": 97.5,
+     "gain": -10
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "t": 98.1,
+     "gain": -10
+    },
+    {
+     "name": "pop",
+     "t": 98.5,
+     "gain": -13
+    }
+   ],
+   "vfx": [],
+   "captions": true,
+   "thumb": "media/take-over/s10-9b3919145026.jpg",
+   "clip": "media/take-over/s10-9b3919145026.mp4",
+   "status": "ok",
+   "error": [],
+   "warnings": []
+  }
+ ],
+ "history": [
+  {
+   "v": 1,
+   "at": "2026-12-21 05:07:55",
+   "duration": 103.0,
+   "changed": [
+    "s01",
+    "s02",
+    "s03",
+    "s04",
+    "s05",
+    "s06",
+    "s07",
+    "s08",
+    "s09",
+    "s10"
+   ],
+   "failed": [],
+   "note": "5 Hal Take Over: presenter Sari flat bergerak, VO Gadis, subtitle ASS, musik ceria, 123 SFX",
+   "audio_changed": true
+  },
+  {
+   "v": 2,
+   "at": "2026-12-21 05:09:02",
+   "duration": 103.0,
+   "changed": [
+    "s09"
+   ],
+   "failed": [],
+   "note": "s09: rumah melompat, bukan berputar",
+   "audio_changed": false
+  }
+ ]
+}

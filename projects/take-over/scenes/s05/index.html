@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<script src="media/rig/to.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2FBF9}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+#stage{position:absolute;inset:0;transform-origin:50% 55%}
+.cut{position:absolute;inset:0}
+.hl{position:absolute;z-index:20;font-weight:800;font-size:66px;line-height:1.13;color:#12403E;letter-spacing:-.01em;
+ text-shadow:0 0 18px #fff,0 0 8px #fff,0 3px 0 rgba(255,255,255,.9)}
+.hl .w{display:inline-block;padding:0 2px}
+.hl .g{color:#E58A00;background:linear-gradient(transparent 58%,rgba(247,168,27,.30) 58%,rgba(247,168,27,.30) 92%,transparent 92%)}
+.hl .tl{color:#00A39D}
+.hl .co{color:#E85D3F}
+.hl.c{text-align:center;left:60px;right:60px}
+.num{position:absolute;z-index:21;font-weight:900;font-size:300px;line-height:1;color:#F7A81B;
+ background:linear-gradient(#FFE38F,#F7A81B 55%,#D88E0E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 6px 0 #C9820B) drop-shadow(0 12px 0 #9C6608) drop-shadow(0 26px 22px rgba(11,79,76,.25));-webkit-text-stroke:5px #FFF6D8}
+.chip{position:absolute;z-index:22;font-weight:700;font-size:31px;line-height:1.3;color:#12403E;background:rgba(255,255,255,.93);
+ border:4px solid #00A39D;border-radius:26px;padding:12px 26px;box-shadow:0 10px 24px rgba(11,79,76,.14)}
+.chip b{font-weight:800;color:#E58A00}
+.chip i{font-style:normal;font-weight:800;color:#00A39D}
+.chip u{text-decoration:none;font-weight:800;color:#E85D3F}
+.chip.small{font-size:24px;border-width:3px;padding:8px 18px;color:#3C6664}
+.handle{position:absolute;right:36px;top:58px;z-index:30;font-weight:700;font-size:27px;color:#fff;background:rgba(0,163,157,.85);padding:6px 18px;border-radius:30px}
+.lbl{position:absolute;z-index:22;font-weight:800;font-size:34px;line-height:1.12;color:#12403E;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.lbl small{display:block;font-size:22px;font-weight:700;color:#00A39D;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14.5" data-width="1080" data-height="1920"><div id="stage"></div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, stage = document.getElementById('stage');
+const seg = S.seg, C = TO.C, D = 14.5, AT = [0.7, 7.93], END = 13.86, LEN = [7.08, 6.41];
+const ST = TO.studio(stage);
+const L = TO.svgLayer(stage, 5);        // objects behind Sari
+const SA = TO.sari(stage, 10);
+const F = TO.svgLayer(stage, 12);       // objects in front of Sari
+TO.handle(root);
+function base(t) { ST.set(t); stage.style.transform = `scale(${1 + 0.03 * t / D})`; }
+// number scene helpers: checklist row at top with the current tile, big gold number, title
+function numScene(n, title, titleStyle) {
+  const CL = TO.checklist(L, L, 455, 176, 96, 16);
+  const N = TO.bigNum(stage, String(n), 58, 250);
+  const T = TO.words(stage, 'hl', title, 'left:300px;right:50px;top:300px;' + (titleStyle || ''));
+  return {
+    CL, N, T,
+    set(t, checkAt) {
+      const checks = [0, 1, 2, 3, 4].map(i => i < n - 1 ? -1 : (i === n - 1 ? checkAt : null));
+      CL.set(t, { checks, current: n - 1, dim: 0.55 });
+      N.set(t, 0.25);
+      T.set(t, 0.65);
+    },
+  };
+}
+// HAL 3: biaya pindah. Coins hop onto a balance scale, calculator taps, scale balances.
+const NS_ = numScene(3, 'Hitung *biaya pindahnya*');
+const SC = TO.scale(L, L);
+const lock = TO.g(SC.B.load); TO.iconBall(lock, L, 'house', 64); const pl = TO.padlock(lock, L, 0.38); TO.tf(pl.g, 34, 10); pl.set(1);
+const coins = ['search', 'pen', 'shield', 'paper'].map(ic => { const c = TO.g(SC.A.load); TO.coin(c, L, ic, 44); return c; });
+const CA = TO.calculator(F, F);
+const names = ['Appraisal', 'Notaris', 'Asuransi', 'Administrasi'];
+const at = [2.7, 3.7, 4.6, 5.6];
+const tags = names.map((n, i) => TO.chip(stage, `<b>${n}</b>`, `left:${i % 2 ? 810 : 560}px;top:${620 + Math.floor(i / 2) * 86}px;font-size:31px;padding:8px 20px`));
+const c2 = TO.chip(stage, 'Minta <i>simulasi tertulis</i>, putuskan pakai <b>angka</b>', 'left:540px;right:40px;top:1500px;font-size:30px');
+function render(t) {
+  base(t);
+  SA.set({ t, pose: 'hold', pose2: t < AT[1] - 0.5 ? 'point' : 'present', mix: seg(t, 2.4, 0.35) - seg(t, 6.6, 0.4) + seg(t, AT[1], 0.4), x: 250, y: 1770, h: 880, look: 0.6 });
+  TO.pop(SC.g, t, 1.0, 790, 1400, 0.98, { float: 0 });
+  const n = at.filter(a => t > a + 0.35).length;
+  const settle = seg(t, 6.2, 1.6, 'elastic.out(1,0.35)');
+  const tilt = t < 6.2 ? 10 - n * 4.5 : (10 - 4 * 4.5) * (1 - settle);
+  SC.set(tilt);
+  coins.forEach((c, i) => {
+    const p = seg(t, at[i], 0.45, 'power2.in');
+    const hop = Math.sin(Math.PI * p) * -170;
+    const x0 = -54 + i * 36, y0 = -122 - (i % 2) * 22;
+    TO.tf(c, x0 + (1 - p) * -260 * 0.0, y0 + hop + (1 - p) * -280, (1 - p) * 180, t < at[i] ? 0.001 : 1);
+    c.setAttribute('opacity', t < at[i] ? 0 : 1);
+  });
+  TO.tf(lock, 0, -128, 0, 1);
+  TO.pop(CA.g, t, AT[1] - 0.3, 930, 880, 0.75, { float: 6, wob: 2 });
+  CA.set(t, t > AT[1] && t < D - 1.6, t > AT[1] + 2.2 ? 'OK' : t > AT[1] ? ((Math.floor(t * 7) * 7919) % 99999).toString() : '');
+  tags.forEach((c, i) => c.set(t, at[i] - 0.05, AT[1] - 0.3));
+  NS_.set(t, D - 1.3);
+  c2.set(t, AT[1] + 2.0);
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>

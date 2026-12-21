@@ -1,0 +1,34 @@
+{
+ "v": 1,
+ "at": "2026-12-21 05:07:55",
+ "file": "out/take-over-v001.mp4",
+ "duration": 103.0,
+ "quality": "high",
+ "built": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07",
+  "s08",
+  "s09",
+  "s10"
+ ],
+ "failed": [],
+ "changed": [
+  "s01",
+  "s02",
+  "s03",
+  "s04",
+  "s05",
+  "s06",
+  "s07",
+  "s08",
+  "s09",
+  "s10"
+ ],
+ "audio_changed": true,
+ "note": "5 Hal Take Over: presenter Sari flat bergerak, VO Gadis, subtitle ASS, musik ceria, 123 SFX"
+}

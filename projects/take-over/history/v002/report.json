@@ -1,0 +1,16 @@
+{
+ "v": 2,
+ "at": "2026-12-21 05:09:02",
+ "file": "out/take-over-v002.mp4",
+ "duration": 103.0,
+ "quality": "high",
+ "built": [
+  "s09"
+ ],
+ "failed": [],
+ "changed": [
+  "s09"
+ ],
+ "audio_changed": false,
+ "note": "s09: rumah melompat, bukan berputar"
+}
