@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+.hl{position:absolute;left:64px;right:64px;top:300px;z-index:20;text-align:center;font-weight:800;font-size:70px;line-height:1.14;color:#fff;
+ text-shadow:4px 0 #0B4F4C,-4px 0 #0B4F4C,0 4px #0B4F4C,0 -4px #0B4F4C,3px 3px #0B4F4C,-3px 3px #0B4F4C,3px -3px #0B4F4C,-3px -3px #0B4F4C,0 10px 22px rgba(0,0,0,.28)}
+.hl .w{display:inline-block}
+.hl .g{color:#F7A81B}
+.handle{position:absolute;right:36px;top:64px;z-index:30;font-weight:700;font-size:28px;color:#fff;background:rgba(11,79,76,.45);padding:6px 18px;border-radius:30px;letter-spacing:.02em}
+.foot{position:absolute;left:90px;right:90px;z-index:20;text-align:center;font-weight:700;font-size:26px;line-height:1.35;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.chip{position:absolute;z-index:20;font-weight:800;font-size:34px;color:#0B4F4C;background:#FFF4E0;border:5px solid #F7A81B;border-radius:40px;padding:8px 26px}
+.cut{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, $ = (s) => root.querySelector(s);
+const seg = S.seg, mix = S.mix, C = JP.C;
+// seat the family in a car; who: list of [kind, x, extra, scale]
+function seatAll(car, who) { return who.map(([k, x, ex, s]) => car.seat(k, x, ex, s)); }
+function crew(car, ppl, t, o) {
+  o = o || {};
+  ppl.forEach((p, i) => {
+    const kid = p.sp.kid, s = p.seatS * (p.sp.scale || 1);
+    const y = kid ? -40 - (p.seatLift || 0) : -64;
+    const f = (o.each && o.each(p, i)) || {};
+    p.set(Object.assign({ x: p.seatX, y: y + Math.sin(t * 7 + i) * 1.5 + (o.bump || 0), s: p.seatS,
+      blink: JP.blink(t, i + 1), mouth: 0.05, armL: [4, 6], armR: [4, 6] }, f));
+  });
+}
+// JALAN MULUS: rice fields, the 20-year route sign, a golden route line to a house icon, gauge steady green.
+const V = JP.svgLayer(root, 1);
+const W = JP.world(V, { horizon: 1000, road: 1390, sunX: 820, sunY: 470 });
+const car = JP.car(W.carL);
+const ppl = seatAll(car, [['raka', 78, null, .38], ['sari', 8, null, .38], ['alya', -146, null, .38]]);
+const sgn = JP.sign(W.props, { text: 'MENUJU RUMAH SENDIRI\n· 20 TAHUN ·', w: 640, h: 210, size: 46, post: 300, fill: '#167F57', stroke: '#fff' });
+const ov = JP.svgLayer(root, 3);
+const route = JP.el('path', { d: 'M 560,1170 C 600,960 700,980 760,900 S 880,760 900,700', stroke: C.gold, 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round', 'stroke-dasharray': '1 24' }, ov);
+const routeMask = JP.el('path', { d: 'M 560,1170 C 600,960 700,980 760,900 S 880,760 900,700', stroke: '#fff', 'stroke-width': 0, fill: 'none' }, ov);
+const pin = JP.g(ov);
+JP.el('circle', { r: 54, fill: '#FFF4E0', stroke: C.gold, 'stroke-width': 8 }, pin);
+JP.el('path', { d: 'M -26,6 L 0,-20 L 26,6 V 28 H -26 Z', fill: C.teal }, pin);
+const inset = JP.g(ov);
+JP.el('circle', { r: 150, fill: '#16827C', stroke: '#fff', 'stroke-width': 10 }, inset);
+const G = JP.gauge(inset, 112);
+const notes = [0, 1, 2].map(i => { const n = JP.el('text', { 'font-size': 54, 'font-family': 'Poppins', 'font-weight': 800, fill: C.gold }, V); n.textContent = i % 2 ? '♫' : '♪'; return n; });
+const h = JP.headline(root, '', 'Perjalanannya panjang, bisa *15 sampai 20 tahun.*');
+JP.handle(root);
+function render(t) {
+  const dist = t * 480;
+  W.update({ dist, t, sky: ['#93D6F2', '#FFE6AE'] });
+  car.set({ x: 500, y: 1460, s: 1.24, wheel: dist * 0.9, bob: Math.sin(t * 12) * 2, t, blink: JP.blink(t, 2) });
+  const sing = t < 9.5;
+  crew(car, ppl, t, { each: (p) => p.kind === 'alya' ? { mouth: JP.talk(t, sing) * 0.8, happy: 1, tilt: Math.sin(t * 3) * 6 }
+    : p.kind === 'sari' ? { mouth: Math.sin(t * 5) > 0.6 ? 0.35 : 0.05, happy: 1, tilt: Math.sin(t * 2.2) * 3 } : { happy: 1, look: 0.4 } });
+  notes.forEach((n, i) => { const ph = (t * 0.6 + i / 3) % 1; n.setAttribute('x', 300 - ph * 120 + i * 20); n.setAttribute('y', 1240 - ph * 260); n.setAttribute('opacity', sing ? Math.sin(ph * Math.PI) : 0); });
+  JP.tf(sgn, 2100 - dist, 1390, 0, 1);
+  const dr = seg(t, 5.2, 2.4, 'power2.inOut');
+  route.setAttribute('stroke-dasharray', `1 24`);
+  route.setAttribute('opacity', dr > 0 ? 1 : 0);
+  route.style.clipPath = `inset(${(1 - dr) * 100}% 0 0 0)`;
+  route.setAttribute('stroke-dashoffset', -t * 30);
+  const pp = seg(t, 7.2, 0.5, 'back.out(2)');
+  JP.tf(pin, 900, 690, 0, pp); pin.setAttribute('opacity', pp > 0 ? 1 : 0);
+  const ip = seg(t, 6.6, 0.5, 'back.out(1.6)');
+  JP.tf(inset, 220, 800, 0, ip); inset.setAttribute('opacity', ip > 0 ? 1 : 0);
+  G.set({ v: 0.16 + 0.02 * Math.sin(t * 3) });
+  h.set(t, 0.4, 9.6);
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>

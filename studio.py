@@ -707,6 +707,57 @@ def drawtext(P, tf, a, b, pos, size, box=True, color='white', fontfile=None, y=N
     return s
 
 
+def ass_color(c, alpha=0):
+    """#RRGGBB -> ASS &HAABBGGRR."""
+    c = c.lstrip('#')
+    return f'&H{alpha:02X}{c[4:6]}{c[2:4]}{c[0:2]}'.upper()
+
+
+def ass_captions(P, lines, capcfg, cfont, path):
+    """Captions as an ASS file: white bold words with a dark outline, highlight phrases in a
+    second colour (and a touch bigger), each chunk popping in. Returns the subtitles filter."""
+    W, H = P.W, P.H
+    size = int(float(capcfg.get('size', 0.05)) * H)
+    fam = capcfg.get('family') or ('Poppins ExtraBold' if 'ExtraBold' in os.path.basename(cfont) else 'Poppins')
+    outline = capcfg.get('outline', '#0B4F4C')
+    hi = capcfg.get('highlight_color', '#F7A81B')
+    marg = int((1 - float(capcfg.get('y', 0.82))) * H - size * 0.5)
+    phrases = sorted([p.lower().split() for p in capcfg.get('highlight') or []], key=len, reverse=True)
+    norm = lambda w: re.sub(r'[^\w-]', '', w.lower())
+    ev = []
+    for text, at, ln in lines:
+        words = text.split()
+        mark = [False] * len(words)
+        nw = [norm(w) for w in words]
+        for ph in phrases:
+            for i in range(len(words) - len(ph) + 1):
+                if nw[i:i + len(ph)] == ph:
+                    for k in range(i, i + len(ph)):
+                        mark[k] = True
+        pos = 0
+        for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0))):
+            n = len(c.split())
+            parts = []
+            for w, m in zip(words[pos:pos + n], mark[pos:pos + n]):
+                w = w.replace('{', '(').replace('}', ')')
+                parts.append(f'{{\\c{ass_color(hi)}\\fscx106\\fscy106}}{w}{{\\r}}' if m else w)
+            pos += n
+            ev.append((a, b, '{\\fad(90,70)\\fscx92\\fscy92\\t(0,140,\\fscx100\\fscy100)}' + ' '.join(parts)))
+    t = lambda x: f'{int(x // 3600)}:{int(x % 3600 // 60):02d}:{x % 60:05.2f}'
+    head = (f'[Script Info]\nScriptType: v4.00+\nPlayResX: {W}\nPlayResY: {H}\nWrapStyle: 0\nScaledBorderAndShadow: yes\n\n'
+            '[V4+ Styles]\nFormat: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, '
+            'Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, '
+            'MarginL, MarginR, MarginV, Encoding\n'
+            f'Style: Cap,{fam},{size},{ass_color(capcfg.get("color", "#FFFFFF") if capcfg.get("color", "").startswith("#") else "#FFFFFF")},'
+            f'&H000000FF,{ass_color(outline)},&H64000000,0,0,0,0,100,100,0,0,1,{max(3, size // 12)},{max(2, size // 22)},2,'
+            f'{int(W * 0.07)},{int(W * 0.07)},{marg},1\n\n'
+            '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
+    open(path, 'w').write(head + ''.join(f'Dialogue: 0,{t(a)},{t(b)},Cap,,0,0,0,,{x}\n' for a, b, x in ev))
+    fdir = os.path.dirname(cfont)
+    esc = lambda p: p.replace('\\', '/').replace(':', '\\:').replace("'", "\\'")
+    return f"subtitles='{esc(path)}':fontsdir='{esc(fdir)}'"
+
+
 def build_post(P, sc, row, vis_path, vis_key):
     vfx = sc.get('vfx') or []
     cap = sc.get('captions', P.cfg.get('captions', {}).get('on', False))
@@ -722,7 +773,7 @@ def build_post(P, sc, row, vis_path, vis_key):
     cfont = P.path(capcfg['font']) if capcfg.get('font') else font()
     if not vfx and not use_cap:
         return vis_path, vis_key, False
-    key = dhash('post', vis_key, vfx, use_cap and [lines, capcfg], cfont, fhash(cfont))
+    key = dhash('post2', vis_key, vfx, use_cap and [lines, capcfg], cfont, fhash(cfont))
     out = os.path.join(P.cache, f'post-{sc["id"]}-{key}.mp4')
     if os.path.exists(out):
         return out, key, False
@@ -746,7 +797,9 @@ def build_post(P, sc, row, vis_path, vis_key):
             chain.append(drawtext(P, tfile(f.get('text', '')), a, a + float(f.get('dur', row['dur'] - a)),
                                   f.get('pos', 'center'), int(float(f.get('size', 0.07)) * P.H),
                                   f.get('box', False), f.get('color', 'white')))
-    if use_cap:
+    if use_cap and capcfg.get('style') == 'ass':
+        chain.append(ass_captions(P, lines, capcfg, cfont, os.path.join(tdir, 'captions.ass')))
+    elif use_cap:
         size = int(float(capcfg.get('size', 0.05)) * P.H)
         for text, at, ln in lines:
             for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0))):

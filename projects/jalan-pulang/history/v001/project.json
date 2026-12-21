@@ -1,0 +1,901 @@
+{
+ "title": "Jalan Pulang",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "style": "Minimal flat, tosca #00A39D dan emas #F7A81B, krem, hangat",
+ "tts": {
+  "engine": "edge",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "pitch": "+2Hz",
+  "fx": "clean",
+  "fit": true,
+  "clone": "voices/suara-saya/ref.wav",
+  "fallback": {
+   "engine": "mbrola",
+   "voice": "mb-id1",
+   "speed": 178,
+   "pitch_base": 55,
+   "fx": "clean",
+   "deep_pitch": 0.93,
+   "fit": true,
+   "clone": "voices/suara-saya/ref.wav"
+  },
+  "say": {
+   "bank": "bang",
+   "Bank": "Bang"
+  }
+ },
+ "captions": {
+  "on": true,
+  "style": "ass",
+  "words": 5,
+  "chars": 26,
+  "size": 0.034,
+  "y": 0.8,
+  "font": "media/fonts/Poppins-ExtraBold.ttf",
+  "highlight": [
+   "pindah jalur",
+   "menanjak",
+   "belasan sampai dua puluh tahun",
+   "jalannya",
+   "suku bunga",
+   "naik",
+   "tetap",
+   "murabahah",
+   "disepakati di awal",
+   "lunas",
+   "lurus",
+   "pulang",
+   "tenang",
+   "rumah",
+   "cicilan",
+   "Cicilannya",
+   "tanya-tanya"
+  ]
+ },
+ "music": {
+  "file": "media/music/warm.wav",
+  "gain": -19,
+  "duck": true,
+  "duck_ratio": 6
+ },
+ "scenes": [
+  {
+   "id": "h0",
+   "title": "Hook: jalan menanjak?",
+   "type": "HOOK",
+   "dur": 7,
+   "note": "Close-up jarum CICILAN naik ke oranye, mobil di tanjakan, papan PINDAH JALUR menyala.",
+   "background": "Dasbor tosca, lalu tanjakan",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Cicilan rumah naik terus,",
+        "mood": "tanya",
+        "pause": 0.12
+       },
+       {
+        "text": "kayak jalan menanjak?",
+        "mood": "tanya",
+        "pause": 0.35
+       }
+      ],
+      "at": 0.4
+     },
+     {
+      "parts": [
+       {
+        "text": "Tenang,",
+        "mood": "hangat",
+        "pause": 0.15
+       },
+       {
+        "text": "kamu bisa pindah jalur.",
+        "mood": "semangat",
+        "pause": 0
+       }
+      ],
+      "at": 4.1
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "tick",
+     "at": 0.4,
+     "gain": -10,
+     "rate": 1.0
+    },
+    {
+     "name": "tick",
+     "at": 0.7,
+     "gain": -10,
+     "rate": 1.04
+    },
+    {
+     "name": "tick",
+     "at": 1.0,
+     "gain": -10,
+     "rate": 1.08
+    },
+    {
+     "name": "tick",
+     "at": 1.2999999999999998,
+     "gain": -10,
+     "rate": 1.12
+    },
+    {
+     "name": "tick",
+     "at": 1.6,
+     "gain": -10,
+     "rate": 1.16
+    },
+    {
+     "name": "tick",
+     "at": 1.9,
+     "gain": -10,
+     "rate": 1.2
+    },
+    {
+     "name": "whoosh",
+     "at": 2.1,
+     "gain": -12
+    },
+    {
+     "name": "media/sfx/engine-heavy.wav",
+     "at": 2.2,
+     "gain": -15,
+     "dur": 4.8
+    },
+    {
+     "name": "media/sfx/signal.wav",
+     "at": 4.4,
+     "gain": -9,
+     "dur": 2.4
+    },
+    {
+     "name": "media/sfx/ting.wav",
+     "at": 5.0,
+     "gain": -8
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/h0"
+   }
+  },
+  {
+   "id": "s01",
+   "title": "Berangkat",
+   "type": "BERANGKAT",
+   "dur": 7,
+   "note": "Pagi di depan rumah kontrakan. Raka menaruh koper di atap, Sari dan Alya masuk, Alya melambai boneka rumah, mobil mulai maju.",
+   "background": "Pagi keemasan, rumah kontrakan",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Punya rumah sendiri itu kayak perjalanan jauh.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ],
+      "at": 1.2
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/birds.wav",
+     "at": 0,
+     "gain": -12
+    },
+    {
+     "name": "keys",
+     "at": 0.3,
+     "gain": -14
+    },
+    {
+     "name": "media/sfx/door.wav",
+     "at": 2.8,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/belt.wav",
+     "at": 3.2,
+     "gain": -8
+    },
+    {
+     "name": "media/sfx/start.wav",
+     "at": 3.6,
+     "gain": -12
+    },
+    {
+     "name": "media/sfx/engine.wav",
+     "at": 4.6,
+     "gain": -16,
+     "dur": 2.4
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s01"
+   }
+  },
+  {
+   "id": "s02",
+   "title": "Jalan masih mulus",
+   "type": "JALAN MULUS",
+   "dur": 10,
+   "note": "Mobil melaju di antara sawah, papan MENUJU RUMAH SENDIRI 20 TAHUN, garis rute emas, jarum hijau.",
+   "background": "Sawah hijau, langit pagi",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Perjalanannya panjang,",
+        "mood": "jelas",
+        "pause": 0.15
+       },
+       {
+        "text": "bisa belasan sampai dua puluh tahun.",
+        "mood": "jelas",
+        "pause": 0.4
+       }
+      ],
+      "at": 0.4
+     },
+     {
+      "parts": [
+       {
+        "text": "Jadi yang penting bukan cuma tujuannya,",
+        "mood": "hangat",
+        "pause": 0.12
+       },
+       {
+        "text": "tapi juga jalannya.",
+        "mood": "tegas",
+        "pause": 0
+       }
+      ],
+      "at": 4.9
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/engine.wav",
+     "at": 0,
+     "gain": -17,
+     "dur": 10
+    },
+    {
+     "name": "media/sfx/wind-soft.wav",
+     "at": 0,
+     "gain": -18,
+     "dur": 10
+    },
+    {
+     "name": "media/sfx/birds.wav",
+     "at": 2.5,
+     "gain": -17
+    },
+    {
+     "name": "pop",
+     "at": 6.6,
+     "gain": -12
+    },
+    {
+     "name": "pop",
+     "at": 7.2,
+     "gain": -10,
+     "rate": 1.2
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s02"
+   }
+  },
+  {
+   "id": "s03",
+   "title": "Jalan mulai menanjak",
+   "type": "TANJAKAN",
+   "dur": 12,
+   "note": "Jalan menanjak, rambu TANJAKAN, papan 5% 6% 6,5% naik, mendung tipis, jarum ke kuning.",
+   "background": "Bukit, mendung tipis",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Di tengah jalan,",
+        "mood": "jelas",
+        "pause": 0.15
+       },
+       {
+        "text": "kadang jalannya mulai menanjak.",
+        "mood": "jelas",
+        "pause": 0.4
+       }
+      ],
+      "at": 0.5
+     },
+     {
+      "parts": [
+       {
+        "text": "Belakangan ini,",
+        "mood": "jelas",
+        "pause": 0.12
+       },
+       {
+        "text": "suku bunga acuan naik beberapa kali.",
+        "mood": "tegas",
+        "pause": 0
+       }
+      ],
+      "at": 5.6
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/engine-heavy.wav",
+     "at": 0,
+     "gain": -15,
+     "dur": 12
+    },
+    {
+     "name": "media/sfx/wind.wav",
+     "at": 3,
+     "gain": -18,
+     "dur": 9
+    },
+    {
+     "name": "tick",
+     "at": 8.3,
+     "gain": -12,
+     "rate": 0.9
+    },
+    {
+     "name": "tick",
+     "at": 8.9,
+     "gain": -12,
+     "rate": 0.9500000000000001
+    },
+    {
+     "name": "tick",
+     "at": 9.5,
+     "gain": -12,
+     "rate": 1.0
+    },
+    {
+     "name": "tick",
+     "at": 10.100000000000001,
+     "gain": -12,
+     "rate": 1.05
+    },
+    {
+     "name": "tick",
+     "at": 10.700000000000001,
+     "gain": -12,
+     "rate": 1.1
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s03"
+   }
+  },
+  {
+   "id": "s04",
+   "title": "Tanjakan makin terasa",
+   "type": "CICILAN NAIK",
+   "dur": 12,
+   "note": "Buku catatan Sari: Rp3,2 jt dicoret jadi Rp3,6 jt (ilustrasi). Jarum oranye. Mobil pelan di tanjakan panjang.",
+   "background": "Dalam mobil, lalu tanjakan",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Buat yang cicilannya mengikuti suku bunga,",
+        "mood": "jelas",
+        "pause": 0.12
+       },
+       {
+        "text": "tanjakan ini bisa terasa.",
+        "mood": "jelas",
+        "pause": 0.4
+       }
+      ],
+      "at": 0.4
+     },
+     {
+      "parts": [
+       {
+        "text": "Angka cicilan ikut naik,",
+        "mood": "tegas",
+        "pause": 0.15
+       },
+       {
+        "text": "rencana keuangan harus diatur ulang.",
+        "mood": "jelas",
+        "pause": 0
+       }
+      ],
+      "at": 6.0
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/pencil.wav",
+     "at": 1.4,
+     "gain": -9,
+     "dur": 2.3
+    },
+    {
+     "name": "pop",
+     "at": 3.8,
+     "gain": -14
+    },
+    {
+     "name": "whoosh",
+     "at": 5.4,
+     "gain": -14
+    },
+    {
+     "name": "tick",
+     "at": 5.8,
+     "gain": -12,
+     "rate": 1.0
+    },
+    {
+     "name": "tick",
+     "at": 6.2,
+     "gain": -12,
+     "rate": 1.05
+    },
+    {
+     "name": "tick",
+     "at": 6.6,
+     "gain": -12,
+     "rate": 1.1
+    },
+    {
+     "name": "tick",
+     "at": 7.0,
+     "gain": -12,
+     "rate": 1.15
+    },
+    {
+     "name": "whoosh",
+     "at": 8.3,
+     "gain": -14
+    },
+    {
+     "name": "media/sfx/engine-heavy.wav",
+     "at": 8.4,
+     "gain": -15,
+     "dur": 3.6
+    },
+    {
+     "name": "media/sfx/pebbles.wav",
+     "at": 8.8,
+     "gain": -13
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s04"
+   }
+  },
+  {
+   "id": "s05",
+   "title": "Ada jalur lain",
+   "type": "PINDAH JALUR",
+   "dur": 9,
+   "note": "Papan PINDAH JALUR dengan panah emas, sinar matahari, sein menyala, mobil berbelok ke jalan terang.",
+   "background": "Cabang jalan bermandi cahaya",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Kabar baiknya,",
+        "mood": "semangat",
+        "pause": 0.15
+       },
+       {
+        "text": "kamu bisa pindah jalur.",
+        "mood": "semangat",
+        "pause": 0.4
+       }
+      ],
+      "at": 0.4
+     },
+     {
+      "parts": [
+       {
+        "text": "Rumahnya tetap, perjalanannya lanjut,",
+        "mood": "hangat",
+        "pause": 0.12
+       },
+       {
+        "text": "cuma jalurnya yang berganti.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ],
+      "at": 3.9
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/engine-heavy.wav",
+     "at": 0,
+     "gain": -17,
+     "dur": 4.5
+    },
+    {
+     "name": "media/sfx/signal.wav",
+     "at": 2.6,
+     "gain": -9,
+     "dur": 4.0
+    },
+    {
+     "name": "media/sfx/ting.wav",
+     "at": 6.0,
+     "gain": -7
+    },
+    {
+     "name": "media/sfx/wind-soft.wav",
+     "at": 0,
+     "gain": -20,
+     "dur": 9
+    },
+    {
+     "name": "media/sfx/engine.wav",
+     "at": 4.4,
+     "gain": -17,
+     "dur": 4.6
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s05"
+   }
+  },
+  {
+   "id": "s06",
+   "title": "Jalan lurus",
+   "type": "CICILAN TETAP",
+   "dur": 12,
+   "note": "Jalan lurus teduh, papan JALUR CICILAN TETAP, gembok emas mengunci jarum di hijau, keluarga bernyanyi lagi.",
+   "background": "Jalan lurus, pohon rindang",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Di jalur syariah dengan akad murabahah,",
+        "mood": "jelas",
+        "pause": 0.12
+       },
+       {
+        "text": "harga disepakati di awal.",
+        "mood": "tegas",
+        "pause": 0.4
+       }
+      ],
+      "at": 0.4
+     },
+     {
+      "parts": [
+       {
+        "text": "Cicilannya tetap sampai lunas,",
+        "mood": "tegas",
+        "pause": 0.15
+       },
+       {
+        "text": "jadi jalannya lurus dan mudah diperkirakan.",
+        "mood": "lega",
+        "pause": 0
+       }
+      ],
+      "at": 6.0
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/engine.wav",
+     "at": 0,
+     "gain": -17,
+     "dur": 4.3
+    },
+    {
+     "name": "media/sfx/birds.wav",
+     "at": 0.8,
+     "gain": -15
+    },
+    {
+     "name": "whoosh",
+     "at": 4.2,
+     "gain": -14
+    },
+    {
+     "name": "media/sfx/padlock.wav",
+     "at": 6.2,
+     "gain": -4
+    },
+    {
+     "name": "media/sfx/ting.wav",
+     "at": 6.3,
+     "gain": -11
+    },
+    {
+     "name": "whoosh",
+     "at": 8.2,
+     "gain": -14
+    },
+    {
+     "name": "media/sfx/engine.wav",
+     "at": 8.3,
+     "gain": -17,
+     "dur": 3.7
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s06"
+   }
+  },
+  {
+   "id": "s07",
+   "title": "Tahun demi tahun",
+   "type": "TAHUN DEMI TAHUN",
+   "dur": 10,
+   "note": "Musim berganti (hujan dan pelangi, daun emas, malam lampion, pagi), anak tumbuh, orang tua menua.",
+   "background": "Jalan lurus, musim berganti",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Kamu bisa fokus ke hal yang lebih penting:",
+        "mood": "hangat",
+        "pause": 0.35
+       },
+       {
+        "text": "anak tumbuh,",
+        "mood": "hangat",
+        "pause": 0.2
+       },
+       {
+        "text": "keluarga bertambah,",
+        "mood": "hangat",
+        "pause": 0.2
+       },
+       {
+        "text": "tabungan tersusun.",
+        "mood": "lega",
+        "pause": 0
+       }
+      ],
+      "at": 0.4
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/engine.wav",
+     "at": 0,
+     "gain": -20,
+     "dur": 10
+    },
+    {
+     "name": "media/sfx/rain.wav",
+     "at": 0,
+     "gain": -13,
+     "dur": 2.7
+    },
+    {
+     "name": "media/sfx/wind-soft.wav",
+     "at": 2.4,
+     "gain": -18,
+     "dur": 2.6
+    },
+    {
+     "name": "media/sfx/crickets.wav",
+     "at": 4.9,
+     "gain": -14,
+     "dur": 2.6
+    },
+    {
+     "name": "media/sfx/birds.wav",
+     "at": 7.4,
+     "gain": -15,
+     "dur": 2.6
+    },
+    {
+     "name": "whoosh",
+     "at": 9.5,
+     "gain": -10
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s07"
+   }
+  },
+  {
+   "id": "s08",
+   "title": "Sampai di rumah",
+   "type": "SAMPAI",
+   "dur": 10,
+   "note": "Senja di rumah krem beratap tosca. Kakek-nenek turun dari mobil, cucu berlari memeluk, keluarga besar di teras.",
+   "background": "Senja keemasan, taman bunga",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Sampai akhirnya perjalanan itu selesai,",
+        "mood": "hangat",
+        "pause": 0.3
+       },
+       {
+        "text": "dan rumah yang dulu kamu cicil",
+        "mood": "hangat",
+        "pause": 0.1
+       },
+       {
+        "text": "jadi tempat semua orang pulang.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ],
+      "at": 0.5
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/engine.wav",
+     "at": 0,
+     "gain": -15,
+     "dur": 2.6
+    },
+    {
+     "name": "media/sfx/birds.wav",
+     "at": 0,
+     "gain": -20
+    },
+    {
+     "name": "media/sfx/door.wav",
+     "at": 2.9,
+     "gain": -9
+    },
+    {
+     "name": "media/sfx/door.wav",
+     "at": 3.4,
+     "gain": -12,
+     "rate": 0.8
+    },
+    {
+     "name": "media/sfx/steps.wav",
+     "at": 4.0,
+     "gain": -11,
+     "dur": 2.2
+    },
+    {
+     "name": "keys",
+     "at": 6.4,
+     "gain": -11
+    },
+    {
+     "name": "chime",
+     "at": 6.3,
+     "gain": -17
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s08"
+   }
+  },
+  {
+   "id": "s09",
+   "title": "Penutup",
+   "type": "AJAKAN",
+   "dur": 9.5,
+   "note": "Makan malam di teras, kamera naik ke langit, end card putih: Mau ngobrol soal jalurmu? @pulangkerumahid.",
+   "background": "Malam hangat, lalu end card putih",
+   "vo": {
+    "lines": [
+     {
+      "parts": [
+       {
+        "text": "Setiap jalur punya caranya sendiri.",
+        "mood": "hangat",
+        "pause": 0.2
+       },
+       {
+        "text": "Pilih yang bikin perjalananmu paling tenang.",
+        "mood": "hangat",
+        "pause": 0.4
+       }
+      ],
+      "at": 0.3
+     },
+     {
+      "parts": [
+       {
+        "text": "Mau ngobrol soal jalurmu?",
+        "mood": "tanya",
+        "pause": 0.12
+       },
+       {
+        "text": "Yuk, tanya-tanya dulu.",
+        "mood": "ajakan",
+        "pause": 0
+       }
+      ],
+      "at": 5.6
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/crickets.wav",
+     "at": 0,
+     "gain": -14,
+     "dur": 4.8
+    },
+    {
+     "name": "media/sfx/spoon.wav",
+     "at": 0.7,
+     "gain": -15
+    },
+    {
+     "name": "media/sfx/spoon.wav",
+     "at": 2.6,
+     "gain": -17
+    },
+    {
+     "name": "whoosh",
+     "at": 4.6,
+     "gain": -16
+    },
+    {
+     "name": "chime",
+     "at": 5.0,
+     "gain": -8
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s09"
+   }
+  }
+ ]
+}

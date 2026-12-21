@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+.hl{position:absolute;left:64px;right:64px;top:300px;z-index:20;text-align:center;font-weight:800;font-size:70px;line-height:1.14;color:#fff;
+ text-shadow:4px 0 #0B4F4C,-4px 0 #0B4F4C,0 4px #0B4F4C,0 -4px #0B4F4C,3px 3px #0B4F4C,-3px 3px #0B4F4C,3px -3px #0B4F4C,-3px -3px #0B4F4C,0 10px 22px rgba(0,0,0,.28)}
+.hl .w{display:inline-block}
+.hl .g{color:#F7A81B}
+.handle{position:absolute;right:36px;top:64px;z-index:30;font-weight:700;font-size:28px;color:#fff;background:rgba(11,79,76,.45);padding:6px 18px;border-radius:30px;letter-spacing:.02em}
+.foot{position:absolute;left:90px;right:90px;z-index:20;text-align:center;font-weight:700;font-size:26px;line-height:1.35;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.chip{position:absolute;z-index:20;font-weight:800;font-size:34px;color:#0B4F4C;background:#FFF4E0;border:5px solid #F7A81B;border-radius:40px;padding:8px 26px}
+.cut{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, $ = (s) => root.querySelector(s);
+const seg = S.seg, mix = S.mix, C = JP.C;
+// seat the family in a car; who: list of [kind, x, extra, scale]
+function seatAll(car, who) { return who.map(([k, x, ex, s]) => car.seat(k, x, ex, s)); }
+function crew(car, ppl, t, o) {
+  o = o || {};
+  ppl.forEach((p, i) => {
+    const kid = p.sp.kid, s = p.seatS * (p.sp.scale || 1);
+    const y = kid ? -40 - (p.seatLift || 0) : -64;
+    const f = (o.each && o.each(p, i)) || {};
+    p.set(Object.assign({ x: p.seatX, y: y + Math.sin(t * 7 + i) * 1.5 + (o.bump || 0), s: p.seatS,
+      blink: JP.blink(t, i + 1), mouth: 0.05, armL: [4, 6], armR: [4, 6] }, f));
+  });
+}
+// CICILAN TETAP: straight shady road with lamps, the sign, a golden padlock locks the gauge in green.
+const V = JP.svgLayer(root, 1), Gv = JP.svgLayer(root, 2);
+const W = JP.world(V, { horizon: 1000, road: 1390, sunX: 860, sunY: 430, lamps: true });
+const car = JP.car(W.carL);
+const ppl = seatAll(car, [['raka', 78, null, .38], ['sari', 8, null, .38], ['alya', -146, null, .38]]);
+const sgn = JP.sign(W.props, { text: 'JALUR\nCICILAN TETAP', w: 560, h: 220, size: 54, post: 280 });
+const leaves = [0, 1, 2, 3, 4, 5].map(i => JP.el('ellipse', { rx: 12, ry: 6, fill: i % 2 ? '#7CC46A' : '#F2C14E' }, V));
+const notes = [0, 1, 2].map(i => { const n = JP.el('text', { 'font-size': 54, 'font-family': 'Poppins', 'font-weight': 800, fill: C.gold }, V); n.textContent = i % 2 ? '♫' : '♪'; return n; });
+JP.el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#16827C' }, Gv);
+const G = JP.gauge(Gv, 310);
+const lockText = JP.el('text', { x: 540, y: 1600, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 58, fill: '#FFE08A' }, Gv);
+lockText.textContent = 'TERKUNCI SAMPAI LUNAS';
+const h = JP.headline(root, '', 'Cicilan *tetap sampai lunas,* jadi lebih mudah *direncanakan.*');
+const ft = document.createElement('div'); ft.className = 'foot'; ft.style.top = '600px';
+ft.textContent = '*Berlaku pada akad murabahah. Persetujuan mengikuti ketentuan bank.'; root.appendChild(ft);
+JP.handle(root);
+function render(t) {
+  const g1 = seg(t, 4.3, 0.35), g2 = seg(t, 8.3, 0.35);
+  Gv.style.opacity = g1 * (1 - g2);
+  const dist = t * 420;
+  W.update({ dist, t, sky: ['#8CD3F2', '#FFE3A6'], cloud: 6 });
+  car.set({ x: 520, y: 1460, s: 1.24, wheel: dist * 0.9, bob: Math.sin(t * 12) * 1.6, t, blink: JP.blink(t, 8), look: 0.3 });
+  const sing = t > 8.3;
+  crew(car, ppl, t, { each: (p) => p.kind === 'alya' ? { mouth: JP.talk(t, sing) * 0.8, happy: 1, tilt: Math.sin(t * 3) * 6 }
+    : p.kind === 'sari' ? { happy: 1, tilt: 6 * Math.sin(t * 2) * (sing ? 1 : 0), mouth: sing && Math.sin(t * 5) > 0.5 ? 0.35 : 0.05, look: 0.8 } : { happy: 1, look: -0.4, tilt: sing ? -5 : 0 } });
+  notes.forEach((n, i) => { const ph = (t * 0.6 + i / 3) % 1; n.setAttribute('x', 320 - ph * 120 + i * 22); n.setAttribute('y', 1230 - ph * 260); n.setAttribute('opacity', sing ? Math.sin(ph * Math.PI) : 0); });
+  leaves.forEach((l, i) => { const ph = (t * 0.18 + i / 6) % 1; l.setAttribute('cx', (1200 - ph * 1400 + i * 90) % 1200); l.setAttribute('cy', 700 + ph * 700 + Math.sin(t * 2 + i) * 30); l.setAttribute('transform', `rotate(${t * 90 + i * 40},${(1200 - ph * 1400 + i * 90) % 1200},${700 + ph * 700})`); });
+  JP.tf(sgn, 1500 - dist, 1390, 0, 1);
+  // gauge: settle in green, padlock drops and clicks at 6.2
+  const st = seg(t, 4.6, 1.2, 'elastic.out(1,0.6)');
+  const lk = seg(t, 5.8, 0.4, 'bounce.out');
+  G.set({ x: 540, y: 1120, v: mix(0.62, 0.2, st), lock: lk, spark: t > 6.2 ? (t - 6.2) / 0.7 : 0 });
+  lockText.setAttribute('opacity', seg(t, 6.3, 0.4));
+  h.set(t, 0.4, 11.6);
+  ft.style.opacity = seg(t, 1.2, 0.5) * (1 - seg(t, 11.4, 0.3));
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+ "v": 2,
+ "at": "2026-12-21 02:54:11",
+ "file": "out/jalan-pulang-v002.mp4",
+ "duration": 98.5,
+ "quality": "high",
+ "built": [
+  "s03"
+ ],
+ "failed": [],
+ "changed": [
+  "s03"
+ ],
+ "audio_changed": false,
+ "note": "s03: papan BI Rate 5,75% \u2192 6% \u2192 6,25% di tanjakan; s09 langit dirapikan"
+}

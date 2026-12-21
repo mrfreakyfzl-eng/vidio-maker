@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+.hl{position:absolute;left:64px;right:64px;top:300px;z-index:20;text-align:center;font-weight:800;font-size:70px;line-height:1.14;color:#fff;
+ text-shadow:4px 0 #0B4F4C,-4px 0 #0B4F4C,0 4px #0B4F4C,0 -4px #0B4F4C,3px 3px #0B4F4C,-3px 3px #0B4F4C,3px -3px #0B4F4C,-3px -3px #0B4F4C,0 10px 22px rgba(0,0,0,.28)}
+.hl .w{display:inline-block}
+.hl .g{color:#F7A81B}
+.handle{position:absolute;right:36px;top:64px;z-index:30;font-weight:700;font-size:28px;color:#fff;background:rgba(11,79,76,.45);padding:6px 18px;border-radius:30px;letter-spacing:.02em}
+.foot{position:absolute;left:90px;right:90px;z-index:20;text-align:center;font-weight:700;font-size:26px;line-height:1.35;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.chip{position:absolute;z-index:20;font-weight:800;font-size:34px;color:#0B4F4C;background:#FFF4E0;border:5px solid #F7A81B;border-radius:40px;padding:8px 26px}
+.cut{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, $ = (s) => root.querySelector(s);
+const seg = S.seg, mix = S.mix, C = JP.C;
+// seat the family in a car; who: list of [kind, x, extra, scale]
+function seatAll(car, who) { return who.map(([k, x, ex, s]) => car.seat(k, x, ex, s)); }
+function crew(car, ppl, t, o) {
+  o = o || {};
+  ppl.forEach((p, i) => {
+    const kid = p.sp.kid, s = p.seatS * (p.sp.scale || 1);
+    const y = kid ? -40 - (p.seatLift || 0) : -64;
+    const f = (o.each && o.each(p, i)) || {};
+    p.set(Object.assign({ x: p.seatX, y: y + Math.sin(t * 7 + i) * 1.5 + (o.bump || 0), s: p.seatS,
+      blink: JP.blink(t, i + 1), mouth: 0.05, armL: [4, 6], armR: [4, 6] }, f));
+  });
+}
+// TANJAKAN: the road climbs, the sky greys, % boards rise, the gauge moves to yellow.
+const V = JP.svgLayer(root, 1);
+const W = JP.world(V, { horizon: 1000, road: 1390, sunX: 820, sunY: 470 });
+const car = JP.car(W.carL);
+const ppl = seatAll(car, [['raka', 78, null, .38], ['sari', 8, null, .38], ['alya', -146, null, .38]]);
+const tj = JP.sign(W.props, { diamond: true, h: 180, post: 260, up: true });
+const tjl = JP.el('text', { x: 0, y: -173, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 36, fill: '#2b2b2b' }, tj);
+const tjb = JP.el('rect', { x: -135, y: -214, width: 270, height: 56, rx: 10, fill: '#F5C518', stroke: '#2b2b2b', 'stroke-width': 5 }, tj);
+tj.appendChild(tjl); tjl.textContent = 'TANJAKAN';
+const boards = ['5,75%', '6%', '6,25%'].map((v, i) => {
+  const post = 150 + i * 60, h = 150, w = 250;
+  const b = JP.sign(W.props, { text: v, w, h, size: 62, post, fill: '#FFF4E0', stroke: '#E07A2E', color: '#C2410C' });
+  b.querySelector('text').setAttribute('y', -post - 38);
+  JP.el('text', { x: 0, y: -post - h + 42, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 28, fill: '#7A4A1E', 'letter-spacing': 2 }, b).textContent = 'BI RATE';
+  JP.el('path', { d: `M ${w / 2 - 6},${-post - h + 6} l 34,-40 l 34,40 h -20 v 30 h -28 v -30 z`, fill: '#E07A2E', transform: `translate(-6,0)` }, b);
+  b.wx = 2350 + i * 520; return b; });
+const ov = JP.svgLayer(root, 3);
+const inset = JP.g(ov);
+JP.el('circle', { r: 150, fill: '#16827C', stroke: '#fff', 'stroke-width': 10 }, inset);
+const G = JP.gauge(inset, 112);
+const h = JP.headline(root, '', 'Di tengah jalan, kadang jalannya mulai *menanjak.*');
+JP.handle(root);
+function render(t) {
+  const dist = 330 * t - 7 * t * t;
+  const up = seg(t, 0.3, 4.5, 'power2.inOut');
+  const slope = 9 * up + 1.2 * Math.sin(t * 0.8) * up;
+  const grey = seg(t, 1, 6, 'power1.inOut');
+  W.update({ dist, t, slope, px: 500, py: 1390, cloud: 30, sky: [JP.lerpC('#93D6F2', '#B4C6CC', grey), JP.lerpC('#FFE6AE', '#DCE1DA', grey)], dim: 0.55 * grey, sunY: 470 + 160 * grey });
+  car.set({ x: 500, y: 1460, s: 1.24, wheel: dist * 0.9, bob: Math.sin(t * 10) * 2.2, pitch: -2 * up, t, blink: JP.blink(t, 4), look: 0.3 });
+  crew(car, ppl, t, { each: (p) => p.kind === 'alya' ? { mouth: t < 2.2 ? JP.talk(t, true) * 0.7 : 0.05, happy: t < 2.2 ? 1 : 0.2, look: t > 2.4 ? 1 : 0 }
+    : p.kind === 'raka' ? { happy: 1 - 0.7 * up, brow: 0.6 * up, lean: -2 * up } : { happy: 1 - 0.5 * up, look: t > 3 ? 0.6 : 0 } });
+  JP.tf(tj, 1500 - dist, 1390, 0, 1);
+  boards.forEach(b => { const x = b.wx - dist; const k = JP.clamp((1200 - x) / 300, 0, 1); JP.tf(b, x, 1390, 0, 0.6 + 0.4 * S.ease('back.out(2)')(k)); });
+  const ip = seg(t, 7.6, 0.5, 'back.out(1.6)');
+  JP.tf(inset, 220, 800, 0, ip); inset.setAttribute('opacity', ip > 0 ? 1 : 0);
+  G.set({ v: 0.16 + 0.36 * seg(t, 8.2, 3, 'power1.inOut') });
+  h.set(t, 0.5, 11.6);
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>

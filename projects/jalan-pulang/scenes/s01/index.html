@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+.hl{position:absolute;left:64px;right:64px;top:300px;z-index:20;text-align:center;font-weight:800;font-size:70px;line-height:1.14;color:#fff;
+ text-shadow:4px 0 #0B4F4C,-4px 0 #0B4F4C,0 4px #0B4F4C,0 -4px #0B4F4C,3px 3px #0B4F4C,-3px 3px #0B4F4C,3px -3px #0B4F4C,-3px -3px #0B4F4C,0 10px 22px rgba(0,0,0,.28)}
+.hl .w{display:inline-block}
+.hl .g{color:#F7A81B}
+.handle{position:absolute;right:36px;top:64px;z-index:30;font-weight:700;font-size:28px;color:#fff;background:rgba(11,79,76,.45);padding:6px 18px;border-radius:30px;letter-spacing:.02em}
+.foot{position:absolute;left:90px;right:90px;z-index:20;text-align:center;font-weight:700;font-size:26px;line-height:1.35;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+.chip{position:absolute;z-index:20;font-weight:800;font-size:34px;color:#0B4F4C;background:#FFF4E0;border:5px solid #F7A81B;border-radius:40px;padding:8px 26px}
+.cut{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, $ = (s) => root.querySelector(s);
+const seg = S.seg, mix = S.mix, C = JP.C;
+// seat the family in a car; who: list of [kind, x, extra, scale]
+function seatAll(car, who) { return who.map(([k, x, ex, s]) => car.seat(k, x, ex, s)); }
+function crew(car, ppl, t, o) {
+  o = o || {};
+  ppl.forEach((p, i) => {
+    const kid = p.sp.kid, s = p.seatS * (p.sp.scale || 1);
+    const y = kid ? -40 - (p.seatLift || 0) : -64;
+    const f = (o.each && o.each(p, i)) || {};
+    p.set(Object.assign({ x: p.seatX, y: y + Math.sin(t * 7 + i) * 1.5 + (o.bump || 0), s: p.seatS,
+      blink: JP.blink(t, i + 1), mouth: 0.05, armL: [4, 6], armR: [4, 6] }, f));
+  });
+}
+// BERANGKAT: morning at the rented house; Raka loads the suitcase, Sari and Alya walk in, the car leaves.
+const V = JP.svgLayer(root, 1);
+const cam = JP.g(V);
+const W = JP.world(cam, { horizon: 1000, road: 1390, sunX: 180, sunY: 560, trees: true });
+const home = JP.house(W.props, { roof: '#C8664B' });
+JP.tf(home.root, 250, 1392, 0, 0.62);
+const car = JP.car(W.carL);
+const ppl = seatAll(car, [['raka', 78, null, .38], ['sari', 8, null, .38], ['alya', -146, null, .38]]);
+const stand = JP.g(W.near);
+const raka = JP.person(stand, 'raka'), sari = JP.person(stand, 'sari'), alya = JP.person(stand, 'alya');
+const bag = JP.g(stand);
+JP.el('rect', { x: -80, y: -42, width: 160, height: 84, rx: 16, fill: C.cream }, bag);
+JP.el('path', { d: 'M -22,-42 q 22,-26 44,0', stroke: '#C9A15A', 'stroke-width': 9, fill: 'none' }, bag);
+const lk = JP.leak(V, -100, 500), du = JP.dust(V, 30, 4);
+const h = JP.headline(root, '', 'Punya rumah sendiri itu seperti sebuah *perjalanan.*');
+JP.handle(root);
+function render(t) {
+  const z = 1.32 - 0.32 * seg(t, 0, 2.4, 'power2.inOut');
+  const lift = 120 * seg(t, 4.6, 2.4, 'power2.in');
+  cam.setAttribute('transform', `translate(540,1300) scale(${z}) translate(-540,${-1300 + lift})`);
+  W.update({ dist: 0, t, sky: ['#9FD8F0', '#FFE2A8'], sunX: 180, sunY: 560 });
+  const go = seg(t, 4.6, 2.4, 'power2.in');
+  const cx = 600 + 1100 * go;
+  const loaded = t > 1.7;
+  car.set({ x: cx, y: 1460, s: 1.24, wheel: go * 900, bob: t > 3.6 ? Math.sin(t * 13) * 1.6 : 0, noRack: !loaded, t, smoke: t > 3.7 ? 1 : 0, blink: JP.blink(t, 3) });
+  car.occ.setAttribute('opacity', seg(t, 2.6, 0.4));
+  crew(car, ppl, t, { each: (p) => p.kind === 'alya' ? { armL: [150 * seg(t, 3.4, 0.3) * (t < 5.6 ? 1 : 0), 30 + 20 * Math.sin(t * 12)], mouth: 0.3, happy: 1 } : { happy: 1 } });
+  // Raka lifts the bag onto the roof
+  const up = seg(t, 0.4, 1.3, 'power2.inOut');
+  const inCar = seg(t, 2.2, 0.4);
+  raka.set({ x: 860, y: 1500, s: 0.62, armL: [20 + 150 * up, 40 - 30 * up], armR: [20 + 150 * up, 40 - 30 * up], blink: JP.blink(t, 1), happy: 1, look: -0.6 });
+  raka.root.setAttribute('opacity', 1 - inCar);
+  JP.tf(bag, mix(800, 640, up), mix(1340, 1060, up), 0, 0.9);
+  bag.setAttribute('opacity', loaded ? 0 : 1);
+  // Sari and Alya walk from the door to the car
+  const wk = seg(t, 0.2, 2.2, 'none');
+  const wl = JP.walk(t);
+  sari.set(Object.assign({ x: mix(330, 520, wk), y: 1500, s: 0.6, blink: JP.blink(t, 2), happy: 1 }, wk < 1 ? wl : {}, { armR: [40, 10] }));
+  alya.set(Object.assign({ x: mix(250, 440, wk), y: 1506, s: 0.6, blink: JP.blink(t, 5), happy: 1, mouth: 0.25 }, wk < 1 ? JP.walk(t + 0.2, 1.2) : {}, { armL: [40, 10] }));
+  [sari.root, alya.root].forEach(e => e.setAttribute('opacity', 1 - seg(t, 2.3, 0.4)));
+  home.open(seg(t, 0, 0.4));
+  lk.setAttribute('opacity', 0.55 + 0.15 * Math.sin(t * 1.3));
+  du.set(t, 0.7);
+  h.set(t, 1.1, 6.6);
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>
