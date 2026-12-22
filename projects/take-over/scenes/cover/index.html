@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script>
+<script src="studio.js"></script>
+<script src="media/rig/jp.js"></script>
+<script src="media/rig/to.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#F2FBF9}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+#stage{position:absolute;inset:0;transform-origin:50% 55%}
+.cut{position:absolute;inset:0}
+.hl{position:absolute;z-index:20;font-weight:800;font-size:66px;line-height:1.13;color:#12403E;letter-spacing:-.01em;
+ text-shadow:0 0 18px #fff,0 0 8px #fff,0 3px 0 rgba(255,255,255,.9)}
+.hl .w{display:inline-block;padding:0 2px}
+.hl .g{color:#E58A00;background:linear-gradient(transparent 58%,rgba(247,168,27,.30) 58%,rgba(247,168,27,.30) 92%,transparent 92%)}
+.hl .tl{color:#00A39D}
+.hl .co{color:#E85D3F}
+.hl.c{text-align:center;left:60px;right:60px}
+.num{position:absolute;z-index:21;font-weight:900;font-size:300px;line-height:1;color:#F7A81B;
+ background:linear-gradient(#FFE38F,#F7A81B 55%,#D88E0E);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 6px 0 #C9820B) drop-shadow(0 12px 0 #9C6608) drop-shadow(0 26px 22px rgba(11,79,76,.25));-webkit-text-stroke:5px #FFF6D8}
+.chip{position:absolute;z-index:22;font-weight:700;font-size:31px;line-height:1.3;color:#12403E;background:rgba(255,255,255,.93);
+ border:4px solid #00A39D;border-radius:26px;padding:12px 26px;box-shadow:0 10px 24px rgba(11,79,76,.14)}
+.chip b{font-weight:800;color:#E58A00}
+.chip i{font-style:normal;font-weight:800;color:#00A39D}
+.chip u{text-decoration:none;font-weight:800;color:#E85D3F}
+.chip.small{font-size:24px;border-width:3px;padding:8px 18px;color:#3C6664}
+.handle{position:absolute;right:36px;top:58px;z-index:30;font-weight:700;font-size:27px;color:#fff;background:rgba(0,163,157,.85);padding:6px 18px;border-radius:30px}
+.lbl{position:absolute;z-index:22;font-weight:800;font-size:34px;line-height:1.12;color:#12403E;text-shadow:0 0 10px #fff,0 0 4px #fff}
+.lbl small{display:block;font-size:22px;font-weight:700;color:#00A39D;letter-spacing:.08em}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="3" data-width="1080" data-height="1920"><div id="stage"></div></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, stage = document.getElementById('stage');
+const seg = S.seg, C = TO.C, D = 3, AT = [9], END = 3, LEN = [0];
+const ST = TO.studio(stage);
+const L = TO.svgLayer(stage, 5);        // objects behind Sari
+const SA = TO.sari(stage, 10);
+const F = TO.svgLayer(stage, 12);       // objects in front of Sari
+TO.handle(root);
+function base(t) { ST.set(t); stage.style.transform = `scale(${1 + 0.03 * t / D})`; }
+// COVER: big title, five checked tiles, Sari cheering beside the house.
+const pill = document.createElement('div');
+pill.style.cssText = 'position:absolute;left:60px;top:270px;z-index:21;font-weight:800;font-size:44px;color:#fff;background:#00A39D;padding:10px 30px;border-radius:40px;letter-spacing:.04em;box-shadow:0 10px 24px rgba(11,79,76,.2)';
+pill.textContent = 'CHECKLIST KPR SYARIAH';
+stage.appendChild(pill);
+const big = document.createElement('div');
+big.className = 'hl';
+big.style.cssText = 'left:56px;right:40px;top:365px;font-size:146px;line-height:.98;letter-spacing:-.02em';
+big.innerHTML = '<span class="w g" style="font-size:230px;line-height:.9">5 HAL</span><br>sebelum<br><span class="w tl">take over</span><br>KPR';
+stage.appendChild(big);
+const sub = TO.chip(stage, 'Cek dulu, biar <b>nggak salah langkah!</b>', 'left:60px;top:1110px;font-size:44px;border-color:#F7A81B;border-width:5px;padding:14px 34px');
+const CL = TO.checklist(L, L, 765, 1370, 92, 12);
+const H = TO.house(stage, 6);
+const CF = TO.confetti(F, 40, 9);
+function render(t) {
+  base(0);
+  SA.set({ t: 1.3, pose: 'both', x: 250, y: 1790, h: 620, talk: true });
+  sub.set(9, 0);
+  CL.set(9, { checks: [-1, -1, -1, -1, -1], glowAll: 0.5 });
+  H.set(780, 1580, 0.9, -4);
+  CF.set(0.9);
+}
+window.__timelines["main"] = S.play(render, { loop: false });
+
+</script>
+</body>
+</html>
