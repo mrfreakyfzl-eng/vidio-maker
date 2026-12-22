@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:P;font-weight:400;src:url(fonts/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:500;src:url(fonts/Poppins-Medium.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(fonts/Poppins-ExtraBold.ttf)}
+:root{--teal:#00A39D;--deep:#0B4F4C;--ink:#123B3A;--gold:#F7A81B;--goldd:#E08A00;--mint:#E6F6F3;--cream:#FFF8EA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;overflow:hidden;font-family:P;color:var(--ink);
+ background:radial-gradient(900px 700px at 85% 8%,#D3F1EC 0,transparent 60%),radial-gradient(700px 600px at 0% 100%,#FFEBC4 0,transparent 60%),#F6FBF9;position:relative}
+.dots{position:absolute;inset:0;background-image:radial-gradient(#0B4F4C18 2px,transparent 2.5px);background-size:34px 34px;
+ -webkit-mask:linear-gradient(180deg,#000 0,transparent 40%,transparent 70%,#000 100%)}
+.ring{position:absolute;border-radius:50%;border:3px solid #F7A81B55}
+/* header */
+.top{position:absolute;left:72px;top:64px;right:72px}
+.pill{display:inline-flex;gap:12px;align-items:center;font-weight:700;font-size:25px;letter-spacing:.08em;color:#fff;background:var(--teal);padding:10px 24px;border-radius:40px}
+.pill i{width:10px;height:10px;border-radius:50%;background:var(--gold);display:block}
+h1{font-weight:800;font-size:78px;line-height:1.02;letter-spacing:-.025em;margin-top:24px;color:var(--ink)}
+h1 .t{color:var(--teal)}
+h1 .mark{position:relative;white-space:nowrap}
+h1 .mark:after{content:"";position:absolute;left:-6px;right:-8px;bottom:6px;height:22px;background:#F7A81B66;border-radius:8px;z-index:-1}
+.sub{font-weight:500;font-size:31px;margin-top:18px;color:#3C5E5C}
+.sub b{font-weight:800;color:var(--goldd)}
+/* phone */
+.phone{position:absolute;left:78px;top:500px;width:470px;height:770px;border-radius:62px;background:#0F2E2D;padding:14px;transform:rotate(-5deg);
+ box-shadow:0 40px 70px -20px #0B4F4C66,0 0 0 3px #2C5856 inset}
+.screen{width:100%;height:100%;border-radius:50px;overflow:hidden;background:#EAF3EF;position:relative}
+.screen:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#0B4F4C10 1.5px,transparent 2px);background-size:22px 22px}
+.bar{position:relative;height:104px;background:var(--deep);display:flex;align-items:center;gap:16px;padding:30px 24px 0}
+.notch{position:absolute;top:12px;left:50%;width:120px;height:26px;margin-left:-60px;border-radius:20px;background:#0F2E2D}
+.av{width:52px;height:52px;border-radius:50%;background:#FFF8EA;display:grid;place-items:center}
+.bar b{display:block;color:#fff;font-weight:700;font-size:22px;line-height:1.1}
+.bar small{color:#9FE3D9;font-size:16px;font-weight:500}
+.chat{position:relative;padding:22px 18px;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;max-width:94%;background:#D6F5DD;border-radius:22px 22px 6px 22px;padding:16px 18px 12px;box-shadow:0 2px 0 #0B4F4C14;font-size:19.5px;line-height:1.38}
+.me .hi{font-weight:600;margin-bottom:8px}
+.row{display:flex;gap:10px;align-items:baseline;padding:4px 0;border-top:1.5px dashed #0B4F4C22}
+.row:first-of-type{border-top:0}
+.row .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;transform:translateY(5px)}
+.row span{font-weight:600}
+.row em{font-style:normal;color:#6E8C89;font-weight:400}
+.time{font-size:14px;color:#6E8C89;text-align:right;margin-top:4px}
+.time .ck{color:#2BA7E0;font-weight:700}
+.you{align-self:flex-start;background:#fff;border-radius:22px 22px 22px 6px;padding:14px 20px;font-size:19.5px;font-weight:500;box-shadow:0 2px 0 #0B4F4C14}
+.typing{display:flex;gap:7px;padding:4px 2px}
+.typing i{width:11px;height:11px;border-radius:50%;background:#9DB8B5}
+/* result card */
+.res{position:absolute;left:520px;top:648px;width:490px;border-radius:40px;background:#fff;padding:30px 36px 28px;transform:rotate(3.5deg);
+ box-shadow:0 40px 80px -24px #0B4F4C55,0 0 0 2px #E2F1EE}
+.res .lab{font-weight:700;font-size:20px;letter-spacing:.1em;color:var(--teal)}
+.res h3{font-weight:800;font-size:34px;line-height:1.12;margin-top:6px}
+.money{margin-top:22px;border-radius:24px;background:var(--mint);padding:20px 24px}
+.money small{font-weight:600;font-size:18px;color:#4E716E}
+.money .v{display:flex;align-items:center;gap:14px;margin-top:4px}
+.money .v b{font-weight:800;font-size:54px;letter-spacing:-.02em;color:var(--deep);filter:blur(9px)}
+.money .rp{font-weight:800;font-size:40px;color:var(--deep)}
+.lock{margin-left:auto;width:52px;height:52px;border-radius:16px;background:var(--gold);display:grid;place-items:center;flex:none}
+.ticks{margin-top:18px;display:grid;gap:10px}
+.ticks div{display:flex;gap:14px;align-items:center;font-weight:600;font-size:23px}
+.ticks i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--teal);display:grid;place-items:center}
+.ticks i.g{background:var(--gold)}
+/* stickers */
+.burst{position:absolute;left:836px;top:470px;width:184px;height:184px;transform:rotate(12deg)}
+.burst svg{position:absolute;inset:0}
+.burst div{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#fff;font-weight:800;font-size:36px;line-height:.95}
+.burst div small{display:block;font-size:19px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.house{position:absolute;left:560px;top:478px;width:230px;width:250px}
+.coin{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE08A,#F7A81B 60%,#E08A00);display:grid;place-items:center;color:#fff;font-weight:800;box-shadow:0 10px 18px -6px #E08A0088}
+/* cta */
+.cta{position:absolute;left:72px;right:72px;bottom:66px;height:118px;border-radius:34px;background:var(--deep);display:flex;align-items:center;padding:0 16px 0 34px;gap:20px;box-shadow:0 24px 40px -18px #0B4F4C99}
+.cta .ic{width:68px;height:68px;border-radius:50%;background:#25C36A;display:grid;place-items:center;flex:none}
+.cta .tx{color:#fff}
+.cta .tx small{display:block;font-weight:500;font-size:20px;color:#9FE3D9}
+.cta .tx b{font-weight:800;font-size:40px;letter-spacing:.01em}
+.cta .go{margin-left:auto;height:86px;padding:0 30px;border-radius:24px;background:var(--gold);color:var(--ink);font-weight:800;font-size:26px;display:flex;align-items:center;gap:10px}
+.fine{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:17px;color:#6E8C89;font-weight:500}
+.arrow{position:absolute;left:420px;top:1068px;width:120px;width:150px}
+</style></head><body>
+<div class="dots"></div>
+<div class="ring" style="width:520px;height:520px;right:-170px;top:-190px"></div>
+<div class="ring" style="width:360px;height:360px;left:-170px;bottom:120px;border-color:#00A39D33"></div>
+
+<div class="top">
+  <div class="pill"><i></i>KPR SYARIAH · TAKE OVER</div>
+  <h1>Pindah ke syariah,<br><span class="t">angsuranmu</span> <span class="mark">jadi berapa?</span></h1>
+  <div class="sub">Kirim 6 info via WA, kami hitungkan <b>GRATIS.</b></div>
+</div>
+
+<!-- flat house -->
+<svg class="house" viewBox="0 0 250 200">
+  <ellipse cx="125" cy="188" rx="110" ry="10" fill="#0B4F4C" opacity=".12"/>
+  <rect x="160" y="36" width="22" height="46" rx="3" fill="#F7A81B"/>
+  <rect x="48" y="92" width="154" height="92" rx="6" fill="#FFF8EA"/>
+  <rect x="48" y="170" width="154" height="14" fill="#E9CF97"/>
+  <path d="M28 100 L125 28 L222 100 Z" fill="#00A39D" stroke="#0B4F4C" stroke-width="0" />
+  <path d="M28 100 L125 28 L140 39 L48 106 Z" fill="#3CC2BA"/>
+  <rect x="68" y="118" width="42" height="36" rx="5" fill="#F7A81B"/><path d="M89 118v36M68 136h42" stroke="#FFF8EA" stroke-width="4"/>
+  <path d="M138 184v-48a18 18 0 0 1 36 0v48z" fill="#0B4F4C"/><circle cx="166" cy="162" r="3.5" fill="#F7A81B"/>
+</svg>
+
+<div class="phone"><div class="screen">
+  <div class="bar"><div class="notch"></div>
+    <div class="av"><svg width="34" height="30" viewBox="0 0 34 30"><path d="M2 14 17 2l15 12z" fill="#00A39D"/><rect x="7" y="13" width="20" height="15" rx="2" fill="#F7A81B"/><rect x="14" y="18" width="6" height="10" fill="#0B4F4C"/></svg></div>
+    <div><b>Tim KPR Syariah</b><small>online · balas cepat</small></div>
+  </div>
+  <div class="chat">
+    <div class="me">
+      <div class="hi">Halo, mau simulasi take over 🙏</div>
+      <div class="row"><div class="n">1</div><div><span>Nama:</span> <em>Rina</em></div></div>
+      <div class="row"><div class="n">2</div><div><span>KPR saat ini:</span> <em>Bank ….</em></div></div>
+      <div class="row"><div class="n">3</div><div><span>Sisa pokok:</span> <em>Rp ….</em></div></div>
+      <div class="row"><div class="n">4</div><div><span>Angsuran/bln:</span> <em>Rp ….</em></div></div>
+      <div class="row"><div class="n">5</div><div><span>Sisa tenor:</span> <em>… tahun</em></div></div>
+      <div class="row"><div class="n">6</div><div><span>Lokasi rumah:</span> <em>Bekasi</em></div></div>
+      <div class="time">14.29 <span class="ck">✓✓</span></div>
+    </div>
+    <div class="you">Siap, kami hitungkan ya! ✨</div>
+    <div class="you typing"><i></i><i></i><i></i></div>
+  </div>
+</div></div>
+
+<div class="res">
+  <div class="lab">HASIL SIMULASI</div>
+  <h3>Angsuran baru kamu di KPR Syariah</h3>
+  <div class="money"><small>per bulan</small>
+    <div class="v"><span class="rp">Rp</span><b>4.250.000</b>
+      <div class="lock"><svg width="26" height="30" viewBox="0 0 26 30"><rect x="1" y="12" width="24" height="17" rx="4" fill="#fff"/><path d="M6 12V8a7 7 0 0 1 14 0v4" stroke="#fff" stroke-width="4" fill="none"/><circle cx="13" cy="20" r="3" fill="#F7A81B"/></svg></div>
+    </div>
+  </div>
+  <div class="ticks">
+    <div><i><svg width="18" height="14" viewBox="0 0 18 14"><path d="M2 7l5 5 9-10" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Cicilan tetap sampai lunas</div>
+    <div><i><svg width="18" height="14" viewBox="0 0 18 14"><path d="M2 7l5 5 9-10" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Rincian biaya pindah</div>
+    <div><i class="g"><svg width="18" height="14" viewBox="0 0 18 14"><path d="M2 7l5 5 9-10" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Tanpa biaya konsultasi</div>
+  </div>
+</div>
+
+<div class="burst">
+  <svg viewBox="0 0 200 200"><path id="b" fill="#E08A00"/></svg>
+  <div><span><small>SIMULASI</small>GRATIS!</span></div>
+</div>
+<div class="coin" style="left:1004px;top:700px;width:58px;height:58px;font-size:22px">Rp</div>
+<div class="coin" style="left:46px;top:500px;width:44px;height:44px;font-size:17px">Rp</div>
+
+<svg class="arrow" viewBox="0 0 150 120"><path d="M10 20 C 60 0, 120 30, 128 90" stroke="#F7A81B" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="2 14"/><path d="M110 78 L130 102 L144 72" stroke="#F7A81B" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+<div class="cta">
+  <div class="ic"><svg width="38" height="38" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2z" fill="#fff"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.7c.2 0 .5 0 .7.6l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .7.6 1 1.6 2 2.7 2.6.3.2.5.1.7-.1l.7-.9c.2-.2.4-.3.7-.2l2.1 1c.3.1.4.3.4.5 0 .6-.3 1.7-1.6 2.1-1.2.4-3.4-.2-5.6-2.3-2.1-2-3-4-2.9-5.2.1-.7.5-1.3.7-1.7z" fill="#25C36A"/></svg></div>
+  <div class="tx"><small>Chat WhatsApp</small><b>0818-0373-5753</b></div>
+  <div class="go">Kirim 6 info <svg width="26" height="22" viewBox="0 0 26 22"><path d="M2 11h20M14 3l8 8-8 8" stroke="#123B3A" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+</div>
+<div class="fine">Hasil simulasi bersifat estimasi · Syarat &amp; ketentuan berlaku</div>
+<script>
+// starburst
+let d='',n=18;for(let i=0;i<n*2;i++){const r=i%2?84:100,a=Math.PI*i/n;d+=(i?'L':'M')+(100+r*Math.cos(a)).toFixed(1)+' '+(100+r*Math.sin(a)).toFixed(1)}
+document.getElementById('b').setAttribute('d',d+'Z');
+</script>
+</body></html>
