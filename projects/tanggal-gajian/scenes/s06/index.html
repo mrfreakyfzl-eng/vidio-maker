@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/tg.js"></script>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(media/fonts/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(media/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:700;font-style:italic;src:url(media/fonts/Poppins-BoldItalic.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:800;font-style:italic;src:url(media/fonts/Poppins-ExtraBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FBFAF6}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;color:#0B5F5B}
+#root>*{position:absolute}
+.light{inset:0;background:radial-gradient(700px 600px at 100% 0,#D7F2EE 0,transparent 70%),radial-gradient(700px 600px at 0 100%,#FFF0CF 0,transparent 70%),#FDFCF8}
+.backdrop{inset:-80px;background-size:cover;background-position:center;filter:blur(38px) brightness(1.06) saturate(1.1);opacity:.95}
+.tint{inset:0}
+.shot{overflow:hidden}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0}
+.shot.card{box-shadow:0 40px 80px -30px rgba(11,79,76,.55),0 0 0 6px rgba(255,255,255,.85)}
+.main{left:64px;right:64px;text-align:center;font-weight:800;line-height:1.08;letter-spacing:-.01em;z-index:40;transform-origin:50% 50%}
+.main .l{position:absolute;left:0;right:0;top:0}
+.main .back{position:relative;color:#0B4F4C;-webkit-text-stroke:14px #0B4F4C;paint-order:stroke fill;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28))}
+.main .back .emo{-webkit-text-stroke:0}
+.main .fill{background:linear-gradient(180deg,#FFE48F 0%,#FFD66B 35%,#F7A81B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,200,80,.6)) drop-shadow(0 0 26px rgba(247,168,27,.45))}
+.main .sweep{background:linear-gradient(105deg,transparent 0%,transparent 42%,rgba(255,255,255,.98) 50%,transparent 58%,transparent 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.main.k-teal .fill{background:linear-gradient(180deg,#7FF0E8 0%,#00C2B8 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(0,194,184,.6)) drop-shadow(0 0 24px rgba(0,194,184,.4))}
+.main.k-warm .fill{filter:drop-shadow(0 0 16px rgba(255,210,110,.85)) drop-shadow(0 0 40px rgba(247,168,27,.6))}
+.main i{font-style:italic}
+.note{left:64px;right:64px;text-align:center;font-weight:400;font-size:30px;color:#5E6A6C;z-index:40}
+.chip{left:0;top:0;z-index:45;font-weight:700;font-size:40px;color:#0B5F5B;background:#fff;border:5px solid #00A39D;border-radius:60px;padding:8px 28px;white-space:nowrap;
+  box-shadow:0 14px 26px -10px rgba(11,79,76,.45)}
+.chip.gold{border-color:#F7A81B;background:#FFF8E6}
+.chip.big{font-size:52px;padding:10px 34px}
+.chip.lit{background:linear-gradient(180deg,#FFE48F,#F7A81B);border-color:#fff;color:#0B4F4C;box-shadow:0 0 30px rgba(247,168,27,.8),0 14px 26px -10px rgba(11,79,76,.5)}
+.pill{left:50%;transform:translateX(-50%);top:236px;z-index:40;font-weight:700;font-size:36px;color:#fff;background:#00A39D;border-radius:60px;padding:10px 32px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,163,157,.6)}
+.spark{z-index:35;pointer-events:none}
+.conf{left:0;top:0;height:22px;z-index:38;border-radius:3px}
+.dip{inset:0;background:#FFFDF7;z-index:90;pointer-events:none}
+.glow{border-radius:50%;pointer-events:none;z-index:30}
+svg.full{left:0;top:0;width:1080px;height:1920px;overflow:visible;z-index:20}
+.lab{left:0;right:0;text-align:center;font-weight:700;font-size:38px;color:#0B5F5B;z-index:30}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, seg = S.seg, el = TG.el, clamp = TG.clamp;
+const BAND = {x: 40, y: 440, w: 1000, h: 1080, r: 48};
+function svgFull() { const d = document.createElement('div'); d.innerHTML = '<svg class="full" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>'; const v = d.firstChild; S.root.appendChild(v); return v; }
+
+TG.backdrop('media/shots/3B.jpg');
+const sh = TG.shot('media/plate/3B.jpg', 3072, 1044, BAND, {card: true});
+const small = sh.layer('media/cut/3Bs.png'), big = sh.layer('media/cut/3Bb.png');
+const cool = el('div', ''); Object.assign(cool.style, {left: BAND.x + 'px', top: BAND.y + 'px', width: BAND.w + 'px', height: BAND.h + 'px', borderRadius: '48px', background: '#5D86B8', mixBlendMode: 'multiply', zIndex: 25});
+const coins = [0, 1, 2, 3].map(() => { const c = el('div', ''); Object.assign(c.style, {width: '70px', height: '70px', borderRadius: '50%', zIndex: 26,
+  background: 'radial-gradient(circle at 35% 30%,#FFF0A8,#F7A81B 60%,#D48A00)', boxShadow: '0 0 18px rgba(255,200,80,.8)'}); return c; });
+const m = TG.main('<i>Floating</i> = cicilan<br>bisa berubah', {top: 206, size: 84});
+const dip = TG.dip();
+function render(t) {
+  sh.view(0.32 + 0.3 * seg(t, 0.2, 5.4, 'sine.inOut'), 0.55, 1.08);
+  cool.style.opacity = 0.22 * seg(t, 0.5, 3);
+  const dfl = seg(t, 0.9, 3.5, 'power1.inOut');
+  small.set({s: 1 - 0.22 * dfl + 0.02 * Math.sin(t * 9) * (1 - dfl), ox: 0.27, oy: 0.95});
+  big.set({s: 1 + 0.08 * dfl + 0.02 * Math.sin(t * 4), ox: 0.65, oy: 0.95});
+  const [x0, y0] = sh.at(0.275, 0.62), [x1, y1] = sh.at(0.6, 0.38);
+  coins.forEach((c, i) => {
+    const u = ((t - 0.8 - i * 0.45) % 1.8) / 1.0;
+    const on = t > 0.8 + i * 0.45 && u <= 1;
+    const x = x0 + (x1 - x0) * u, y = y0 + (y1 - y0) * u - 260 * Math.sin(Math.PI * u);
+    c.style.opacity = on ? 1 : 0; c.style.transform = `translate(${x - 35}px,${y - 35}px) scale(${1 - 0.3 * u}) rotateY(${u * 540}deg)`;
+  });
+  m.set(t, 2.0); dip.set(t);
+}
+
+window.__timelines["main"] = S.play(render, { loop: false });
+</script></body></html>

@@ -734,12 +734,20 @@ def ass_captions(P, lines, capcfg, cfont, path):
                 if nw[i:i + len(ph)] == ph:
                     for k in range(i, i + len(ph)):
                         mark[k] = True
+        ital = [False] * len(words)  # captions.italic: phrases set in italic (e.g. English terms)
+        for ph in [q.lower().split() for q in capcfg.get('italic') or []]:
+            for i in range(len(words) - len(ph) + 1):
+                if nw[i:i + len(ph)] == ph:
+                    for k in range(i, i + len(ph)):
+                        ital[k] = True
         pos = 0
         for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0))):
             n = len(c.split())
             parts = []
-            for w, m in zip(words[pos:pos + n], mark[pos:pos + n]):
+            for w, m, it in zip(words[pos:pos + n], mark[pos:pos + n], ital[pos:pos + n]):
                 w = w.replace('{', '(').replace('}', ')')
+                if it:
+                    w = f'{{\\i1}}{w}{{\\i0}}'
                 parts.append(f'{{\\c{ass_color(hi)}\\fscx106\\fscy106}}{w}{{\\r}}' if m else w)
             pos += n
             ev.append((a, b, '{\\fad(90,70)\\fscx92\\fscy92\\t(0,140,\\fscx100\\fscy100)}' + ' '.join(parts)))

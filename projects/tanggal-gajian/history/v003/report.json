@@ -1,0 +1,16 @@
+{
+ "v": 3,
+ "at": "2026-12-23 05:52:46",
+ "file": "out/tanggal-gajian-v003.mp4",
+ "duration": 105.0,
+ "quality": "draft",
+ "built": [
+  "s01"
+ ],
+ "failed": [],
+ "changed": [
+  "s01"
+ ],
+ "audio_changed": false,
+ "note": "v003: emoji hook tidak turun baris"
+}

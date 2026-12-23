@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/tg.js"></script>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(media/fonts/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(media/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:700;font-style:italic;src:url(media/fonts/Poppins-BoldItalic.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:800;font-style:italic;src:url(media/fonts/Poppins-ExtraBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FBFAF6}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;color:#0B5F5B}
+#root>*{position:absolute}
+.light{inset:0;background:radial-gradient(700px 600px at 100% 0,#D7F2EE 0,transparent 70%),radial-gradient(700px 600px at 0 100%,#FFF0CF 0,transparent 70%),#FDFCF8}
+.backdrop{inset:-80px;background-size:cover;background-position:center;filter:blur(38px) brightness(1.06) saturate(1.1);opacity:.95}
+.tint{inset:0}
+.shot{overflow:hidden}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0}
+.shot.card{box-shadow:0 40px 80px -30px rgba(11,79,76,.55),0 0 0 6px rgba(255,255,255,.85)}
+.main{left:64px;right:64px;text-align:center;font-weight:800;line-height:1.08;letter-spacing:-.01em;z-index:40;transform-origin:50% 50%}
+.main .l{position:absolute;left:0;right:0;top:0}
+.main .back{position:relative;color:#0B4F4C;-webkit-text-stroke:14px #0B4F4C;paint-order:stroke fill;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28))}
+.main .back .emo{-webkit-text-stroke:0}
+.main .fill{background:linear-gradient(180deg,#FFE48F 0%,#FFD66B 35%,#F7A81B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,200,80,.6)) drop-shadow(0 0 26px rgba(247,168,27,.45))}
+.main .sweep{background:linear-gradient(105deg,transparent 0%,transparent 42%,rgba(255,255,255,.98) 50%,transparent 58%,transparent 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.main.k-teal .fill{background:linear-gradient(180deg,#7FF0E8 0%,#00C2B8 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(0,194,184,.6)) drop-shadow(0 0 24px rgba(0,194,184,.4))}
+.main.k-warm .fill{filter:drop-shadow(0 0 16px rgba(255,210,110,.85)) drop-shadow(0 0 40px rgba(247,168,27,.6))}
+.main i{font-style:italic}
+.note{left:64px;right:64px;text-align:center;font-weight:400;font-size:30px;color:#5E6A6C;z-index:40}
+.chip{left:0;top:0;z-index:45;font-weight:700;font-size:40px;color:#0B5F5B;background:#fff;border:5px solid #00A39D;border-radius:60px;padding:8px 28px;white-space:nowrap;
+  box-shadow:0 14px 26px -10px rgba(11,79,76,.45)}
+.chip.gold{border-color:#F7A81B;background:#FFF8E6}
+.chip.big{font-size:52px;padding:10px 34px}
+.chip.lit{background:linear-gradient(180deg,#FFE48F,#F7A81B);border-color:#fff;color:#0B4F4C;box-shadow:0 0 30px rgba(247,168,27,.8),0 14px 26px -10px rgba(11,79,76,.5)}
+.pill{left:50%;transform:translateX(-50%);top:236px;z-index:40;font-weight:700;font-size:36px;color:#fff;background:#00A39D;border-radius:60px;padding:10px 32px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,163,157,.6)}
+.spark{z-index:35;pointer-events:none}
+.conf{left:0;top:0;height:22px;z-index:38;border-radius:3px}
+.dip{inset:0;background:#FFFDF7;z-index:90;pointer-events:none}
+.glow{border-radius:50%;pointer-events:none;z-index:30}
+svg.full{left:0;top:0;width:1080px;height:1920px;overflow:visible;z-index:20}
+.lab{left:0;right:0;text-align:center;font-weight:700;font-size:38px;color:#0B5F5B;z-index:30}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, seg = S.seg, el = TG.el, clamp = TG.clamp;
+const BAND = {x: 40, y: 440, w: 1000, h: 1080, r: 48};
+function svgFull() { const d = document.createElement('div'); d.innerHTML = '<svg class="full" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>'; const v = d.firstChild; S.root.appendChild(v); return v; }
+
+el('div', 'light');
+const before = TG.shot('media/shots/2B.jpg', 3072, 1014, {x: 90, y: 720, w: 900, h: 760, r: 44}, {card: true});
+const after = TG.shot('media/shots/4A.jpg', 1520, 1044, {x: 90, y: 720, w: 900, h: 760, r: 44}, {card: true});
+const sv = svgFull();
+sv.innerHTML = '<path id="ln" stroke-width="16" stroke-linecap="round" fill="none"/><line id="x" x1="560" y1="535" x2="560" y2="535" stroke="#E0533D" stroke-width="10" stroke-linecap="round"/>';
+const ln = sv.querySelector('#ln'), xs = sv.querySelector('#x');
+const fl = TG.main('floating', {top: 470, size: 70, kind: 'gold', italic: true});
+const m = TG.main('Cicilan tetap<br>sampai lunas <span class="emo">🔒</span>', {top: 206, size: 88});
+const sp = TG.sparkles(9, {x: 90, y: 700, w: 900, h: 800}, 7);
+const burst = el('div', 'glow'); Object.assign(burst.style, {width: '200px', height: '200px', border: '14px solid #FFD66B', boxShadow: '0 0 40px rgba(255,214,107,.9)', zIndex: 32});
+const dip = TG.dip();
+const LOCK = 4.1;
+function render(t) {
+  const flat = seg(t, 1.9, 0.9, 'power2.inOut');
+  let d = '';
+  for (let x = 110; x <= 970; x += 8) d += (d ? ' L' : 'M') + `${x} ${660 - (1 - flat) * 55 * Math.sin((x - 110) / 50 + t * 3)}`;
+  ln.setAttribute('d', d);
+  ln.setAttribute('stroke', flat > 0.5 ? '#00A39D' : '#F7A81B');
+  ln.style.opacity = 1 - seg(t, LOCK + 0.6, 0.4);
+  const st = seg(t, 1.5, 0.4);
+  xs.setAttribute('x1', 360); xs.setAttribute('x2', 360 + 360 * st); xs.style.opacity = st > 0 ? 1 - seg(t, 2.3, 0.3) : 0;
+  fl.set(t, 0.3); fl.hide(t, 2.2);
+  before.view(0.5, 0.62, 1.3 + 0.05 * t);
+  const k = seg(t, LOCK, 0.45, 'back.out(2.4)');
+  after.view(0.5, 0.55, 1.05);
+  after.fr.style.opacity = clamp((t - LOCK) / 0.2, 0, 1);
+  after.fr.style.transform = `scale(${0.9 + 0.1 * k})`;
+  sp.set(t, seg(t, LOCK, 0.5));
+  const bu = clamp((t - LOCK - 0.05) / 0.7, 0, 1), [bx, by] = after.at(0.5, 0.66);
+  burst.style.opacity = bu > 0 && bu < 1 ? 1 - bu : 0; burst.style.transform = `translate(${bx - 100}px,${by - 100}px) scale(${0.3 + 3.2 * bu})`;
+  if (t > LOCK + 0.5) after.fr.style.transform = `translateY(${-6 * Math.sin((t - LOCK) * 3)}px)`;
+  m.set(t, LOCK + 0.1, 2, 1.4); dip.set(t);
+}
+
+window.__timelines["main"] = S.play(render, { loop: false });
+</script></body></html>

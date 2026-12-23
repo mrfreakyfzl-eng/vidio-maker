@@ -1,0 +1,1038 @@
+{
+ "title": "Tanggal Gajian",
+ "width": 1080,
+ "height": 1920,
+ "fps": 30,
+ "style": "3D lembut (referensi gambar), putih dengan aksen tosca #00A39D dan emas #F7A81B, teks emas berkilau",
+ "tts": {
+  "engine": "edge",
+  "voice": "id-ID-ArdiNeural",
+  "rate": "+6%",
+  "pitch": "+2Hz",
+  "fx": "clean",
+  "fit": true,
+  "clone": "voices/suara-saya/ref.wav",
+  "fallback": {
+   "engine": "mbrola",
+   "voice": "mb-id1",
+   "speed": 176,
+   "pitch_base": 55,
+   "fx": "clean",
+   "deep_pitch": 0.93,
+   "fit": true,
+   "clone": "voices/suara-saya/ref.wav"
+  },
+  "say": {
+   "fixed rate": "fiks ret",
+   "Fixed rate": "Fiks ret",
+   "floating": "feloting",
+   "Floating": "Feloting",
+   "bank": "bang",
+   "Bank": "Bang"
+  }
+ },
+ "captions": {
+  "on": true,
+  "style": "ass",
+  "words": 5,
+  "chars": 28,
+  "size": 0.0229,
+  "y": 0.874,
+  "font": "media/fonts/Poppins-SemiBold.ttf",
+  "family": "Poppins SemiBold",
+  "color": "#0B5F5B",
+  "outline": "#FFFFFF",
+  "highlight_color": "#E08A00",
+  "highlight": [
+   "cicilan rumah",
+   "paling besar",
+   "fixed rate",
+   "floating",
+   "tabungan",
+   "tempat pulang",
+   "murabahah",
+   "tetap",
+   "sampai lunas",
+   "sisa pokok",
+   "margin",
+   "sisa tenor",
+   "enam info",
+   "gratis",
+   "lebih tenang",
+   "kamu"
+  ],
+  "italic": [
+   "fixed rate",
+   "floating"
+  ]
+ },
+ "music": {
+  "file": "media/music/warm.wav",
+  "gain": -20,
+  "duck": true,
+  "duck_ratio": 6
+ },
+ "scenes": [
+  {
+   "id": "s01",
+   "title": "1A Hook: gaji masuk",
+   "type": "HOOK",
+   "dur": 3,
+   "note": "Close-up tangan memegang HP, notifikasi pembayaran hijab, kilau emas, push-in.",
+   "background": "Shot 1A",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.15,
+      "parts": [
+       {
+        "text": "Tanggal dua puluh lima.",
+        "mood": "hangat",
+        "pause": 0.18
+       },
+       {
+        "text": "Gaji masuk…",
+        "mood": "semangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/ting.wav",
+     "at": 1.0,
+     "gain": -9,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s01"
+   }
+  },
+  {
+   "id": "s02",
+   "title": "1B Lega lalu habis",
+   "type": "HOOK",
+   "dur": 4,
+   "note": "Tokoh cowok di sofa tersenyum lega, zoom out close-up ke medium.",
+   "background": "Shot 1B",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.1,
+      "parts": [
+       {
+        "text": "…dan lima menit kemudian,",
+        "mood": "netral",
+        "pause": 0.1
+       },
+       {
+        "text": "langsung habis dibagi.",
+        "mood": "tegas",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/pff.wav",
+     "at": 0.4,
+     "gain": -14,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s02"
+   }
+  },
+  {
+   "id": "s03",
+   "title": "2A Amplop anggaran",
+   "type": "CERITA",
+   "dur": 7,
+   "note": "Meja kayu tampak atas, amplop diberi label satu per satu, tangan memasukkan uang.",
+   "background": "Shot 2A",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.3,
+      "parts": [
+       {
+        "text": "Ada amplop belanja,",
+        "mood": "jelas",
+        "pause": 0.2
+       },
+       {
+        "text": "amplop sekolah anak,",
+        "mood": "jelas",
+        "pause": 0.2
+       },
+       {
+        "text": "amplop tabungan…",
+        "mood": "jelas",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/shuffle.wav",
+     "at": 0.6,
+     "gain": -13,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/shuffle.wav",
+     "at": 1.9,
+     "gain": -13,
+     "rate": 1.05
+    },
+    {
+     "name": "media/sfx/shuffle.wav",
+     "at": 3.1,
+     "gain": -13,
+     "rate": 1.1
+    },
+    {
+     "name": "media/sfx/shuffle.wav",
+     "at": 4.6,
+     "gain": -12,
+     "rate": 0.95
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 0.6,
+     "gain": -14,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 1.9,
+     "gain": -14,
+     "rate": 1.12
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 3.1,
+     "gain": -14,
+     "rate": 1.26
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 4.6,
+     "gain": -13,
+     "rate": 1.34
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s03"
+   }
+  },
+  {
+   "id": "s04",
+   "title": "2B Amplop paling besar",
+   "type": "MASALAH",
+   "dur": 8,
+   "note": "Close-up amplop tosca besar, tanda tanya emas berdenyut, push-in.",
+   "background": "Shot 2B",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.2,
+      "parts": [
+       {
+        "text": "…dan satu amplop yang paling besar:",
+        "mood": "jelas",
+        "pause": 0.15
+       },
+       {
+        "text": "cicilan rumah.",
+        "mood": "tegas",
+        "pause": 0.35
+       }
+      ]
+     },
+     {
+      "at": 3.6,
+      "parts": [
+       {
+        "text": "Masalahnya,",
+        "mood": "tanya",
+        "pause": 0.15
+       },
+       {
+        "text": "isi amplop yang satu ini",
+        "mood": "jelas",
+        "pause": 0.08
+       },
+       {
+        "text": "kadang nggak bisa ditebak.",
+        "mood": "tanya",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 2.0,
+     "gain": -13,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/swish.wav",
+     "at": 0.1,
+     "gain": -16,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s04"
+   }
+  },
+  {
+   "id": "s05",
+   "title": "3A fixed rate lalu floating",
+   "type": "EDUKASI",
+   "dur": 6,
+   "note": "Garis tosca lurus (fixed rate) berubah jadi garis emas bergelombang (floating), amplop di bawah.",
+   "background": "Grafik + amplop",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.2,
+      "parts": [
+       {
+        "text": "Banyak KPR memakai fixed rate di awal,",
+        "mood": "jelas",
+        "pause": 0.15
+       },
+       {
+        "text": "lalu berganti jadi floating.",
+        "mood": "tanya",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/swish.wav",
+     "at": 1.6,
+     "gain": -12,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 0.9,
+     "gain": -15,
+     "rate": 1.1
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 2.2,
+     "gain": -15,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s05"
+   }
+  },
+  {
+   "id": "s06",
+   "title": "3B Tabungan dikorbankan",
+   "type": "MASALAH",
+   "dur": 6,
+   "note": "Koin emas terbang dari amplop tabungan ke amplop cicilan, warna sedikit lebih dingin.",
+   "background": "Shot 3B",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.2,
+      "parts": [
+       {
+        "text": "Saat floating naik,",
+        "mood": "jelas",
+        "pause": 0.08
+       },
+       {
+        "text": "cicilan bisa ikut naik.",
+        "mood": "tegas",
+        "pause": 0.3
+       }
+      ]
+     },
+     {
+      "at": 3.0,
+      "parts": [
+       {
+        "text": "Dan yang biasanya dikorbankan…",
+        "mood": "lega",
+        "pause": 0.3
+       },
+       {
+        "text": "amplop tabungan.",
+        "mood": "tegas",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/cling.wav",
+     "at": 0.85,
+     "gain": -13,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/cling.wav",
+     "at": 1.3,
+     "gain": -13,
+     "rate": 1.1
+    },
+    {
+     "name": "media/sfx/cling.wav",
+     "at": 1.75,
+     "gain": -13,
+     "rate": 1.2
+    },
+    {
+     "name": "media/sfx/cling.wav",
+     "at": 2.2,
+     "gain": -14,
+     "rate": 1.25
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 2.0,
+     "gain": -15,
+     "rate": 0.9
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s06"
+   }
+  },
+  {
+   "id": "s07",
+   "title": "3C Khawatir",
+   "type": "EMOSI",
+   "dur": 4,
+   "note": "Tokoh cewek berkerudung di samping meja, sedikit khawatir, jari di dagu, push-in.",
+   "background": "Shot 3C",
+   "vo": {
+    "lines": [
+     {
+      "at": 1.0,
+      "parts": [
+       {
+        "text": "Padahal,",
+        "mood": "lega",
+        "pause": 0.25
+       },
+       {
+        "text": "rumah itu tempat pulang.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s07"
+   }
+  },
+  {
+   "id": "s08",
+   "title": "3D Rumah tempat pulang",
+   "type": "EMOSI",
+   "dur": 4,
+   "note": "Rumah kecil golden hour, cahaya hangat makin terang.",
+   "background": "Shot 3D",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.2,
+      "parts": [
+       {
+        "text": "Bukan sumber cemas,",
+        "mood": "hangat",
+        "pause": 0.1
+       },
+       {
+        "text": "di setiap awal bulan.",
+        "mood": "lega",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 0.9,
+     "gain": -13,
+     "rate": 0.95
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s08"
+   }
+  },
+  {
+   "id": "s09",
+   "title": "4A Gembok cicilan tetap",
+   "type": "SOLUSI",
+   "dur": 7,
+   "note": "Garis bergelombang jadi lurus, label floating dicoret, gembok emas mengunci amplop.",
+   "background": "Amplop tosca + gembok",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.2,
+      "parts": [
+       {
+        "text": "Di KPR syariah dengan akad murabahah,",
+        "mood": "jelas",
+        "pause": 0.1
+       },
+       {
+        "text": "harga dan margin disepakati di awal.",
+        "mood": "tegas",
+        "pause": 0.25
+       }
+      ]
+     },
+     {
+      "at": 3.7,
+      "parts": [
+       {
+        "text": "Jadi angka di amplop cicilan tetap sama sampai lunas,",
+        "mood": "tegas",
+        "pause": 0.1
+       },
+       {
+        "text": "tanpa khawatir floating.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/swish.wav",
+     "at": 1.9,
+     "gain": -14,
+     "rate": 1.1
+    },
+    {
+     "name": "media/sfx/padlock.wav",
+     "at": 3.4,
+     "gain": -9,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 3.5,
+     "gain": -12,
+     "rate": 1.1
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 4.9,
+     "gain": -14,
+     "rate": 1.2
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s09"
+   }
+  },
+  {
+   "id": "s10",
+   "title": "4B Cara hitung",
+   "type": "EDUKASI",
+   "dur": 8,
+   "note": "Tiga ikon (koin, persen, kalender) masuk, rumus muncul per bagian.",
+   "background": "Ikon + rumus",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.3,
+      "parts": [
+       {
+        "text": "Cara hitungnya sederhana:",
+        "mood": "jelas",
+        "pause": 0.25
+       },
+       {
+        "text": "sisa pokok,",
+        "mood": "jelas",
+        "pause": 0.15
+       },
+       {
+        "text": "ditambah margin yang disepakati,",
+        "mood": "jelas",
+        "pause": 0.15
+       },
+       {
+        "text": "lalu dibagi sisa tenor.",
+        "mood": "tegas",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 0.25,
+     "gain": -14,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 0.65,
+     "gain": -14,
+     "rate": 1.12
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 1.05,
+     "gain": -14,
+     "rate": 1.26
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s10"
+   }
+  },
+  {
+   "id": "s11",
+   "title": "4C Hasil simulasi",
+   "type": "EDUKASI",
+   "dur": 5,
+   "note": "Kartu Hasil Simulasi, angka diburamkan, gembok emas, rotasi pelan.",
+   "background": "Kartu simulasi",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.3,
+      "parts": [
+       {
+        "text": "Hasilnya,",
+        "mood": "semangat",
+        "pause": 0.15
+       },
+       {
+        "text": "gambaran cicilan barumu.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/flip.wav",
+     "at": 0.2,
+     "gain": -12,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 0.6,
+     "gain": -14,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s11"
+   }
+  },
+  {
+   "id": "s12",
+   "title": "5A Jalur take over",
+   "type": "LANGKAH",
+   "dur": 12,
+   "note": "Jalur berkelok, pasangan berjalan, titik menyala satu per satu dengan label.",
+   "background": "Shot 5A",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.3,
+      "parts": [
+       {
+        "text": "Kalau mau pindah,",
+        "mood": "jelas",
+        "pause": 0.08
+       },
+       {
+        "text": "jalurnya jelas.",
+        "mood": "tegas",
+        "pause": 0.3
+       },
+       {
+        "text": "Ngobrol dulu,",
+        "mood": "hangat",
+        "pause": 0.2
+       },
+       {
+        "text": "kirim enam info untuk simulasi,",
+        "mood": "jelas",
+        "pause": 0.2
+       },
+       {
+        "text": "lengkapi data,",
+        "mood": "jelas",
+        "pause": 0.2
+       },
+       {
+        "text": "bank melakukan analisis,",
+        "mood": "jelas",
+        "pause": 0.2
+       },
+       {
+        "text": "lalu akad…",
+        "mood": "semangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/steps.wav",
+     "at": 0.3,
+     "gain": -18,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s12"
+   }
+  },
+  {
+   "id": "s13",
+   "title": "5B Tiba di rumah",
+   "type": "SOLUSI",
+   "dur": 6,
+   "note": "Pasangan tiba di depan rumah, tersenyum, konfeti emas.",
+   "background": "Shot 5B",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.2,
+      "parts": [
+       {
+        "text": "…KPR lama dilunasi,",
+        "mood": "jelas",
+        "pause": 0.15
+       },
+       {
+        "text": "dan kamu mulai cicilan baru yang tetap.",
+        "mood": "semangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 0.3,
+     "gain": -13,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/check.wav",
+     "at": 2.0,
+     "gain": -11,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/ting.wav",
+     "at": 2.05,
+     "gain": -14,
+     "rate": 1.12
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s13"
+   }
+  },
+  {
+   "id": "s14",
+   "title": "6 Cerita nasabah",
+   "type": "BUKTI",
+   "dur": 10,
+   "note": "Bingkai avatar (pria, wanita berkerudung, pria lebih tua) dan satu bingkai kosong bercahaya.",
+   "background": "Avatar",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.3,
+      "parts": [
+       {
+        "text": "Beberapa keluarga",
+        "mood": "hangat",
+        "pause": 0.08
+       },
+       {
+        "text": "sudah kembali ke jalur syariah bersama kami.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ]
+     },
+     {
+      "at": 5.2,
+      "parts": [
+       {
+        "text": "Amplop mereka sekarang",
+        "mood": "hangat",
+        "pause": 0.08
+       },
+       {
+        "text": "lebih tenang.",
+        "mood": "lega",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/blip.wav",
+     "at": 0.3,
+     "gain": -13,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 0.35,
+     "gain": -14,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 0.9,
+     "gain": -14,
+     "rate": 1.12
+    },
+    {
+     "name": "media/sfx/pop2.wav",
+     "at": 1.45,
+     "gain": -14,
+     "rate": 1.26
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 2.0,
+     "gain": -13,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s14"
+   }
+  },
+  {
+   "id": "s15",
+   "title": "6C Selanjutnya kamu",
+   "type": "BUKTI",
+   "dur": 3,
+   "note": "Close-up bingkai kosong bercahaya emas, glow berdenyut.",
+   "background": "Bingkai emas",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.3,
+      "parts": [
+       {
+        "text": "Selanjutnya…",
+        "mood": "tanya",
+        "pause": 0.3
+       },
+       {
+        "text": "mungkin kamu.",
+        "mood": "hangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 0.5,
+     "gain": -11,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s15"
+   }
+  },
+  {
+   "id": "s16",
+   "title": "7A Teras senja",
+   "type": "CTA",
+   "dur": 7,
+   "note": "Pasangan santai di teras saat senja, amplop tersusun, amplop tosca bergembok, dolly-in.",
+   "background": "Shot 7A",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.3,
+      "parts": [
+       {
+        "text": "Mau tahu angka amplop cicilanmu",
+        "mood": "tanya",
+        "pause": 0.08
+       },
+       {
+        "text": "kalau pindah ke syariah?",
+        "mood": "tanya",
+        "pause": 0.3
+       }
+      ]
+     },
+     {
+      "at": 3.9,
+      "parts": [
+       {
+        "text": "Kirim enam info,",
+        "mood": "ajakan",
+        "pause": 0.12
+       },
+       {
+        "text": "kami hitungkan gratis.",
+        "mood": "semangat",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/wind-soft.wav",
+     "at": 0.0,
+     "gain": -20,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/birds.wav",
+     "at": 0.5,
+     "gain": -22,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s16"
+   }
+  },
+  {
+   "id": "s17",
+   "title": "7B End card",
+   "type": "CTA",
+   "dur": 5,
+   "note": "Simulasi GRATIS, pita WA, DM, QR, catatan.",
+   "background": "End card",
+   "vo": {
+    "lines": [
+     {
+      "at": 0.6,
+      "parts": [
+       {
+        "text": "Pulang ke rumah…",
+        "mood": "hangat",
+        "pause": 0.3
+       },
+       {
+        "text": "dengan hati yang lebih tenang.",
+        "mood": "lega",
+        "pause": 0
+       }
+      ]
+     }
+    ]
+   },
+   "sfx": [
+    {
+     "name": "media/sfx/ting.wav",
+     "at": 0.3,
+     "gain": -12,
+     "rate": 1.0
+    },
+    {
+     "name": "media/sfx/sparkle.wav",
+     "at": 0.35,
+     "gain": -13,
+     "rate": 1.0
+    }
+   ],
+   "vfx": [],
+   "visual": {
+    "kind": "html",
+    "src": "scenes/s17"
+   }
+  }
+ ]
+}

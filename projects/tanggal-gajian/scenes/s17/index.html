@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/tg.js"></script>
+<style>
+@font-face{font-family:P;font-weight:400;src:url(media/fonts/Poppins-Regular.ttf)}
+@font-face{font-family:P;font-weight:600;src:url(media/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:P;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:P;font-weight:700;font-style:italic;src:url(media/fonts/Poppins-BoldItalic.ttf)}
+@font-face{font-family:P;font-weight:800;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:P;font-weight:800;font-style:italic;src:url(media/fonts/Poppins-ExtraBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FBFAF6}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;color:#0B5F5B}
+#root>*{position:absolute}
+.light{inset:0;background:radial-gradient(700px 600px at 100% 0,#D7F2EE 0,transparent 70%),radial-gradient(700px 600px at 0 100%,#FFF0CF 0,transparent 70%),#FDFCF8}
+.backdrop{inset:-80px;background-size:cover;background-position:center;filter:blur(38px) brightness(1.06) saturate(1.1);opacity:.95}
+.tint{inset:0}
+.shot{overflow:hidden}
+.shot img{position:absolute;left:0;top:0;transform-origin:0 0}
+.shot.card{box-shadow:0 40px 80px -30px rgba(11,79,76,.55),0 0 0 6px rgba(255,255,255,.85)}
+.main{left:64px;right:64px;text-align:center;font-weight:800;line-height:1.08;letter-spacing:-.01em;z-index:40;transform-origin:50% 50%}
+.main .l{position:absolute;left:0;right:0;top:0}
+.main .back{position:relative;color:#0B4F4C;-webkit-text-stroke:14px #0B4F4C;paint-order:stroke fill;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28))}
+.main .back .emo{-webkit-text-stroke:0}
+.main .fill{background:linear-gradient(180deg,#FFE48F 0%,#FFD66B 35%,#F7A81B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 10px rgba(255,200,80,.6)) drop-shadow(0 0 26px rgba(247,168,27,.45))}
+.main .sweep{background:linear-gradient(105deg,transparent 0%,transparent 42%,rgba(255,255,255,.98) 50%,transparent 58%,transparent 100%);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.main.k-teal .fill{background:linear-gradient(180deg,#7FF0E8 0%,#00C2B8 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(0,194,184,.6)) drop-shadow(0 0 24px rgba(0,194,184,.4))}
+.main.k-warm .fill{filter:drop-shadow(0 0 16px rgba(255,210,110,.85)) drop-shadow(0 0 40px rgba(247,168,27,.6))}
+.main i{font-style:italic}
+.note{left:64px;right:64px;text-align:center;font-weight:400;font-size:30px;color:#5E6A6C;z-index:40}
+.chip{left:0;top:0;z-index:45;font-weight:700;font-size:40px;color:#0B5F5B;background:#fff;border:5px solid #00A39D;border-radius:60px;padding:8px 28px;white-space:nowrap;
+  box-shadow:0 14px 26px -10px rgba(11,79,76,.45)}
+.chip.gold{border-color:#F7A81B;background:#FFF8E6}
+.chip.big{font-size:52px;padding:10px 34px}
+.chip.lit{background:linear-gradient(180deg,#FFE48F,#F7A81B);border-color:#fff;color:#0B4F4C;box-shadow:0 0 30px rgba(247,168,27,.8),0 14px 26px -10px rgba(11,79,76,.5)}
+.pill{left:50%;transform:translateX(-50%);top:236px;z-index:40;font-weight:700;font-size:36px;color:#fff;background:#00A39D;border-radius:60px;padding:10px 32px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,163,157,.6)}
+.spark{z-index:35;pointer-events:none}
+.conf{left:0;top:0;height:22px;z-index:38;border-radius:3px}
+.dip{inset:0;background:#FFFDF7;z-index:90;pointer-events:none}
+.glow{border-radius:50%;pointer-events:none;z-index:30}
+svg.full{left:0;top:0;width:1080px;height:1920px;overflow:visible;z-index:20}
+.lab{left:0;right:0;text-align:center;font-weight:700;font-size:38px;color:#0B5F5B;z-index:30}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, seg = S.seg, el = TG.el, clamp = TG.clamp;
+const BAND = {x: 40, y: 440, w: 1000, h: 1080, r: 48};
+function svgFull() { const d = document.createElement('div'); d.innerHTML = '<svg class="full" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>'; const v = d.firstChild; S.root.appendChild(v); return v; }
+
+const sh = TG.shot('media/shots/7B.jpg', 1530, 2048, {x:0, y:0, w:1080, h:1920});
+const rays = el('div', ''); Object.assign(rays.style, {left: '420px', top: '-640px', width: '1300px', height: '1300px', borderRadius: '50%', zIndex: 5, mixBlendMode: 'screen',
+  background: 'repeating-conic-gradient(from 0deg,rgba(255,236,170,.4) 0deg 6deg,transparent 6deg 18deg)', WebkitMaskImage: 'radial-gradient(circle,#000 8%,transparent 60%)'});
+const brand = el('div', ''); brand.innerHTML = '<svg width="62" height="56" viewBox="0 0 34 30"><path d="M2 14 17 2l15 12z" fill="#00A39D"/><rect x="7" y="13" width="20" height="15" rx="2" fill="#F7A81B"/><rect x="14" y="18" width="6" height="10" fill="#0B4F4C"/></svg><span>Pulang ke Rumah</span>';
+Object.assign(brand.style, {left: 0, right: 0, top: '206px', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '18px', fontWeight: 800, fontSize: '46px', color: '#0B4F4C', zIndex: 40});
+const m = TG.main('Simulasi<br>GRATIS', {top: 310, size: 96});
+const rib = el('div', ''); rib.innerHTML = '<svg width="70" height="70" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.7 14.9L2 22l5.2-1.3A10 10 0 1 0 12 2z" fill="#25C36A"/><path d="M8.6 7.4c.3-.6.6-.6.9-.6h.7c.2 0 .5 0 .7.6l.9 2.1c.1.3 0 .5-.1.7l-.6.7c-.2.2-.2.4 0 .7.6 1 1.6 2 2.7 2.6.3.2.5.1.7-.1l.7-.9c.2-.2.4-.3.7-.2l2.1 1c.3.1.4.3.4.5 0 .6-.3 1.7-1.6 2.1-1.2.4-3.4-.2-5.6-2.3-2.1-2-3-4-2.9-5.2.1-.7.5-1.3.7-1.7z" fill="#fff"/></svg><span>WA: +62 852-1206-3120</span>';
+Object.assign(rib.style, {left: '50px', right: '50px', top: '580px', height: '132px', borderRadius: '66px', background: 'linear-gradient(180deg,#0BB3AC,#00857F)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '18px',
+  fontWeight: 800, fontSize: '58px', color: '#fff', textShadow: '0 0 14px rgba(255,214,107,.55)', boxShadow: '0 22px 40px -16px rgba(0,100,95,.7)', zIndex: 40});
+const dm = el('div', '', null, 'DM<br>@pulangkerumahid');
+Object.assign(dm.style, {left: '64px', top: '830px', width: '560px', fontWeight: 700, fontSize: '52px', lineHeight: 1.15, color: '#00857F', zIndex: 40});
+const scan = el('div', '', null, 'Scan QR untuk<br>chat langsung →');
+Object.assign(scan.style, {left: '64px', top: '1000px', width: '560px', fontWeight: 600, fontSize: '34px', lineHeight: 1.3, color: '#0B5F5B', zIndex: 40});
+const qr = el('div', ''); qr.innerHTML = '<img src="media/qr-wa.png" style="width:100%;display:block">';
+Object.assign(qr.style, {left: '666px', top: '800px', width: '350px', padding: '18px', background: '#fff', borderRadius: '30px', boxShadow: '0 20px 40px -16px rgba(11,79,76,.5)', zIndex: 40});
+const fine = TG.note('Hasil simulasi bersifat estimasi. Cicilan tetap berlaku pada akad murabahah. Persetujuan, batas usia &amp; tenor mengikuti ketentuan bank.', 1210);
+fine.n.style.fontSize = '28px'; fine.n.style.color = '#3F5557';
+const dip = TG.dip({noOut: true});
+function render(t) {
+  sh.view(0.5, 0.5, 1.0 + 0.04 * seg(t, 0, 5));
+  rays.style.transform = `rotate(${t * 8}deg)`;
+  brand.style.opacity = clamp((t - 0.1) / 0.3, 0, 1);
+  m.set(t, 0.3, 4, 1.1);
+  [rib, dm, scan, qr].forEach((e, i) => { const p = seg(t, 0.7 + i * 0.2, 0.45, 'back.out(1.8)'); e.style.opacity = clamp((t - 0.7 - i * 0.2) / 0.15, 0, 1); e.style.transform = `translateY(${50 * (1 - p)}px)`; });
+  fine.set(t, 1.6); dip.set(t);
+}
+
+window.__timelines["main"] = S.play(render, { loop: false });
+</script></body></html>
