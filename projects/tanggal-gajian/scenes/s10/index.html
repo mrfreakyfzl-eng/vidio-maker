@@ -1,72 +1,150 @@
 <!doctype html>
 <html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
-<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/tg.js"></script>
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/jp.js"></script>
 <style>
-@font-face{font-family:P;font-weight:400;src:url(media/fonts/Poppins-Regular.ttf)}
-@font-face{font-family:P;font-weight:600;src:url(media/fonts/Poppins-SemiBold.ttf)}
-@font-face{font-family:P;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
-@font-face{font-family:P;font-weight:700;font-style:italic;src:url(media/fonts/Poppins-BoldItalic.ttf)}
-@font-face{font-family:P;font-weight:800;src:url(media/fonts/Poppins-ExtraBold.ttf)}
-@font-face{font-family:P;font-weight:800;font-style:italic;src:url(media/fonts/Poppins-ExtraBoldItalic.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;font-style:italic;src:url(media/fonts/Poppins-ExtraBoldItalic.ttf)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;overflow:hidden;background:#FBFAF6}
-#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;color:#0B5F5B}
-#root>*{position:absolute}
-.light{inset:0;background:radial-gradient(700px 600px at 100% 0,#D7F2EE 0,transparent 70%),radial-gradient(700px 600px at 0 100%,#FFF0CF 0,transparent 70%),#FDFCF8}
-.backdrop{inset:-80px;background-size:cover;background-position:center;filter:blur(38px) brightness(1.06) saturate(1.1);opacity:.95}
-.tint{inset:0}
-.shot{overflow:hidden}
-.shot img{position:absolute;left:0;top:0;transform-origin:0 0}
-.shot.card{box-shadow:0 40px 80px -30px rgba(11,79,76,.55),0 0 0 6px rgba(255,255,255,.85)}
-.main{left:64px;right:64px;text-align:center;font-weight:800;line-height:1.08;letter-spacing:-.01em;z-index:40;transform-origin:50% 50%}
-.main .l{position:absolute;left:0;right:0;top:0}
-.main .back{position:relative;color:#0B4F4C;-webkit-text-stroke:14px #0B4F4C;paint-order:stroke fill;filter:drop-shadow(0 12px 18px rgba(0,0,0,.28))}
-.main .back .emo{-webkit-text-stroke:0}
-.main .fill{background:linear-gradient(180deg,#FFE48F 0%,#FFD66B 35%,#F7A81B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 10px rgba(255,200,80,.6)) drop-shadow(0 0 26px rgba(247,168,27,.45))}
-.main .sweep{background:linear-gradient(105deg,transparent 0%,transparent 42%,rgba(255,255,255,.98) 50%,transparent 58%,transparent 100%);background-size:300% 100%;
-  -webkit-background-clip:text;background-clip:text;color:transparent}
-.main.k-teal .fill{background:linear-gradient(180deg,#7FF0E8 0%,#00C2B8 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 10px rgba(0,194,184,.6)) drop-shadow(0 0 24px rgba(0,194,184,.4))}
-.main.k-warm .fill{filter:drop-shadow(0 0 16px rgba(255,210,110,.85)) drop-shadow(0 0 40px rgba(247,168,27,.6))}
-.main i{font-style:italic}
-.note{left:64px;right:64px;text-align:center;font-weight:400;font-size:30px;color:#5E6A6C;z-index:40}
-.chip{left:0;top:0;z-index:45;font-weight:700;font-size:40px;color:#0B5F5B;background:#fff;border:5px solid #00A39D;border-radius:60px;padding:8px 28px;white-space:nowrap;
-  box-shadow:0 14px 26px -10px rgba(11,79,76,.45)}
-.chip.gold{border-color:#F7A81B;background:#FFF8E6}
-.chip.big{font-size:52px;padding:10px 34px}
-.chip.lit{background:linear-gradient(180deg,#FFE48F,#F7A81B);border-color:#fff;color:#0B4F4C;box-shadow:0 0 30px rgba(247,168,27,.8),0 14px 26px -10px rgba(11,79,76,.5)}
-.pill{left:50%;transform:translateX(-50%);top:236px;z-index:40;font-weight:700;font-size:36px;color:#fff;background:#00A39D;border-radius:60px;padding:10px 32px;white-space:nowrap;box-shadow:0 12px 24px -10px rgba(0,163,157,.6)}
-.spark{z-index:35;pointer-events:none}
-.conf{left:0;top:0;height:22px;z-index:38;border-radius:3px}
-.dip{inset:0;background:#FFFDF7;z-index:90;pointer-events:none}
-.glow{border-radius:50%;pointer-events:none;z-index:30}
-svg.full{left:0;top:0;width:1080px;height:1920px;overflow:visible;z-index:20}
-.lab{left:0;right:0;text-align:center;font-weight:700;font-size:38px;color:#0B5F5B;z-index:30}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+.hl{position:absolute;left:64px;right:64px;top:300px;z-index:20;text-align:center;font-weight:800;font-size:70px;line-height:1.14;color:#fff;
+ text-shadow:4px 0 #0B4F4C,-4px 0 #0B4F4C,0 4px #0B4F4C,0 -4px #0B4F4C,3px 3px #0B4F4C,-3px 3px #0B4F4C,3px -3px #0B4F4C,-3px -3px #0B4F4C,0 10px 22px rgba(0,0,0,.28)}
+.hl .w{display:inline-block}
+.hl .g{color:#F7A81B}
+.handle{position:absolute;right:36px;top:64px;z-index:30;font-weight:700;font-size:28px;color:#fff;background:rgba(11,79,76,.45);padding:6px 18px;border-radius:30px;letter-spacing:.02em}
+.chip{position:absolute;z-index:22;font-weight:800;font-size:38px;color:#0B4F4C;background:#FFF4E0;border:6px solid #F7A81B;border-radius:44px;padding:8px 30px;white-space:nowrap;transform-origin:50% 50%}
+.foot{position:absolute;left:90px;right:90px;z-index:20;text-align:center;font-weight:700;font-size:26px;line-height:1.35;color:#0B4F4C}
 </style></head><body>
 <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920"></div>
 <script>
 window.__timelines = window.__timelines || {};
-const S = STUDIO, seg = S.seg, el = TG.el, clamp = TG.clamp;
-const BAND = {x: 40, y: 440, w: 1000, h: 1080, r: 48};
-function svgFull() { const d = document.createElement('div'); d.innerHTML = '<svg class="full" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg"></svg>'; const v = d.firstChild; S.root.appendChild(v); return v; }
+const S = STUDIO, root = S.root, seg = S.seg, mix = S.mix, C = JP.C, el = JP.el, gg = JP.g, tf = JP.tf;
+const PINK = '#F4A9B8', PINKD = '#E07E95';
+// headline with gold *words*; English terms in italic
+function H(text, tIn, tOut, style) {
+  const h = JP.headline(root, '', text, style);
+  h.el.querySelectorAll('.w').forEach(w => { if (/^(fixed|rate|floating|Floating)[.,!?:]*$/.test(w.textContent)) w.style.fontStyle = 'italic'; });
+  return { el: h.el, set: t => h.set(t, tIn, tOut) };
+}
+function chip(html, x, y, style) { const d = document.createElement('div'); d.className = 'chip'; d.innerHTML = html; if (style) d.style.cssText = style; root.appendChild(d);
+  return { el: d, set(p, o) { o = o || {}; d.style.opacity = Math.min(1, p * 1.6); d.style.left = (o.x == null ? x : o.x) + 'px'; d.style.top = (o.y == null ? y : o.y) + 'px';
+    d.style.transform = `translate(-50%,-50%) scale(${0.5 + 0.5 * p}) rotate(${o.r || 0}deg)`; } }; }
+function pop(t, t0, d) { return seg(t, t0, d || 0.45, 'back.out(2.2)'); }
+function show(e, p) { e.setAttribute('opacity', p > 0 ? Math.min(1, p * 1.5) : 0); }
+// soft cream background with floating dots
+function cream(P, top, bot) {
+  const id = 'cr' + Math.round(Math.random() * 1e6);
+  el('defs', {}, P, `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top || '#FFF4E0'}"/><stop offset="1" stop-color="${bot || '#F6E2BE'}"/></linearGradient>`);
+  el('rect', { x: -200, y: -200, width: 1480, height: 2320, fill: `url(#${id})` }, P);
+  const dots = []; for (let i = 0; i < 14; i++) dots.push(el('circle', { r: 8 + (i * 7) % 22, fill: i % 2 ? '#BFE6E1' : '#FFE1A3', opacity: 0.55 }, P));
+  return { set(t) { dots.forEach((d, i) => { d.setAttribute('cx', (i * 211 + Math.sin(t * 0.7 + i) * 30) % 1080); d.setAttribute('cy', ((i * 397) % 1920 - t * (14 + i % 5 * 6) + 3840) % 1920); }); } };
+}
+// living room: wall, window, picture, plant, floor, rug, optional sofa
+function room(P, o) {
+  o = o || {}; const G = gg(P);
+  el('rect', { x: -100, y: -100, width: 1280, height: 1520, fill: o.wall || '#F7E8CF' }, G);
+  el('rect', { x: -100, y: 1240, width: 1280, height: 40, fill: '#E9D3AE' }, G);
+  const win = gg(G); tf(win, 760, 760);
+  el('rect', { x: -190, y: -230, width: 380, height: 440, rx: 24, fill: o.sky || '#BFE6F2', stroke: '#fff', 'stroke-width': 18 }, win);
+  el('circle', { cx: 70, cy: -110, r: 50, fill: o.sun || '#FFF1B8' }, win);
+  el('path', { d: 'M 0,-230 V 210 M -190,-10 H 190', stroke: '#fff', 'stroke-width': 14 }, win);
+  el('rect', { x: -250, y: -270, width: 80, height: 520, rx: 20, fill: C.teal }, win); el('rect', { x: 170, y: -270, width: 80, height: 520, rx: 20, fill: C.teal }, win);
+  const pic = gg(G); tf(pic, 250, 620);
+  el('rect', { x: -120, y: -95, width: 240, height: 190, rx: 14, fill: '#FFF4E0', stroke: C.gold, 'stroke-width': 12 }, pic);
+  el('path', { d: 'M -60,40 V -5 L 0,-50 L 60,-5 V 40 Z', fill: C.teal }, pic);
+  el('rect', { x: -100, y: 1280, width: 1280, height: 800, fill: o.floor || '#D8B68B' }, G);
+  for (let k = 0; k < 6; k++) el('path', { d: `M -100,${1340 + k * 110} H 1180`, stroke: '#C9A57A', 'stroke-width': 5 }, G);
+  el('ellipse', { cx: 540, cy: 1560, rx: 470, ry: 95, fill: '#8FD3CC' }, G);
+  const pl = gg(G); tf(pl, 110, 1290);
+  for (const [a, c] of [[-30, C.leafD], [0, C.leaf], [30, '#6BBF62'], [-12, C.leaf], [14, C.leafD]]) el('ellipse', { cx: 0, cy: -150, rx: 34, ry: 110, fill: c, transform: `rotate(${a},0,-40)` }, pl);
+  el('path', { d: 'M -70,-60 H 70 L 52,40 H -52 Z', fill: C.gold }, pl);
+  if (o.sofa) {
+    const so = gg(G); tf(so, 540, 1300);
+    el('rect', { x: -360, y: -330, width: 720, height: 220, rx: 60, fill: '#16827C' }, so);
+    el('rect', { x: -380, y: -170, width: 760, height: 150, rx: 40, fill: C.teal }, so);
+    el('rect', { x: -420, y: -230, width: 100, height: 230, rx: 40, fill: '#0E7C76' }, so); el('rect', { x: 320, y: -230, width: 100, height: 230, rx: 40, fill: '#0E7C76' }, so);
+  }
+  return G;
+}
+// envelope: set(x, y, s, r, op, fill 0..1 = how many bills show)
+function env(P, o) {
+  o = o || {}; const w = o.w || 320, h = o.h || 210, col = o.col || C.teal, colD = o.colD || C.tealD;
+  const G = gg(P), B = gg(G);
+  el('ellipse', { cx: 0, cy: h / 2 + 18, rx: w * 0.46, ry: 16, fill: '#000', opacity: 0.12 }, B);
+  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 18, fill: colD }, B);
+  const money = gg(B);
+  for (let k = 0; k < 3; k++) { const b = gg(money); tf(b, -w * 0.05 + k * 16 - 16, -h / 2 - 10 - k * 8, -6 + k * 6);
+    el('rect', { x: -w * 0.33, y: -h * 0.32, width: w * 0.66, height: h * 0.64, rx: 10, fill: k === 1 ? '#9BD08C' : PINK, stroke: k === 1 ? '#6FB063' : PINKD, 'stroke-width': 5 }, b);
+    el('circle', { r: h * 0.12, fill: 'none', stroke: k === 1 ? '#6FB063' : PINKD, 'stroke-width': 5 }, b); }
+  el('path', { d: `M ${-w / 2},${-h / 2 + 18} L 0,${h * 0.1} L ${w / 2},${-h / 2 + 18} V ${h / 2 - 18} Q ${w / 2},${h / 2} ${w / 2 - 18},${h / 2} H ${-w / 2 + 18} Q ${-w / 2},${h / 2} ${-w / 2},${h / 2 - 18} Z`, fill: col }, B);
+  el('path', { d: `M ${-w / 2 + 6},${h / 2 - 8} L ${-w * 0.1},${h * 0.02} M ${w / 2 - 6},${h / 2 - 8} L ${w * 0.1},${h * 0.02}`, stroke: '#fff', 'stroke-width': 5, opacity: 0.35 }, B);
+  const seal = gg(B); tf(seal, 0, h * 0.1);
+  el('circle', { r: h * 0.17, fill: C.gold, stroke: C.goldD, 'stroke-width': 5 }, seal);
+  el('path', { d: `M ${-h * 0.08},${h * 0.06} V 0 L 0,${-h * 0.08} L ${h * 0.08},0 V ${h * 0.06} Z`, fill: '#fff' }, seal);
+  let lock = null;
+  if (o.lock) { lock = gg(B); el('path', { d: 'M -26,-10 v -22 a 26 26 0 0 1 52 0 v 22', stroke: '#C9D3D4', 'stroke-width': 12, fill: 'none' }, lock);
+    el('rect', { x: -40, y: -12, width: 80, height: 64, rx: 14, fill: C.gold, stroke: C.goldD, 'stroke-width': 4 }, lock); el('circle', { cx: 0, cy: 16, r: 8, fill: C.goldD }, lock); }
+  if (o.label) { const L = gg(B); tf(L, 0, h / 2 + 52);
+    const tw = o.label.length * (o.ls || 21) + 50;
+    el('rect', { x: -tw / 2, y: -30, width: tw, height: 60, rx: 30, fill: '#fff', stroke: col === '#FFF1DA' || o.cream ? C.gold : col, 'stroke-width': 5 }, L);
+    el('text', { y: 13, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': o.lsz || 34, fill: C.tealDD }, L).textContent = o.label; }
+  return { g: G, B, money, lock, set(x, y, s, r, op, fill, lk) {
+    tf(G, x, y, r || 0, s == null ? 1 : s); G.setAttribute('opacity', op == null ? 1 : op);
+    money.setAttribute('transform', `translate(0,${(1 - (fill == null ? 1 : fill)) * h * 0.75})`);
+    if (lock) { const l = lk == null ? 1 : lk; tf(lock, 0, h * 0.06 - (1 - l) * 200, 0, 0.6 + 0.4 * l); lock.setAttribute('opacity', l > 0 ? 1 : 0); }
+  } };
+}
+function bill(P) { const b = gg(P); el('rect', { x: -70, y: -40, width: 140, height: 80, rx: 10, fill: PINK, stroke: PINKD, 'stroke-width': 5 }, b); el('circle', { r: 18, fill: 'none', stroke: PINKD, 'stroke-width': 5 }, b); return b; }
+function coin(P, r) { const c = gg(P); r = r || 40; el('circle', { cy: 6, r, fill: C.goldD }, c); el('circle', { r, fill: C.gold }, c); el('circle', { r: r * 0.7, fill: 'none', stroke: '#FFE08A', 'stroke-width': 5 }, c);
+  el('path', { d: `M ${-r * 0.3},${r * 0.25} V 0 L 0,${-r * 0.3} L ${r * 0.3},0 V ${r * 0.25} Z`, fill: '#FFF4E0' }, c); return c; }
+function qmark(P, size, col) { const t = el('text', { 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': size || 90, fill: col || C.gold, stroke: C.tealDD, 'stroke-width': 6, 'paint-order': 'stroke' }, P); t.textContent = '?'; return t; }
+function sparkle(P, n, col) { const ps = []; for (let i = 0; i < n; i++) ps.push(el('path', { d: 'M 0,-22 L 6,-6 L 22,0 L 6,6 L 0,22 L -6,6 L -22,0 L -6,-6 Z', fill: col || '#FFE08A' }, P));
+  return { set(t, cx, cy, rad, op) { ps.forEach((p, i) => { const a = i / n * 6.283 + t * 0.4, k = 0.6 + 0.4 * Math.sin(t * 4 + i * 2);
+    tf(p, cx + Math.cos(a) * rad * (0.8 + 0.2 * Math.sin(i)), cy + Math.sin(a) * rad * 0.8, t * 40, k); p.setAttribute('opacity', (op == null ? 1 : op) * k); }); } }; }
+function confetti(P, n) { const cols = [C.gold, C.teal, '#F28AA0', '#8FD3CC', '#FFE08A'], ps = [];
+  for (let i = 0; i < n; i++) ps.push({ e: el('rect', { x: -9, y: -5, width: 18, height: 10, rx: 3, fill: cols[i % 5] }, P), x: (i * 137) % 1080, v: 380 + (i * 53) % 300, ph: i, d: (i * 0.071) % 0.8 });
+  return { set(t, t0) { ps.forEach(q => { const u = t - t0 - q.d; if (u < 0) { q.e.setAttribute('opacity', 0); return; } q.e.setAttribute('opacity', 1);
+    tf(q.e, q.x + Math.sin(u * 3 + q.ph) * 40, 200 + u * q.v, u * 220 + q.ph * 30, 1, Math.cos(u * 7 + q.ph)); }); } }; }
+function seatAll(car, who) { return who.map(([k, x, ex, s]) => car.seat(k, x, ex, s)); }
+function crew(car, ppl, t, o) { o = o || {}; ppl.forEach((p, i) => { const kid = p.sp.kid; const y = kid ? -40 - (p.seatLift || 0) : -64; const f = (o.each && o.each(p, i)) || {};
+  p.set(Object.assign({ x: p.seatX, y: y + Math.sin(t * 7 + i) * 1.5, s: p.seatS, blink: JP.blink(t, i + 1), mouth: 0.05, happy: 1, armL: [4, 6], armR: [4, 6] }, f)); }); }
+function family(car) { return seatAll(car, [['suami', 78, null, .38], ['sari', 8, null, .38], ['alya', -146, null, .38]]); }
+function italicSign(s) { s.querySelectorAll('text').forEach(t => t.setAttribute('font-style', 'italic')); }
+function gaugeInset(P) { const I = gg(P); el('circle', { r: 150, fill: '#16827C', stroke: '#fff', 'stroke-width': 10 }, I); const G = JP.gauge(I, 112); return { I, G }; }
+JP.handle(root);
 
-el('div', 'light');
-const IC = [['media/shots/ic1.jpg', 'Sisa pokok'], ['media/shots/ic2.jpg', 'Margin'], ['media/shots/ic3.jpg', 'Sisa tenor']];
-const T = [1.7, 3.35, 5.4];
-const icons = IC.map((c, i) => { const im = el('img', ''); im.src = c[0]; Object.assign(im.style, {width: '300px', left: 60 + i * 330 + 'px', top: '300px', mixBlendMode: 'multiply'});
-  const l = el('div', 'lab', null, c[1]); Object.assign(l.style, {left: 60 + i * 330 + 'px', right: 'auto', width: '300px', top: '700px'}); return [im, l]; });
-const f1 = TG.main('(Sisa pokok', {top: 840, size: 88}), f2 = TG.main('+ margin)', {top: 960, size: 88}), f3 = TG.main('÷ sisa tenor', {top: 1080, size: 88});
-const dip = TG.dip();
+// Cara hitungnya sederhana: (sisa pokok + margin) / sisa tenor, written in a notebook
+const V = JP.svgLayer(root, 1);
+const bg = cream(V, '#F4E7D0', '#E9D5B2');
+const nb = gg(V); tf(nb, 540, 1130);
+el('rect', { x: -400, y: -470, width: 800, height: 940, rx: 30, fill: C.teal }, nb);
+el('rect', { x: -370, y: -440, width: 740, height: 880, rx: 20, fill: '#FFFDF6' }, nb);
+for (let k = 0; k < 9; k++) el('circle', { cx: -320 + k * 80, cy: -470, r: 14, fill: '#fff', stroke: C.tealD, 'stroke-width': 6 }, nb);
+for (let k = 0; k < 8; k++) el('path', { d: `M -330,${-300 + k * 100} H 330`, stroke: '#DCEBE8', 'stroke-width': 4 }, nb);
+const rows = [['Sisa pokok', '', 1.7, 'home'], ['Margin', '+', 3.35, 'pct'], ['Sisa tenor', '÷', 5.4, 'cal']].map(([lb, op, at, ic], i) => {
+  const R = gg(nb); tf(R, 0, -250 + i * 170);
+  const I = gg(R); tf(I, -240, 0);
+  el('circle', { r: 56, fill: ic === 'pct' ? C.gold : C.teal }, I);
+  if (ic === 'home') el('path', { d: 'M -26,18 V -6 L 0,-28 L 26,-6 V 18 Z', fill: '#fff' }, I);
+  if (ic === 'pct') el('text', { y: 18, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 56, fill: '#fff' }, I).textContent = '%';
+  if (ic === 'cal') { el('rect', { x: -28, y: -24, width: 56, height: 50, rx: 8, fill: '#fff' }, I); el('rect', { x: -28, y: -24, width: 56, height: 14, rx: 6, fill: C.gold }, I); }
+  const tx = el('text', { x: -150, y: 18, 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 56, fill: C.tealDD }, R); tx.textContent = (op ? op + ' ' : '') + lb;
+  return { R, at };
+});
+const line = el('path', { d: 'M -300,270 H 300', stroke: C.gold, 'stroke-width': 10, 'stroke-linecap': 'round', 'stroke-dasharray': 600 }, nb);
+const res = el('text', { x: 0, y: 370, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 58, fill: C.goldD }, nb); res.textContent = '= cicilan tetap';
+const pen = gg(V); el('rect', { x: -14, y: -170, width: 28, height: 170, rx: 8, fill: C.gold }, pen); el('path', { d: 'M -14,0 L 0,34 L 14,0 Z', fill: '#F3D2A0' }, pen); el('rect', { x: -14, y: -170, width: 28, height: 34, rx: 8, fill: '#F28AA0' }, pen);
+const h = H('Cara hitungnya *sederhana.*', 0.2);
 function render(t) {
-  icons.forEach(([im, l], i) => {
-    const p = seg(t, 0.2 + i * 0.4, 0.5, 'back.out(2)');
-    const hit = Math.max(0, 1 - Math.abs(t - T[i] - 0.15) / 0.35);
-    im.style.opacity = clamp((t - 0.2 - i * 0.4) / 0.15, 0, 1);
-    im.style.transform = `translateY(${120 * (1 - p) - 12 * Math.sin(t * 2.2 + i * 1.3)}px) rotate(${3 * Math.sin(t * 1.6 + i)}deg) scale(${1 + 0.12 * hit})`;
-    l.style.opacity = im.style.opacity;
-    l.style.color = t > T[i] ? '#E08A00' : '#0B5F5B';
-  });
-  f1.set(t, T[0]); f2.set(t, T[1]); f3.set(t, T[2]); dip.set(t);
+  bg.set(t);
+  tf(nb, 540, 1130 + (1 - pop(t, 0, 0.5)) * 900, Math.sin(t * 1.4) * 0.8, 1);
+  let px = 800, py = 900;
+  rows.forEach((r, i) => { const p = pop(t, r.at, 0.4); r.R.setAttribute('opacity', p > 0 ? 1 : 0); r.R.setAttribute('transform', `translate(${(1 - p) * -60},${-250 + i * 170})`); if (t > r.at - 0.3) { px = 600 + Math.sin(t * 14) * 50; py = 880 + i * 170 + 1130 - 1130; } });
+  const lp = seg(t, 6.0, 0.5); line.setAttribute('stroke-dashoffset', 600 * (1 - lp));
+  const rp = pop(t, 6.3); res.setAttribute('opacity', rp > 0 ? 1 : 0);
+  tf(pen, px + 80, py + Math.sin(t * 18) * 6 + 50, 20, 1);
+  h.set(t);
 }
 
 window.__timelines["main"] = S.play(render, { loop: false });
