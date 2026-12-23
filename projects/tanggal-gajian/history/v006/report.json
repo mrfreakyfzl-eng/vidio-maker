@@ -1,0 +1,20 @@
+{
+ "v": 6,
+ "at": "2026-12-23 06:18:28",
+ "file": "out/tanggal-gajian-v006.mp4",
+ "duration": 105.0,
+ "quality": "draft",
+ "built": [
+  "s05",
+  "s06",
+  "s09"
+ ],
+ "failed": [],
+ "changed": [
+  "s05",
+  "s06",
+  "s09"
+ ],
+ "audio_changed": true,
+ "note": "v006: floating dibaca flo ting"
+}
