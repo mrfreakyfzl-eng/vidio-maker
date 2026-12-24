@@ -1,0 +1,30 @@
+{
+ "v": 1,
+ "at": "2026-12-24 09:19:17",
+ "file": "out/testimoni-takeover-v001.mp4",
+ "duration": 143.067,
+ "quality": "draft",
+ "built": [
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "t1",
+  "o1",
+  "o2",
+  "o3"
+ ],
+ "failed": [],
+ "changed": [
+  "i1",
+  "i2",
+  "i3",
+  "i4",
+  "t1",
+  "o1",
+  "o2",
+  "o3"
+ ],
+ "audio_changed": true,
+ "note": "v001: intro motion flat, testimoni dalam template tosca (subtitle menyusul), ajakan"
+}

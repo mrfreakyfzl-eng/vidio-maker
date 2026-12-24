@@ -1,0 +1,18 @@
+{
+ "v": 2,
+ "at": "2026-12-24 09:21:12",
+ "file": "out/testimoni-takeover-v002.mp4",
+ "duration": 143.067,
+ "quality": "draft",
+ "built": [
+  "t1",
+  "o2"
+ ],
+ "failed": [],
+ "changed": [
+  "t1",
+  "o2"
+ ],
+ "audio_changed": true,
+ "note": "v002: subtitle testimoni, kata penting besar & emas"
+}

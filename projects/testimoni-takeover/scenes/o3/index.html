@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/jp.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;font-style:italic;src:url(media/fonts/Poppins-ExtraBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+.hl{position:absolute;left:64px;right:64px;top:300px;z-index:20;text-align:center;font-weight:800;font-size:70px;line-height:1.14;color:#fff;
+ text-shadow:4px 0 #0B4F4C,-4px 0 #0B4F4C,0 4px #0B4F4C,0 -4px #0B4F4C,3px 3px #0B4F4C,-3px 3px #0B4F4C,3px -3px #0B4F4C,-3px -3px #0B4F4C,0 10px 22px rgba(0,0,0,.28)}
+.hl .w{display:inline-block}
+.hl .g{color:#F7A81B}
+.handle{position:absolute;right:36px;top:64px;z-index:30;font-weight:700;font-size:28px;color:#fff;background:rgba(11,79,76,.45);padding:6px 18px;border-radius:30px;letter-spacing:.02em}
+.chip{position:absolute;z-index:22;font-weight:800;font-size:38px;color:#0B4F4C;background:#FFF4E0;border:6px solid #F7A81B;border-radius:44px;padding:8px 30px;white-space:nowrap;transform-origin:50% 50%}
+.foot{position:absolute;left:90px;right:90px;z-index:20;text-align:center;font-weight:700;font-size:26px;line-height:1.35;color:#0B4F4C}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, seg = S.seg, mix = S.mix, C = JP.C, el = JP.el, gg = JP.g, tf = JP.tf;
+const PINK = '#F4A9B8', PINKD = '#E07E95';
+// headline with gold *words*; English terms in italic
+function H(text, tIn, tOut, style) {
+  const h = JP.headline(root, '', text, style);
+  h.el.querySelectorAll('.w').forEach(w => { if (/^(fixed|rate|floating|Floating)[.,!?:]*$/.test(w.textContent)) w.style.fontStyle = 'italic'; });
+  return { el: h.el, set: t => h.set(t, tIn, tOut) };
+}
+function chip(html, x, y, style) { const d = document.createElement('div'); d.className = 'chip'; d.innerHTML = html; if (style) d.style.cssText = style; root.appendChild(d);
+  return { el: d, set(p, o) { o = o || {}; d.style.opacity = Math.min(1, p * 1.6); d.style.left = (o.x == null ? x : o.x) + 'px'; d.style.top = (o.y == null ? y : o.y) + 'px';
+    d.style.transform = `translate(-50%,-50%) scale(${0.5 + 0.5 * p}) rotate(${o.r || 0}deg)`; } }; }
+function pop(t, t0, d) { return seg(t, t0, d || 0.45, 'back.out(2.2)'); }
+function show(e, p) { e.setAttribute('opacity', p > 0 ? Math.min(1, p * 1.5) : 0); }
+// soft cream background with floating dots
+function cream(P, top, bot) {
+  const id = 'cr' + Math.round(Math.random() * 1e6);
+  el('defs', {}, P, `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top || '#FFF4E0'}"/><stop offset="1" stop-color="${bot || '#F6E2BE'}"/></linearGradient>`);
+  el('rect', { x: -200, y: -200, width: 1480, height: 2320, fill: `url(#${id})` }, P);
+  const dots = []; for (let i = 0; i < 14; i++) dots.push(el('circle', { r: 8 + (i * 7) % 22, fill: i % 2 ? '#BFE6E1' : '#FFE1A3', opacity: 0.55 }, P));
+  return { set(t) { dots.forEach((d, i) => { d.setAttribute('cx', (i * 211 + Math.sin(t * 0.7 + i) * 30) % 1080); d.setAttribute('cy', ((i * 397) % 1920 - t * (14 + i % 5 * 6) + 3840) % 1920); }); } };
+}
+// living room: wall, window, picture, plant, floor, rug, optional sofa
+function room(P, o) {
+  o = o || {}; const G = gg(P);
+  el('rect', { x: -100, y: -100, width: 1280, height: 1520, fill: o.wall || '#F7E8CF' }, G);
+  el('rect', { x: -100, y: 1240, width: 1280, height: 40, fill: '#E9D3AE' }, G);
+  const win = gg(G); tf(win, 760, 760);
+  el('rect', { x: -190, y: -230, width: 380, height: 440, rx: 24, fill: o.sky || '#BFE6F2', stroke: '#fff', 'stroke-width': 18 }, win);
+  el('circle', { cx: 70, cy: -110, r: 50, fill: o.sun || '#FFF1B8' }, win);
+  el('path', { d: 'M 0,-230 V 210 M -190,-10 H 190', stroke: '#fff', 'stroke-width': 14 }, win);
+  el('rect', { x: -250, y: -270, width: 80, height: 520, rx: 20, fill: C.teal }, win); el('rect', { x: 170, y: -270, width: 80, height: 520, rx: 20, fill: C.teal }, win);
+  const pic = gg(G); tf(pic, 250, 620);
+  el('rect', { x: -120, y: -95, width: 240, height: 190, rx: 14, fill: '#FFF4E0', stroke: C.gold, 'stroke-width': 12 }, pic);
+  el('path', { d: 'M -60,40 V -5 L 0,-50 L 60,-5 V 40 Z', fill: C.teal }, pic);
+  el('rect', { x: -100, y: 1280, width: 1280, height: 800, fill: o.floor || '#D8B68B' }, G);
+  for (let k = 0; k < 6; k++) el('path', { d: `M -100,${1340 + k * 110} H 1180`, stroke: '#C9A57A', 'stroke-width': 5 }, G);
+  el('ellipse', { cx: 540, cy: 1560, rx: 470, ry: 95, fill: '#8FD3CC' }, G);
+  const pl = gg(G); tf(pl, 110, 1290);
+  for (const [a, c] of [[-30, C.leafD], [0, C.leaf], [30, '#6BBF62'], [-12, C.leaf], [14, C.leafD]]) el('ellipse', { cx: 0, cy: -150, rx: 34, ry: 110, fill: c, transform: `rotate(${a},0,-40)` }, pl);
+  el('path', { d: 'M -70,-60 H 70 L 52,40 H -52 Z', fill: C.gold }, pl);
+  if (o.sofa) {
+    const so = gg(G); tf(so, 540, 1300);
+    el('rect', { x: -360, y: -330, width: 720, height: 220, rx: 60, fill: '#16827C' }, so);
+    el('rect', { x: -380, y: -170, width: 760, height: 150, rx: 40, fill: C.teal }, so);
+    el('rect', { x: -420, y: -230, width: 100, height: 230, rx: 40, fill: '#0E7C76' }, so); el('rect', { x: 320, y: -230, width: 100, height: 230, rx: 40, fill: '#0E7C76' }, so);
+  }
+  return G;
+}
+// envelope: set(x, y, s, r, op, fill 0..1 = how many bills show)
+function env(P, o) {
+  o = o || {}; const w = o.w || 320, h = o.h || 210, col = o.col || C.teal, colD = o.colD || C.tealD;
+  const G = gg(P), B = gg(G);
+  el('ellipse', { cx: 0, cy: h / 2 + 18, rx: w * 0.46, ry: 16, fill: '#000', opacity: 0.12 }, B);
+  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 18, fill: colD }, B);
+  const money = gg(B);
+  for (let k = 0; k < 3; k++) { const b = gg(money); tf(b, -w * 0.05 + k * 16 - 16, -h / 2 - 10 - k * 8, -6 + k * 6);
+    el('rect', { x: -w * 0.33, y: -h * 0.32, width: w * 0.66, height: h * 0.64, rx: 10, fill: k === 1 ? '#9BD08C' : PINK, stroke: k === 1 ? '#6FB063' : PINKD, 'stroke-width': 5 }, b);
+    el('circle', { r: h * 0.12, fill: 'none', stroke: k === 1 ? '#6FB063' : PINKD, 'stroke-width': 5 }, b); }
+  el('path', { d: `M ${-w / 2},${-h / 2 + 18} L 0,${h * 0.1} L ${w / 2},${-h / 2 + 18} V ${h / 2 - 18} Q ${w / 2},${h / 2} ${w / 2 - 18},${h / 2} H ${-w / 2 + 18} Q ${-w / 2},${h / 2} ${-w / 2},${h / 2 - 18} Z`, fill: col }, B);
+  el('path', { d: `M ${-w / 2 + 6},${h / 2 - 8} L ${-w * 0.1},${h * 0.02} M ${w / 2 - 6},${h / 2 - 8} L ${w * 0.1},${h * 0.02}`, stroke: '#fff', 'stroke-width': 5, opacity: 0.35 }, B);
+  const seal = gg(B); tf(seal, 0, h * 0.1);
+  el('circle', { r: h * 0.17, fill: C.gold, stroke: C.goldD, 'stroke-width': 5 }, seal);
+  el('path', { d: `M ${-h * 0.08},${h * 0.06} V 0 L 0,${-h * 0.08} L ${h * 0.08},0 V ${h * 0.06} Z`, fill: '#fff' }, seal);
+  let lock = null;
+  if (o.lock) { lock = gg(B); el('path', { d: 'M -26,-10 v -22 a 26 26 0 0 1 52 0 v 22', stroke: '#C9D3D4', 'stroke-width': 12, fill: 'none' }, lock);
+    el('rect', { x: -40, y: -12, width: 80, height: 64, rx: 14, fill: C.gold, stroke: C.goldD, 'stroke-width': 4 }, lock); el('circle', { cx: 0, cy: 16, r: 8, fill: C.goldD }, lock); }
+  if (o.label) { const L = gg(B); tf(L, 0, h / 2 + 52);
+    const tw = o.label.length * (o.ls || 21) + 50;
+    el('rect', { x: -tw / 2, y: -30, width: tw, height: 60, rx: 30, fill: '#fff', stroke: col === '#FFF1DA' || o.cream ? C.gold : col, 'stroke-width': 5 }, L);
+    el('text', { y: 13, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': o.lsz || 34, fill: C.tealDD }, L).textContent = o.label; }
+  return { g: G, B, money, lock, set(x, y, s, r, op, fill, lk) {
+    tf(G, x, y, r || 0, s == null ? 1 : s); G.setAttribute('opacity', op == null ? 1 : op);
+    money.setAttribute('transform', `translate(0,${(1 - (fill == null ? 1 : fill)) * h * 0.75})`);
+    if (lock) { const l = lk == null ? 1 : lk; tf(lock, 0, h * 0.06 - (1 - l) * 200, 0, 0.6 + 0.4 * l); lock.setAttribute('opacity', l > 0 ? 1 : 0); }
+  } };
+}
+function bill(P) { const b = gg(P); el('rect', { x: -70, y: -40, width: 140, height: 80, rx: 10, fill: PINK, stroke: PINKD, 'stroke-width': 5 }, b); el('circle', { r: 18, fill: 'none', stroke: PINKD, 'stroke-width': 5 }, b); return b; }
+function coin(P, r) { const c = gg(P); r = r || 40; el('circle', { cy: 6, r, fill: C.goldD }, c); el('circle', { r, fill: C.gold }, c); el('circle', { r: r * 0.7, fill: 'none', stroke: '#FFE08A', 'stroke-width': 5 }, c);
+  el('path', { d: `M ${-r * 0.3},${r * 0.25} V 0 L 0,${-r * 0.3} L ${r * 0.3},0 V ${r * 0.25} Z`, fill: '#FFF4E0' }, c); return c; }
+function qmark(P, size, col) { const t = el('text', { 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': size || 90, fill: col || C.gold, stroke: C.tealDD, 'stroke-width': 6, 'paint-order': 'stroke' }, P); t.textContent = '?'; return t; }
+function sparkle(P, n, col) { const ps = []; for (let i = 0; i < n; i++) ps.push(el('path', { d: 'M 0,-22 L 6,-6 L 22,0 L 6,6 L 0,22 L -6,6 L -22,0 L -6,-6 Z', fill: col || '#FFE08A' }, P));
+  return { set(t, cx, cy, rad, op) { ps.forEach((p, i) => { const a = i / n * 6.283 + t * 0.4, k = 0.6 + 0.4 * Math.sin(t * 4 + i * 2);
+    tf(p, cx + Math.cos(a) * rad * (0.8 + 0.2 * Math.sin(i)), cy + Math.sin(a) * rad * 0.8, t * 40, k); p.setAttribute('opacity', (op == null ? 1 : op) * k); }); } }; }
+function confetti(P, n) { const cols = [C.gold, C.teal, '#F28AA0', '#8FD3CC', '#FFE08A'], ps = [];
+  for (let i = 0; i < n; i++) ps.push({ e: el('rect', { x: -9, y: -5, width: 18, height: 10, rx: 3, fill: cols[i % 5] }, P), x: (i * 137) % 1080, v: 380 + (i * 53) % 300, ph: i, d: (i * 0.071) % 0.8 });
+  return { set(t, t0) { ps.forEach(q => { const u = t - t0 - q.d; if (u < 0) { q.e.setAttribute('opacity', 0); return; } q.e.setAttribute('opacity', 1);
+    tf(q.e, q.x + Math.sin(u * 3 + q.ph) * 40, 200 + u * q.v, u * 220 + q.ph * 30, 1, Math.cos(u * 7 + q.ph)); }); } }; }
+function seatAll(car, who) { return who.map(([k, x, ex, s]) => car.seat(k, x, ex, s)); }
+function crew(car, ppl, t, o) { o = o || {}; ppl.forEach((p, i) => { const kid = p.sp.kid; const y = kid ? -40 - (p.seatLift || 0) : -64; const f = (o.each && o.each(p, i)) || {};
+  p.set(Object.assign({ x: p.seatX, y: y + Math.sin(t * 7 + i) * 1.5, s: p.seatS, blink: JP.blink(t, i + 1), mouth: 0.05, happy: 1, armL: [4, 6], armR: [4, 6] }, f)); }); }
+function family(car) { return seatAll(car, [['suami', 78, null, .38], ['sari', 8, null, .38], ['alya', -146, null, .38]]); }
+function italicSign(s) { s.querySelectorAll('text').forEach(t => t.setAttribute('font-style', 'italic')); }
+function gaugeInset(P) { const I = gg(P); el('circle', { r: 150, fill: '#16827C', stroke: '#fff', 'stroke-width': 10 }, I); const G = JP.gauge(I, 112); return { I, G }; }
+JP.handle(root);
+
+// END CARD: Konsultasi & simulasi GRATIS, WA ribbon, DM, QR, disclaimer
+const V = JP.svgLayer(root, 1);
+el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#FFFDF7' }, V);
+el('rect', { x: 0, y: 0, width: 1080, height: 16, fill: C.teal }, V); el('rect', { x: 0, y: 16, width: 1080, height: 8, fill: C.gold }, V);
+const icon = gg(V);
+el('circle', { r: 110, fill: '#E6F6F4' }, icon);
+el('path', { d: 'M -64,10 L 0,-54 L 64,10 V 64 H -64 Z', fill: C.teal, stroke: C.gold, 'stroke-width': 10, 'stroke-linejoin': 'round' }, icon);
+el('rect', { x: -16, y: 14, width: 32, height: 34, fill: '#FFF4E0' }, icon);
+const hm = gg(V); const hs = JP.house(hm, { roof: C.teal, wall: '#FFF1DA' }); tf(hm, 540, 1910, 0, 0.5);
+const card = document.createElement('div'); card.style.cssText = 'position:absolute;inset:0;z-index:22';
+card.innerHTML = `
+<div id="t1" style="position:absolute;top:500px;left:0;right:0;text-align:center;font-weight:800;font-size:46px;color:#0B4F4C">Konsultasi &amp; Simulasi</div>
+<div id="t2" style="position:absolute;top:570px;left:0;right:0;text-align:center;font-weight:800;font-size:120px;line-height:1.05;color:#F7A81B">GRATIS</div>
+<div id="t3" style="position:absolute;top:760px;left:90px;right:90px;height:110px;border-radius:56px;background:#00A39D;box-shadow:0 10px 0 #0B6E6A;color:#fff;font-weight:800;font-size:54px;display:flex;align-items:center;justify-content:center;gap:18px"><span style="display:inline-flex;width:66px;height:66px;border-radius:50%;background:#25D366;align-items:center;justify-content:center;font-size:40px">✆</span>WA: +62 852-1206-3120</div>
+<div id="t4" style="position:absolute;top:950px;left:90px;width:470px;font-weight:800;font-size:50px;line-height:1.2;color:#0B4F4C">DM<br><span style="color:#00A39D">@pulangkerumahid</span><div style="font-size:30px;font-weight:700;color:#6B7C7A;margin-top:18px">Scan QR untuk chat langsung →</div></div>
+<img id="qr" src="media/qr-wa.png" style="position:absolute;top:930px;left:640px;width:350px;height:350px;border-radius:24px;border:10px solid #F7A81B;background:#fff">
+<div id="t5" style="position:absolute;top:1340px;left:110px;right:110px;text-align:center;font-weight:700;font-size:24px;line-height:1.45;color:#6B7C7A">Hasil simulasi bersifat estimasi. Cicilan tetap berlaku pada akad murabahah. Persetujuan, batas usia &amp; tenor mengikuti ketentuan bank.</div>`;
+root.appendChild(card);
+const ids = ['t1', 't2', 't3', 't4', 'qr', 't5'].map(i => card.querySelector('#' + i));
+const sp = sparkle(V, 6);
+function render(t) {
+  tf(icon, 540, 380 + Math.sin(t * 2) * 6, 0, pop(t, 0, 0.5));
+  ids.forEach((e, i) => { const p = pop(t, 0.15 + i * 0.12, 0.45); e.style.opacity = Math.min(1, p * 1.5); e.style.transform = `translateY(${(1 - p) * 40}px) scale(${0.9 + 0.1 * p})`; });
+  ids[2].style.transform += ` scale(${1 + 0.03 * Math.sin(t * 5)})`;
+  hs.glow.setAttribute('opacity', 0.4 + 0.15 * Math.sin(t * 4));
+  sp.set(t, 540, 640, 330, seg(t, 0.6, 0.4));
+}
+
+window.__timelines["main"] = S.play(render, { loop: false });
+</script></body></html>

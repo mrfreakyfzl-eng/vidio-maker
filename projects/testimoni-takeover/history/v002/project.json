@@ -1,0 +1,401 @@
+{
+  "title": "Testimoni Take Over Syariah",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "style": "Minimal flat tosca-emas + template IG tosca untuk video nasabah",
+  "tts": {
+    "engine": "edge",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+6%",
+    "pitch": "+2Hz",
+    "fx": "clean",
+    "fit": true,
+    "clone": "voices/suara-saya/ref.wav",
+    "fallback": {
+      "engine": "mbrola",
+      "voice": "mb-id1",
+      "speed": 176,
+      "pitch_base": 55,
+      "fx": "clean",
+      "deep_pitch": 0.93,
+      "fit": true,
+      "clone": "voices/suara-saya/ref.wav"
+    },
+    "say": {
+      "take over": "teik ofer",
+      "Take over": "Teik ofer",
+      "worth it": "wort it",
+      "bank": "bang",
+      "Bank": "Bang",
+      "margin": "marjin",
+      "pulangkerumahid": "pulang ke rumah ai di",
+      "floating": "flo ting",
+      "fixed rate": "fiks ret"
+    }
+  },
+  "captions": {
+    "on": true,
+    "style": "ass",
+    "words": 5,
+    "chars": 26,
+    "size": 0.034,
+    "y": 0.8,
+    "font": "media/fonts/Poppins-ExtraBold.ttf",
+    "highlight": [
+      "syariah",
+      "worth it",
+      "naik",
+      "was-was",
+      "take over",
+      "tetap sampai lunas",
+      "diatur ulang",
+      "nasabah kami",
+      "flat",
+      "sampai lunas",
+      "lebih singkat",
+      "lebih tenang",
+      "giliran kamu",
+      "pindah ke KPR syariah",
+      "gratis",
+      "sekarang"
+    ],
+    "italic": [
+      "flat"
+    ]
+  },
+  "music": {
+    "file": "media/music/warm.wav",
+    "gain": -21,
+    "duck": true,
+    "duck_ratio": 10
+  },
+  "scenes": [
+    {
+      "id": "i1",
+      "title": "Hook",
+      "type": "Motion flat",
+      "note": "Mobil keluarga di jalan, papan PINDAH JALUR, tanda tanya",
+      "dur": 7,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/i1"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.3,
+            "parts": [
+              {
+                "text": "Pindah KPR ke syariah…",
+                "mood": "tanya",
+                "pause": 0.15
+              },
+              {
+                "text": "sebenarnya worth it nggak, sih?",
+                "mood": "tanya"
+              }
+            ]
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 0.2
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 0.8
+        },
+        {
+          "name": "media/sfx/blip.wav",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "id": "i2",
+      "title": "Cicilan naik",
+      "type": "Motion flat",
+      "note": "Gauge CICILAN naik, koin pindah dari Tabungan ke Cicilan, Sari cemas",
+      "dur": 8,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/i2"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.3,
+            "parts": [
+              {
+                "text": "Banyak keluarga, cicilannya ikut naik",
+                "mood": "jelas",
+                "pause": 0.1
+              },
+              {
+                "text": "setiap suku bunga naik.",
+                "mood": "tegas"
+              }
+            ]
+          },
+          {
+            "at": 4.4,
+            "text": "Tiap awal bulan, rasanya was-was.",
+            "mood": "lega"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 1.0
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 2.0
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 3.0
+        },
+        {
+          "name": "media/sfx/pff.wav",
+          "at": 4.3
+        }
+      ]
+    },
+    {
+      "id": "i3",
+      "title": "Solusi syariah",
+      "type": "Motion flat",
+      "note": "Papan JALUR CICILAN TETAP, gauge terkunci",
+      "dur": 9,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/i3"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.3,
+            "parts": [
+              {
+                "text": "Dengan take over ke KPR syariah,",
+                "mood": "hangat",
+                "pause": 0.12
+              },
+              {
+                "text": "cicilan bisa tetap sampai lunas,",
+                "mood": "tegas",
+                "pause": 0.12
+              },
+              {
+                "text": "dan tenornya bisa diatur ulang.",
+                "mood": "semangat"
+              }
+            ]
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/padlock.wav",
+          "at": 3.4
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 3.6
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 6.0
+        }
+      ]
+    },
+    {
+      "id": "i4",
+      "title": "Menuju testimoni",
+      "type": "Motion flat",
+      "note": "Bingkai video tosca dengan tombol play membesar memenuhi layar",
+      "dur": 7,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/i4"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.3,
+            "parts": [
+              {
+                "text": "Nah, berikut testimoni dari salah satu nasabah kami,",
+                "mood": "hangat",
+                "pause": 0.12
+              },
+              {
+                "text": "yang sudah take over ke syariah.",
+                "mood": "semangat"
+              }
+            ]
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 1.0
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 5.7
+        }
+      ]
+    },
+    {
+      "id": "t1",
+      "title": "Testimoni nasabah",
+      "type": "Video nasabah",
+      "note": "Video asli nasabah utuh dalam template IG tosca + subtitle",
+      "dur": 90.05,
+      "visual": {
+        "kind": "video",
+        "src": "media/clip/testi-sub.mp4"
+      },
+      "vo": {
+        "file": "media/clip/testi.wav",
+        "at": 0,
+        "gain": 0
+      },
+      "captions": false,
+      "sfx": []
+    },
+    {
+      "id": "o1",
+      "title": "Rangkuman",
+      "type": "Motion flat",
+      "note": "Tiga poin rangkuman, keluarga melompat di depan rumah",
+      "dur": 9,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/o1"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.3,
+            "parts": [
+              {
+                "text": "Angsuran flat sampai lunas,",
+                "mood": "tegas",
+                "pause": 0.12
+              },
+              {
+                "text": "tenor lebih singkat,",
+                "mood": "jelas",
+                "pause": 0.12
+              },
+              {
+                "text": "dan hati jadi lebih tenang.",
+                "mood": "lega"
+              }
+            ]
+          },
+          {
+            "at": 6.3,
+            "text": "Sekarang, giliran kamu!",
+            "mood": "semangat"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/check.wav",
+          "at": 0.4
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 2.3
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 4.0
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 5.6
+        }
+      ]
+    },
+    {
+      "id": "o2",
+      "title": "Ajakan",
+      "type": "Motion flat",
+      "note": "Mobil lewat papan PINDAH KE SYARIAH",
+      "dur": 6,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/o2"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.3,
+            "text": "Yuk, pindah ke KPR syariah bareng kami!",
+            "mood": "ajakan"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 0.2
+        },
+        {
+          "name": "media/sfx/ting.wav",
+          "at": 1.0
+        }
+      ]
+    },
+    {
+      "id": "o3",
+      "title": "End card",
+      "type": "Motion flat",
+      "note": "End card: GRATIS, WA, DM, QR, disclaimer",
+      "dur": 7,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/o3"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.5,
+            "parts": [
+              {
+                "text": "Konsultasi dan simulasi gratis.",
+                "mood": "semangat",
+                "pause": 0.15
+              },
+              {
+                "text": "Chat kami sekarang, ya!",
+                "mood": "ajakan"
+              }
+            ]
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/ting.wav",
+          "at": 0.3
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 0.4
+        }
+      ]
+    }
+  ]
+}

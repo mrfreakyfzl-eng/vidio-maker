@@ -1,0 +1,4 @@
+{"bpm": 80, "key": 57, "length": 143,
+ "sections": [{"at": 0, "mood": "intro"}, {"at": 2, "mood": "bright"}, {"at": 7, "mood": "tension"},
+  {"at": 15, "mood": "lift"}, {"at": 24, "mood": "bright"}, {"at": 31, "mood": "calm"},
+  {"at": 121, "mood": "grow"}, {"at": 128, "mood": "peak"}, {"at": 132, "mood": "full"}, {"at": 139, "mood": "end"}]}

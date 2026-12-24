@@ -1,0 +1,16 @@
+{
+ "v": 3,
+ "at": "2026-12-24 09:22:23",
+ "file": "out/testimoni-takeover-v003.mp4",
+ "duration": 143.067,
+ "quality": "draft",
+ "built": [
+  "i3"
+ ],
+ "failed": [],
+ "changed": [
+  "i3"
+ ],
+ "audio_changed": false,
+ "note": "v003: gauge intro tidak menutupi papan"
+}
