@@ -1,0 +1,28 @@
+{
+ "v": 3,
+ "at": "2026-12-30 03:42:37",
+ "file": "out/pindah-kpr-tenang-v003.mp4",
+ "duration": 90.0,
+ "quality": "draft",
+ "built": [
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7"
+ ],
+ "failed": [],
+ "changed": [
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7"
+ ],
+ "audio_changed": false,
+ "note": "v003: subtitle lebih besar, grid babak 3 naik"
+}

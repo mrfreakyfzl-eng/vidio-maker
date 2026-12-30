@@ -151,7 +151,7 @@ def say_text(text, tts):
     """Spelling the voice engine reads (captions keep the real text)."""
     out = text
     for a, b in (tts.get('say') or {}).items():
-        out = re.sub(r'\b' + re.escape(a) + r'\b', b, out, flags=re.I)
+        out = re.sub(r'(?<!\w)' + re.escape(a) + r'(?!\w)', b, out, flags=re.I)
     if tts.get('engine') == 'mbrola':
         out = re.sub(r'(?i)sy(?=[aeiou])', lambda m: m.group(0)[0] + 'iy', out)  # id1 has no "sy"
     return out
@@ -674,10 +674,11 @@ def fx_filter(P, f, dur):
                     'vignette, grain, glitch, bw, text)')
 
 
-def caption_chunks(text, words_per, start, length, max_chars=0):
+def caption_chunks(text, words_per, start, length, max_chars=0, clauses=False):
     words, chunks, cur = text.split(), [], []
     for w in words:  # at most `words_per` words, and at most `max_chars` characters when set
-        if cur and (len(cur) >= words_per or (max_chars and len(' '.join(cur + [w])) > max_chars)):
+        if cur and (len(cur) >= words_per or (max_chars and len(' '.join(cur + [w])) > max_chars)
+                    or (clauses and cur[-1][-1:] in ',.?!:;' and len(' '.join(cur)) >= 12)):
             chunks.append(' '.join(cur))
             cur = []
         cur.append(w)
@@ -741,7 +742,7 @@ def ass_captions(P, lines, capcfg, cfont, path):
                     for k in range(i, i + len(ph)):
                         ital[k] = True
         pos = 0
-        for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0))):
+        for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0)), bool(capcfg.get('clauses'))):
             n = len(c.split())
             parts = []
             for w, m, it in zip(words[pos:pos + n], mark[pos:pos + n], ital[pos:pos + n]):
@@ -757,7 +758,7 @@ def ass_captions(P, lines, capcfg, cfont, path):
             'Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, '
             'MarginL, MarginR, MarginV, Encoding\n'
             f'Style: Cap,{fam},{size},{ass_color(capcfg.get("color", "#FFFFFF") if capcfg.get("color", "").startswith("#") else "#FFFFFF")},'
-            f'&H000000FF,{ass_color(outline)},&H64000000,0,0,0,0,100,100,0,0,1,{max(3, size // 12)},{max(2, size // 22)},2,'
+            f'&H000000FF,{ass_color(outline)},&H64000000,0,0,0,0,100,100,{capcfg.get('spacing', 0)},0,1,{capcfg.get('outline_w') or max(3, size // 12)},{max(2, size // 22)},2,'
             f'{int(W * 0.07)},{int(W * 0.07)},{marg},1\n\n'
             '[Events]\nFormat: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text\n')
     open(path, 'w').write(head + ''.join(f'Dialogue: 0,{t(a)},{t(b)},Cap,,0,0,0,,{x}\n' for a, b, x in ev))
@@ -810,7 +811,7 @@ def build_post(P, sc, row, vis_path, vis_key):
     elif use_cap:
         size = int(float(capcfg.get('size', 0.05)) * P.H)
         for text, at, ln in lines:
-            for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0))):
+            for c, a, b in caption_chunks(text, int(capcfg.get('words', 4)), at, ln, int(capcfg.get('chars', 0)), bool(capcfg.get('clauses'))):
                 chain.append(drawtext(P, tfile(c), a, b, capcfg.get('pos', 'bottom'), size,
                                       capcfg.get('box', True), capcfg.get('color', 'white'),
                                       fontfile=cfont, y=capcfg.get('y'), boxcolor=capcfg.get('boxcolor', 'black@0.55')))

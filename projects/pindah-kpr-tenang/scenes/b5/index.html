@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/clay.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(media/fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(media/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Lora;font-style:italic;font-weight:400 700;src:url(media/fonts/Lora-Italic.ttf)}
+@font-face{font-family:Mono;font-weight:700;src:url(media/fonts/SpaceMono-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#10292A}
+.handle{position:absolute;left:64px;top:150px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:40px;padding:8px 24px 8px 10px;font-weight:700;font-size:26px;color:#0B7F7A;box-shadow:0 8px 22px rgba(11,79,76,.12)}
+.num{position:absolute;right:64px;top:162px;font-family:Mono;font-size:28px;color:#7C9090}
+.num b,.kick b{color:#F7A81B}
+.kick{position:absolute;left:64px;right:64px;text-align:center;font-family:Mono;font-size:30px;color:#7C9090;letter-spacing:1px}
+.ttl{position:absolute;left:64px;right:64px;text-align:center;font-weight:800;font-size:72px;line-height:1.12;letter-spacing:-2px;color:#10292A}
+.ttl .w{display:inline-block}
+.ttl .em{font-family:Lora;font-style:italic;font-weight:700;letter-spacing:0;background:linear-gradient(180deg,#FFCF5A,#F7A81B 55%,#D98A0B);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px}
+.ttl .red{font-family:Lora;font-style:italic;font-weight:700;letter-spacing:0;color:#D2554A;padding:0 4px}
+.ttl .big{font-size:1.4em;background:linear-gradient(180deg,#FFCF5A,#F7A81B 55%,#D98A0B);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #fff}
+.bigt{position:absolute;left:40px;right:40px;text-align:center;font-weight:800;line-height:1.02;letter-spacing:-2px;transform-origin:50% 40%}
+.bigt .gt{background:linear-gradient(100deg,#E8960A 0%,#F7A81B 36%,#FFD25E 46%,#FFE7A0 50%,#FFD25E 54%,#F7A81B 64%,#D98A0B 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #fff;filter:drop-shadow(0 5px 0 #B8730A) drop-shadow(0 12px 14px rgba(140,90,10,.3))}
+.sub{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;font-size:36px;line-height:1.3;color:#0B7F7A}
+.sub.note{font-size:30px;color:#D2554A;font-weight:700}
+.lbl{position:absolute;font-weight:700;font-size:34px;white-space:nowrap;transform:translate(-50%,-50%)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="14" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, seg = S.seg, mix = CL.mix, el = CL.el, g = CL.g, tf = CL.tf, C = CL.C, pop = CL.pop, idle = CL.idle;
+const P = CL.page(root, { num: '05', dur: 14, in: 'iris', out: 'left', seed: 11 });
+const O = P.obj;
+function show(e, p) { e.setAttribute('opacity', p > 0 ? Math.min(1, p * 1.5) : 0); }
+function label(html, cls) { const d = document.createElement('div'); d.className = 'lbl ' + (cls || ''); d.innerHTML = html; P.txt.appendChild(d);
+  return { el: d, set(p, x, y) { d.style.opacity = Math.min(1, p * 1.5); d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.transform = `translate(-50%,-50%) scale(${0.6 + 0.4 * p})`; } }; }
+
+// SYARAT 0-14: clipboard rises, magnifier runs along four rows, each row checks; note PPJB
+const cb = CL.clipboard(O, O, 860, 780);
+const rows = [['WNI, usia 21–60 tahun', 2.0], ['Karyawan tetap, kerja min. 1 tahun', 4.2], ['Penghasilan tetap, min. setara UMP', 7.8], ['Sertifikat a.n. sendiri / pasangan', 9.9]];
+const R = rows.map(([tx, at], i) => { const G = g(cb); tf(G, 0, -200 + i * 140);
+  el('rect', { x: -360, y: -52, width: 720, height: 104, rx: 22, fill: '#F2FAF8' }, G);
+  const ck = CL.check(G, O, 30); tf(ck.g, -310, 0);
+  const tx2 = el('text', { x: -260, y: 13, 'font-family': 'Poppins', 'font-weight': 700, 'font-size': 33, fill: C.ink }, G); tx2.textContent = tx;
+  return { G, ck, at }; });
+const mag = CL.magnifier(O, O, 0.8);
+const cal = CL.calendar(O, O, 150, 160, '1');
+const cn = CL.coin(O, O, 44);
+const sc = CL.scroll(O, O, 0.8);
+const kick = CL.kicker(P, 'cek syaratnya');
+const T = CL.title(P, 'Syarat <e>take over</e> ✅');
+const N = CL.sub(P, '⚠ Status PPJB belum bisa diproses', 1460, 'note');
+function render(t) {
+  kick.set(t, 0.1); T.set(t, 0.2);
+  const cp = seg(t, 0.2, 0.8, 'back.out(1.3)');
+  const i0 = idle(t, 0, 6);
+  tf(cb, 540, mix(2300, 1010, cp) + i0.y, i0.r * 0.3, 1);
+  let my = -200, mx = -300;
+  R.forEach((r, i) => { const p = seg(t, r.at, 0.4, 'back.out(1.6)'); r.G.setAttribute('opacity', p > 0 ? 1 : 0);
+    r.G.setAttribute('transform', `translate(${(1 - p) * -40},${-200 + i * 140})`); r.ck.set(seg(t, r.at + 0.35, 0.4));
+    if (t >= r.at - 0.2) { my = -200 + i * 140; mx = -300 + 560 * seg(t, r.at, 1.6, 'power1.inOut'); } });
+  tf(mag, 900 + Math.sin(t * 3) * 14, 1010 + i0.y + my + 20, -10, 0.75); show(mag, seg(t, 1.6, 0.3));
+  tf(cal.g, 150, 560 + idle(t, 1, 8).y, -8, pop(t, 0.6)); show(cal.g, pop(t, 0.6));
+  tf(cn, 960, 600 + idle(t, 2, 8).y, 0, pop(t, 0.8)); show(cn, pop(t, 0.8));
+  tf(sc, 920, 1470 + idle(t, 1.5, 8).y, -12, pop(t, 1.0)); show(sc, pop(t, 1.0));
+  N.set(t, 11.6);
+}
+
+window.__timelines["main"] = S.play(t => { P.tick(t); render(t); }, { loop: false });
+</script></body></html>

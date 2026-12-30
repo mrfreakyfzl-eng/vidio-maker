@@ -1,0 +1,20 @@
+{
+ "v": 2,
+ "at": "2026-12-30 03:31:16",
+ "file": "out/pindah-kpr-tenang-v002.mp4",
+ "duration": 90.0,
+ "quality": "draft",
+ "built": [],
+ "failed": [],
+ "changed": [
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7"
+ ],
+ "audio_changed": true,
+ "note": "v002: animasi 7 babak (clay 2.5D)"
+}

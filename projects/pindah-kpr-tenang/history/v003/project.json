@@ -1,0 +1,546 @@
+{
+  "title": "Pindah KPR, Pasti Tenang Sampai Lunas",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "style": "Motion graphic 2.5D clay, putih ke tosca muda, emas",
+  "tts": {
+    "engine": "edge",
+    "voice": "id-ID-ArdiNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "fx": "clean",
+    "fit": true,
+    "clone": "voices/suara-saya/ref.wav",
+    "fallback": {
+      "engine": "mbrola",
+      "voice": "mb-id1",
+      "speed": 176,
+      "pitch_base": 55,
+      "fx": "clean",
+      "deep_pitch": 0.93,
+      "fit": true,
+      "clone": "voices/suara-saya/ref.wav"
+    },
+    "say": {
+      "fixed rate": "fiks ret",
+      "Fixed rate": "Fiks ret",
+      "floating": "flo ting",
+      "Floating": "Flo ting",
+      "UMP": "U M P",
+      "@pulangkerumahid": "pulang ke rumah id",
+      "21": "dua puluh satu",
+      "60": "enam puluh",
+      "1 tahun": "satu tahun",
+      "take over": "teik ofer",
+      "margin": "marjin",
+      "joint income": "join inkam",
+      "WhatsApp": "wotsap"
+    }
+  },
+  "captions": {
+    "on": true,
+    "style": "ass",
+    "words": 14,
+    "chars": 40,
+    "clauses": true,
+    "size": 0.033,
+    "y": 0.844,
+    "font": "media/fonts/Poppins-Bold.ttf",
+    "family": "Poppins",
+    "color": "#FFFFFF",
+    "outline": "#0B5F5B",
+    "outline_w": 6,
+    "highlight_color": "#F7A81B",
+    "highlight": [
+      "naik lagi",
+      "biaya di awal",
+      "fixed rate",
+      "floating",
+      "naik",
+      "take over",
+      "murabahah",
+      "disepakati di awal",
+      "pasti",
+      "hingga lunas",
+      "kabar baiknya",
+      "diangsur",
+      "lebih ringan",
+      "Syaratnya",
+      "21 sampai 60 tahun",
+      "minimal 1 tahun",
+      "UMP",
+      "sendiri atau pasangan",
+      "dokumennya",
+      "joint income",
+      "gratis",
+      "WhatsApp",
+      "@pulangkerumahid"
+    ],
+    "italic": [
+      "fixed rate",
+      "floating",
+      "joint income"
+    ]
+  },
+  "music": {
+    "file": "media/music/warm.wav",
+    "gain": -19,
+    "duck": true,
+    "duck_ratio": 6
+  },
+  "scenes": [
+    {
+      "id": "b1",
+      "title": "Hook",
+      "type": "Motion 2.5D",
+      "note": "// pernah ngalamin?",
+      "dur": 7,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/b1"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.3,
+            "text": "Cicilan KPR naik lagi?",
+            "mood": {
+              "rate": 0,
+              "pitch": 8
+            }
+          },
+          {
+            "at": 2.8,
+            "text": "Atau... ragu pindah karena biaya di awal?",
+            "mood": {
+              "rate": -3,
+              "pitch": 4
+            }
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/flip.wav",
+          "at": 0.2
+        },
+        {
+          "name": "media/sfx/flip.wav",
+          "at": 0.5
+        },
+        {
+          "name": "media/sfx/flip.wav",
+          "at": 0.8
+        },
+        {
+          "name": "ding",
+          "at": 0.9,
+          "rate": 0.8
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 1.0
+        }
+      ]
+    },
+    {
+      "id": "b2",
+      "title": "Masalah",
+      "type": "Motion 2.5D",
+      "note": "// yang sering terjadi",
+      "dur": 13,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/b2"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.4,
+            "text": "Banyak KPR memakai fixed rate di awal, lalu berubah jadi floating.",
+            "mood": {
+              "rate": 0,
+              "pitch": 0
+            }
+          },
+          {
+            "at": 5.6,
+            "text": "Saat suku bunga naik, cicilan ikut naik.",
+            "mood": {
+              "rate": -3,
+              "pitch": -3
+            }
+          },
+          {
+            "at": 9.2,
+            "text": "Belum lagi biaya di awal, yang bikin mikir dua kali.",
+            "mood": {
+              "rate": 0,
+              "pitch": 2
+            }
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 0.4
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 1.2
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 5.3
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 9.3
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 9.6
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 9.9
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 10.2
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 9.6
+        }
+      ]
+    },
+    {
+      "id": "b3",
+      "title": "Keunggulan 1",
+      "type": "Motion 2.5D",
+      "note": "// keunggulan 1",
+      "dur": 16,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/b3"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.5,
+            "text": "Dengan take over ke KPR syariah akad murabahah, harga dan margin disepakati di awal.",
+            "mood": {
+              "rate": -3,
+              "pitch": 2
+            }
+          },
+          {
+            "at": 7.8,
+            "text": "Jadi angsuranmu pasti... sama setiap bulan, hingga lunas.",
+            "mood": {
+              "rate": -6,
+              "pitch": 5
+            }
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 0.3
+        },
+        {
+          "name": "media/sfx/padlock.wav",
+          "at": 8.15
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 8.3
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 8.8
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 10.5
+        }
+      ]
+    },
+    {
+      "id": "b4",
+      "title": "Keunggulan 2",
+      "type": "Motion 2.5D",
+      "note": "// keunggulan 2",
+      "dur": 14,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/b4"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.4,
+            "text": "Satu lagi kabar baiknya:",
+            "mood": {
+              "rate": 3,
+              "pitch": 6
+            }
+          },
+          {
+            "at": 2.4,
+            "text": "biaya di awal dapat diangsur, sepanjang tenor pembiayaan.",
+            "mood": {
+              "rate": -3,
+              "pitch": 3
+            }
+          },
+          {
+            "at": 8.6,
+            "text": "Pindah ke syariah jadi lebih ringan di awal.",
+            "mood": {
+              "rate": 0,
+              "pitch": 4
+            }
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 0.5
+        },
+        {
+          "name": "media/sfx/shuffle.wav",
+          "at": 2.6
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 3.2
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 3.8
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 4.4
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 5.0
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 8.7
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "title": "Syarat",
+      "type": "Motion 2.5D",
+      "note": "// cek syaratnya",
+      "dur": 14,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/b5"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.4,
+            "text": "Syaratnya:",
+            "mood": {
+              "rate": 12,
+              "pitch": 3
+            }
+          },
+          {
+            "at": 2.0,
+            "text": "WNI usia 21 sampai 60 tahun, karyawan tetap dengan masa kerja minimal 1 tahun,",
+            "mood": {
+              "rate": 0,
+              "pitch": 0
+            }
+          },
+          {
+            "at": 7.8,
+            "text": "penghasilan tetap minimal setara UMP, dan sertifikat sudah atas nama sendiri atau pasangan.",
+            "mood": {
+              "rate": 0,
+              "pitch": 0
+            }
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 0.2
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 2.35
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 4.55
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 8.15
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 10.25
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "title": "Dokumen",
+      "type": "Motion 2.5D",
+      "note": "// siapkan dokumennya",
+      "dur": 16,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/b6"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.4,
+            "text": "Lalu, siapkan dokumennya:",
+            "mood": {
+              "rate": 0,
+              "pitch": 3
+            }
+          },
+          {
+            "at": 2.4,
+            "text": "data pribadi, data penghasilan, data rumah, dan data KPR lama.",
+            "mood": {
+              "rate": 0,
+              "pitch": 0
+            }
+          },
+          {
+            "at": 8.6,
+            "text": "Kalau memakai joint income, data pasangan juga ikut dilampirkan.",
+            "mood": {
+              "rate": -3,
+              "pitch": 2
+            }
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 2.2
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 3.2
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 4.5
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 5.5
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 2.8
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 3.8
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 5.1
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 6.1
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 8.5
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "title": "CTA",
+      "type": "Motion 2.5D",
+      "note": "// yuk mulai",
+      "dur": 10,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/b7"
+      },
+      "vo": {
+        "lines": [
+          {
+            "at": 0.4,
+            "text": "Mau tahu hitungannya?",
+            "mood": {
+              "rate": 0,
+              "pitch": 8
+            }
+          },
+          {
+            "at": 2.4,
+            "text": "Konsultasi dan simulasinya... gratis!",
+            "mood": {
+              "rate": 3,
+              "pitch": 6
+            }
+          },
+          {
+            "at": 5.4,
+            "text": "Chat kami di WhatsApp, atau DM @pulangkerumahid, sekarang!",
+            "mood": {
+              "rate": 5,
+              "pitch": 8
+            }
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 0.1
+        },
+        {
+          "name": "media/sfx/blip.wav",
+          "at": 0.8
+        },
+        {
+          "name": "media/sfx/blip.wav",
+          "at": 2.0
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 2.4
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 5.2
+        },
+        {
+          "name": "chime",
+          "at": 8.6
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/clay.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(media/fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(media/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Lora;font-style:italic;font-weight:400 700;src:url(media/fonts/Lora-Italic.ttf)}
+@font-face{font-family:Mono;font-weight:700;src:url(media/fonts/SpaceMono-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#10292A}
+.handle{position:absolute;left:64px;top:150px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:40px;padding:8px 24px 8px 10px;font-weight:700;font-size:26px;color:#0B7F7A;box-shadow:0 8px 22px rgba(11,79,76,.12)}
+.num{position:absolute;right:64px;top:162px;font-family:Mono;font-size:28px;color:#7C9090}
+.num b,.kick b{color:#F7A81B}
+.kick{position:absolute;left:64px;right:64px;text-align:center;font-family:Mono;font-size:30px;color:#7C9090;letter-spacing:1px}
+.ttl{position:absolute;left:64px;right:64px;text-align:center;font-weight:800;font-size:72px;line-height:1.12;letter-spacing:-2px;color:#10292A}
+.ttl .w{display:inline-block}
+.ttl .em{font-family:Lora;font-style:italic;font-weight:700;letter-spacing:0;background:linear-gradient(180deg,#FFCF5A,#F7A81B 55%,#D98A0B);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px}
+.ttl .red{font-family:Lora;font-style:italic;font-weight:700;letter-spacing:0;color:#D2554A;padding:0 4px}
+.ttl .big{font-size:1.4em;background:linear-gradient(180deg,#FFCF5A,#F7A81B 55%,#D98A0B);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #fff}
+.bigt{position:absolute;left:40px;right:40px;text-align:center;font-weight:800;line-height:1.02;letter-spacing:-2px;transform-origin:50% 40%}
+.bigt .gt{background:linear-gradient(100deg,#E8960A 0%,#F7A81B 36%,#FFD25E 46%,#FFE7A0 50%,#FFD25E 54%,#F7A81B 64%,#D98A0B 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #fff;filter:drop-shadow(0 5px 0 #B8730A) drop-shadow(0 12px 14px rgba(140,90,10,.3))}
+.sub{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;font-size:36px;line-height:1.3;color:#0B7F7A}
+.sub.note{font-size:30px;color:#D2554A;font-weight:700}
+.lbl{position:absolute;font-weight:700;font-size:34px;white-space:nowrap;transform:translate(-50%,-50%)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, seg = S.seg, mix = CL.mix, el = CL.el, g = CL.g, tf = CL.tf, C = CL.C, pop = CL.pop, idle = CL.idle;
+const P = CL.page(root, { num: '06', dur: 16, in: 'left', out: 'iris', seed: 13 });
+const O = P.obj;
+function show(e, p) { e.setAttribute('opacity', p > 0 ? Math.min(1, p * 1.5) : 0); }
+function label(html, cls) { const d = document.createElement('div'); d.className = 'lbl ' + (cls || ''); d.innerHTML = html; P.txt.appendChild(d);
+  return { el: d, set(p, x, y) { d.style.opacity = Math.min(1, p * 1.5); d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.transform = `translate(-50%,-50%) scale(${0.6 + 0.4 * p})`; } }; }
+
+// DOKUMEN 0-16: four cream cards slide up into a 2x2 grid on each comma, green badges, joint-income note
+const spec = [
+  ['Data pribadi', 'KTP · KK · NPWP<br>Buku nikah', 2.2, 'id'],
+  ['Data penghasilan', 'SK karyawan tetap<br>Slip gaji 3 bulan<br>Rekening koran 3 bulan', 3.2, 'pay'],
+  ['Data rumah', 'SHM/SHGB · IMB/PBG<br>PBB', 4.5, 'home'],
+  ['Data KPR lama', 'Surat sisa pokok · SP3<br>Perjanjian kredit', 5.5, 'loan']];
+const POS = [[300, 780], [780, 780], [300, 1180], [780, 1180]];
+const cards = spec.map(([tt, det, at, ic], i) => {
+  const G = g(O); CL.box(G, O, 450, 390, 40, 'cream', 'grey'); G.setAttribute('filter', O.url('sh'));
+  const I = g(G); tf(I, 0, -100);
+  if (ic === 'id') { CL.tray(I, O).setAttribute('transform', 'translate(0,40)'); CL.idcard(I, O, 0.9).setAttribute('transform', 'translate(0,-10) rotate(-6) scale(0.9)'); }
+  if (ic === 'pay') { CL.envelope(I, O, 0.8).setAttribute('transform', 'translate(-50,0) scale(0.8)'); CL.idcard(I, O, 0.7).setAttribute('transform', 'translate(50,-20) rotate(8) scale(0.7)'); CL.coin(I, O, 26).setAttribute('transform', 'translate(110,30)'); }
+  if (ic === 'home') { CL.house(I, O, 0.42).g.setAttribute('transform', 'translate(-60,60)'); CL.scroll(I, O, 0.5).setAttribute('transform', 'translate(80,10) rotate(-10)'); }
+  if (ic === 'loan') { CL.folder(I, O, 'grey', 0.6).setAttribute('transform', 'translate(-90,10) scale(0.6)'); CL.folder(I, O, 'teal', 0.6).setAttribute('transform', 'translate(90,10) scale(0.6)');
+    el('path', { d: 'M -30,-6 H 26 M 12,-20 L 30,-6 L 12,8', stroke: C.gold, 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, I); }
+  el('text', { y: 20, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 38, fill: C.ink }, G).textContent = tt;
+  det.split('<br>').forEach((l, k) => el('text', { y: 70 + k * 38, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 600, 'font-size': 27, fill: '#4D6767' }, G).textContent = l);
+  const ck = CL.check(G, O, 30); tf(ck.g, 180, -150);
+  return { G, ck, at, x: POS[i][0], y: POS[i][1] };
+});
+const nt = g(O); CL.box(nt, O, 820, 150, 40, 'cream', 'grey'); nt.setAttribute('filter', O.url('sh'));
+el('text', { y: -10, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 40, fill: C.ink }, nt).textContent = 'Joint income? 👫';
+el('text', { y: 42, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 600, 'font-size': 32, fill: '#0B7F7A' }, nt).textContent = 'Data pasangan ikut dilampirkan';
+const kick = CL.kicker(P, 'siapkan dokumennya');
+const T = CL.title(P, 'Dokumen yang<br><e>disiapkan</e> 📂');
+function render(t) {
+  kick.set(t, 0.1); T.set(t, 0.3);
+  const dim = 0;
+  cards.forEach((c, i) => { const p = seg(t, c.at, 0.6, 'back.out(1.5)'); const id = idle(t, i * 0.7, 6);
+    tf(c.G, c.x, mix(2200, c.y, p) + id.y, id.r * 0.5, 1); c.G.setAttribute('opacity', (p > 0 ? 1 : 0) * (1 - 0.35 * dim)); c.ck.set(seg(t, c.at + 0.6, 0.4));
+    tf(c.ck.g, 180, -150, 0, Math.max(0.01, pop(t, c.at + 0.55, 0.3))); });
+  const np = pop(t, 8.5, 0.55); tf(nt, 540, 1470 + Math.sin(t * 2.4) * 6, -1, Math.max(0.01, np)); show(nt, np);
+}
+
+window.__timelines["main"] = S.play(t => { P.tick(t); render(t); }, { loop: false });
+</script></body></html>

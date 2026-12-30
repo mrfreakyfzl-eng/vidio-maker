@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/clay.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(media/fonts/Poppins-Medium.ttf)}
+@font-face{font-family:Poppins;font-weight:600;src:url(media/fonts/Poppins-SemiBold.ttf)}
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Lora;font-style:italic;font-weight:400 700;src:url(media/fonts/Lora-Italic.ttf)}
+@font-face{font-family:Mono;font-weight:700;src:url(media/fonts/SpaceMono-Bold.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#fff}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif;color:#10292A}
+.handle{position:absolute;left:64px;top:150px;display:flex;align-items:center;gap:12px;background:#fff;border-radius:40px;padding:8px 24px 8px 10px;font-weight:700;font-size:26px;color:#0B7F7A;box-shadow:0 8px 22px rgba(11,79,76,.12)}
+.num{position:absolute;right:64px;top:162px;font-family:Mono;font-size:28px;color:#7C9090}
+.num b,.kick b{color:#F7A81B}
+.kick{position:absolute;left:64px;right:64px;text-align:center;font-family:Mono;font-size:30px;color:#7C9090;letter-spacing:1px}
+.ttl{position:absolute;left:64px;right:64px;text-align:center;font-weight:800;font-size:72px;line-height:1.12;letter-spacing:-2px;color:#10292A}
+.ttl .w{display:inline-block}
+.ttl .em{font-family:Lora;font-style:italic;font-weight:700;letter-spacing:0;background:linear-gradient(180deg,#FFCF5A,#F7A81B 55%,#D98A0B);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 4px}
+.ttl .red{font-family:Lora;font-style:italic;font-weight:700;letter-spacing:0;color:#D2554A;padding:0 4px}
+.ttl .big{font-size:1.4em;background:linear-gradient(180deg,#FFCF5A,#F7A81B 55%,#D98A0B);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #fff}
+.bigt{position:absolute;left:40px;right:40px;text-align:center;font-weight:800;line-height:1.02;letter-spacing:-2px;transform-origin:50% 40%}
+.bigt .gt{background:linear-gradient(100deg,#E8960A 0%,#F7A81B 36%,#FFD25E 46%,#FFE7A0 50%,#FFD25E 54%,#F7A81B 64%,#D98A0B 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #fff;filter:drop-shadow(0 5px 0 #B8730A) drop-shadow(0 12px 14px rgba(140,90,10,.3))}
+.sub{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;font-size:36px;line-height:1.3;color:#0B7F7A}
+.sub.note{font-size:30px;color:#D2554A;font-weight:700}
+.lbl{position:absolute;font-weight:700;font-size:34px;white-space:nowrap;transform:translate(-50%,-50%)}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="13" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, seg = S.seg, mix = CL.mix, el = CL.el, g = CL.g, tf = CL.tf, C = CL.C, pop = CL.pop, idle = CL.idle;
+const P = CL.page(root, { num: '02', dur: 13, in: 'left', out: null, seed: 5 });
+const O = P.obj;
+function show(e, p) { e.setAttribute('opacity', p > 0 ? Math.min(1, p * 1.5) : 0); }
+function label(html, cls) { const d = document.createElement('div'); d.className = 'lbl ' + (cls || ''); d.innerHTML = html; P.txt.appendChild(d);
+  return { el: d, set(p, x, y) { d.style.opacity = Math.min(1, p * 1.5); d.style.left = x + 'px'; d.style.top = y + 'px'; d.style.transform = `translate(-50%,-50%) scale(${0.6 + 0.4 * p})`; } }; }
+
+// MASALAH 0-13: chart card; teal straight line becomes a moving red wave; labels; cicilan naik arrow; coins drop and wobble; cream card "Biaya di awal"
+const card = g(O); CL.box(card, O, 900, 500, 44, 'white', 'grey'); card.setAttribute('filter', O.url('sh'));
+for (let k = 0; k < 4; k++) el('path', { d: `M -400,${-150 + k * 100} H 400`, stroke: '#E6F0EE', 'stroke-width': 4 }, card);
+const flat = el('path', { d: '', stroke: C.teal, 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round' }, card);
+const wave = el('path', { d: '', stroke: C.red, 'stroke-width': 16, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, card);
+const up = CL.arrowUp(O, O, 0.55);
+const stk = CL.stack(O, O, 8, 58);
+const fallers = [0, 1, 2, 3, 4].map(() => CL.coin(O, O, 34));
+const bc = g(O); CL.box(bc, O, 420, 120, 34, 'cream', 'grey');
+el('text', { y: 18, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 44, fill: C.ink }, bc).textContent = 'Biaya di awal 💸';
+const qs = [0, 1].map(() => CL.qbubble(O, O, 0.7));
+const lf = label('<span style="font-family:Lora;font-style:italic;color:#0B7F7A">Fixed rate</span>');
+const lv = label('<span style="font-family:Lora;font-style:italic;color:#D2554A">Floating</span>');
+const ln = label('<span style="color:#D2554A">cicilan naik</span>');
+const kick = CL.kicker(P, 'yang sering terjadi');
+const T = CL.title(P, '<e>Fixed rate</e> di awal,<br>lalu <r>floating</r>');
+const X0 = -380, XM = -40, X1 = 380;
+function render(t) {
+  kick.set(t, 0.1); T.set(t, 0.2);
+  const i0 = idle(t, 0, 7);
+  const cy = 960 + i0.y;
+  tf(card, 540, cy, i0.r * 0.4, pop(t, 0, 0.5));
+  const d1 = seg(t, 0.4, 0.8, 'power2.inOut'), d2 = seg(t, 1.2, 0.8, 'power2.inOut');
+  flat.setAttribute('d', `M ${X0},60 H ${mix(X0, XM, d1)}`);
+  const amp = 50 + 60 * seg(t, 5.1, 1.5);
+  let w = `M ${XM},60`;
+  const xe = mix(XM, X1, d2);
+  for (let x = XM; x <= xe; x += 8) w += ` L ${x},${60 - Math.sin((x - XM) / 46 - t * 4) * amp * Math.min(1, (x - XM) / 60) - (x - XM) * 0.25 * seg(t, 5.1, 1.5)}`;
+  wave.setAttribute('d', d2 > 0 ? w : '');
+  lf.set(seg(t, 1.0, 0.4, 'back.out(2)'), 540 + (X0 + XM) / 2, cy - 150);
+  lv.set(seg(t, 1.8, 0.4, 'back.out(2)'), 540 + (XM + X1) / 2 + 20, cy - 150);
+  const upp = pop(t, 5.3); tf(up, 900, cy - 30 + Math.sin(t * 4) * 8, 10, 1); show(up, upp);
+  ln.set(seg(t, 5.6, 0.4, 'back.out(2)'), 860, cy + 210);
+  // biaya di awal: coins drop one by one, then wobble
+  const gone = Math.floor(5 * seg(t, 9.0, 1.2, 'none'));
+  const sp2 = pop(t, 1.5, 0.6);
+  tf(stk.g, 840, 1440 + idle(t, 1, 5).y, 0, Math.max(0.01, sp2)); stk.set({ t, n: 8 - gone, wob: 0.6 + seg(t, 9.0, 0.3) });
+  fallers.forEach((f, i) => { const u = t - 9.0 - i * 0.24; show(f, u > 0 && u < 1.2 ? 1 : 0); tf(f, 840 + (i % 2 ? 1 : -1) * u * 140, 1440 - (7 - i) * 17 + u * u * 700, u * 300, 1); });
+  const bp = pop(t, 9.1); tf(bc, 330, 1330 + Math.sin(t * 2.6) * 6, -2, Math.max(0.01, bp)); show(bc, bp);
+  qs.forEach((q, i) => { const p = pop(t, 10.2 + i * 0.3); tf(q, [180, 620][i], [1230, 1250][i] + Math.sin(t * 3 + i) * 10, 0, Math.max(0.01, p)); show(q, p); });
+}
+
+window.__timelines["main"] = S.play(t => { P.tick(t); render(t); }, { loop: false });
+</script></body></html>
