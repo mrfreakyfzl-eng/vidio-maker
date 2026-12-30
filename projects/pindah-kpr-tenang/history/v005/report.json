@@ -1,0 +1,28 @@
+{
+ "v": 5,
+ "at": "2026-12-30 05:13:42",
+ "file": "out/pindah-kpr-tenang-v005.mp4",
+ "duration": 90.0,
+ "quality": "high",
+ "built": [
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7"
+ ],
+ "failed": [],
+ "changed": [
+  "b1",
+  "b2",
+  "b3",
+  "b4",
+  "b5",
+  "b6",
+  "b7"
+ ],
+ "audio_changed": false,
+ "note": "v005: final, subtitle tanpa kata yatim"
+}

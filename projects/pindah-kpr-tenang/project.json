@@ -81,7 +81,8 @@
       "fixed rate",
       "floating",
       "joint income"
-    ]
+    ],
+    "no_orphan": true
   },
   "music": {
     "file": "media/music/warm.wav",

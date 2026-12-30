@@ -684,6 +684,9 @@ def caption_chunks(text, words_per, start, length, max_chars=0, clauses=False):
         cur.append(w)
     if cur:
         chunks.append(' '.join(cur))
+    # no orphan: a short last piece ("awal?") joins the piece before it
+    if clauses and len(chunks) > 1 and (len(chunks[-1]) <= 8 or len(chunks[-1].split()) == 1):
+        chunks[-2:] = [chunks[-2] + ' ' + chunks[-1]]
     total = sum(len(c) + 1 for c in chunks) or 1
     out, t = [], start
     for c in chunks:
