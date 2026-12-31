@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=1080, height=1920">
+<script src="gsap.min.js"></script><script src="studio.js"></script><script src="media/rig/jp.js"></script>
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(media/fonts/Poppins-Bold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;src:url(media/fonts/Poppins-ExtraBold.ttf)}
+@font-face{font-family:Poppins;font-weight:800 900;font-style:italic;src:url(media/fonts/Poppins-ExtraBoldItalic.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#FFF4E0}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Poppins,sans-serif}
+.hl{position:absolute;left:64px;right:64px;top:250px;z-index:20;text-align:center;font-weight:800;font-size:72px;line-height:1.14;color:#fff;
+ text-shadow:4px 0 #0B4F4C,-4px 0 #0B4F4C,0 4px #0B4F4C,0 -4px #0B4F4C,3px 3px #0B4F4C,-3px 3px #0B4F4C,3px -3px #0B4F4C,-3px -3px #0B4F4C,0 10px 22px rgba(0,0,0,.28)}
+.hl .w{display:inline-block}
+.hl .g{color:#F7A81B}
+.handle{position:absolute;right:36px;top:150px;z-index:30;font-weight:700;font-size:28px;color:#fff;background:rgba(11,79,76,.45);padding:6px 18px;border-radius:30px;letter-spacing:.02em}
+.chip{position:absolute;z-index:22;font-weight:800;font-size:46px;color:#0B4F4C;background:#FFF8EA;border:6px solid #00A39D;border-radius:44px;padding:8px 30px;white-space:nowrap;transform-origin:50% 50%;box-shadow:0 10px 24px rgba(11,79,76,.18)}
+.foot{position:absolute;left:90px;right:90px;z-index:20;text-align:center;font-weight:700;font-size:24px;line-height:1.35;color:#0B4F4C}
+.shine{text-shadow:none;background:linear-gradient(100deg,#E8960A 0%,#F7A81B 36%,#FFD25E 46%,#FFE7A0 50%,#FFD25E 54%,#F7A81B 64%,#D98A0B 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:3px #fff;filter:drop-shadow(0 4px 0 #0B4F4C) drop-shadow(0 10px 14px rgba(0,0,0,.25))}
+</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7.3" data-width="1080" data-height="1920"></div>
+<script>
+window.__timelines = window.__timelines || {};
+const S = STUDIO, root = S.root, seg = S.seg, mix = S.mix, C = JP.C, el = JP.el, gg = JP.g, tf = JP.tf;
+const TEAL = '#00A39D', TEALD = '#0B7F7A', GOLD = '#F7A81B', CREAM = '#FFF8EA', RED = '#D2554A', INK = '#0B4F4C';
+function H(text, tIn, tOut, style) { const h = JP.headline(root, '', text, style); return { el: h.el, set: t => h.set(t, tIn, tOut) }; }
+function chip(html, x, y, style) { const d = document.createElement('div'); d.className = 'chip'; d.innerHTML = html; if (style) d.style.cssText += style; root.appendChild(d);
+  return { el: d, set(p, o) { o = o || {}; d.style.opacity = Math.min(1, p * 1.6); d.style.left = (o.x == null ? x : o.x) + 'px'; d.style.top = (o.y == null ? y : o.y) + 'px';
+    d.style.transform = `translate(-50%,-50%) scale(${0.5 + 0.5 * p}) rotate(${o.r || 0}deg)`; } }; }
+function pop(t, t0, d) { return seg(t, t0, d || 0.45, 'back.out(2.2)'); }
+function show(e, p) { e.setAttribute('opacity', p > 0 ? Math.min(1, p * 1.5) : 0); }
+function shineAt(e, t) { e.style.backgroundPosition = `${mix(130, -30, Math.min(1, ((t % 2) / 2) * 1.6))}% 0`; }
+// ---------------------------------------------------------------- the people (same look in every scene)
+function nisa(P) { const p = JP.person(P, 'x', { hijab: TEAL, top: '#FBFAF6', bottom: '#E9D6B4', shoes: '#7A5A43', skin: '#F1C6A0', skinD: '#DDA982', blouse: true }); return p; }
+function adi(P) {
+  const p = JP.person(P, 'x', { hair: '#2B2420', top: '#7A4A2A', batik: true, bottom: '#33343D', shoes: '#3A2A20', skin: '#D9A47E', skinD: '#C28B66' });
+  for (const sx of [-1, 1]) el('path', { d: `M ${sx * 74},-6 Q ${sx * 80},-40 ${sx * 62},-58 Q ${sx * 70},-30 ${sx * 66},-4 Z`, fill: '#B9B3AC' }, p.head);
+  el('path', { d: 'M -24,26 Q -12,19 0,24 Q 12,19 24,26', stroke: '#3A302B', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round' }, p.head);
+  return p;
+}
+function budi(P) {
+  const p = JP.person(P, 'x', { hair: '#1F1A18', glasses: true, top: TEAL, tee: true, bottom: '#E5D1AD', shoes: '#5A4030', skin: '#E0AE88', skinD: '#C9946E' });
+  const body = p.root.firstChild;
+  el('path', { d: 'M -34,-328 L 0,-292 L 34,-328 L 20,-338 L 0,-312 L -20,-338 Z', fill: TEALD }, body);
+  el('path', { d: 'M 0,-296 L 0,-250', stroke: TEALD, 'stroke-width': 5 }, body);
+  for (const a of p.arms) el('rect', { x: -16, y: -6, width: 32, height: 46, rx: 14, fill: TEAL }, a.sh);
+  return p;
+}
+// a person standing (or talking) with idle life; o: {talk, happy, brow, armL, armR, nod, tilt, look, flip, lean, hop}
+function live(p, t, x, y, s, seed, o) {
+  o = o || {};
+  p.set(Object.assign({ x, y: y + Math.sin(t * 2.2 + seed) * 2, s, blink: JP.blink(t, seed), mouth: o.talk ? JP.talk(t + seed, true) : 0.04,
+    happy: 1, nod: Math.sin(t * 1.7 + seed) * 2 + (o.talk ? Math.sin(t * 5.1) * 2 : 0), tilt: Math.sin(t * 1.1 + seed) * 2,
+    armL: [10 + Math.sin(t * 1.3 + seed) * 3, 10], armR: [10 + Math.sin(t * 1.5 + seed) * 3, 10] }, o));
+}
+// ---------------------------------------------------------------- the housing complex at golden hour
+function sky(P) {
+  const id = 'sk' + Math.round(Math.random() * 1e6);
+  el('defs', {}, P, `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9ADCD5"/><stop offset=".45" stop-color="#FFE6B0"/><stop offset="1" stop-color="#FFF3D6"/></linearGradient>
+    <radialGradient id="${id}s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#FFF6C8" stop-opacity=".95"/><stop offset=".35" stop-color="#FFE08A" stop-opacity=".5"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>`);
+  el('rect', { x: -1400, y: -600, width: 4000, height: 2200, fill: `url(#${id})` }, P);
+  el('circle', { cx: 1000, cy: 300, r: 420, fill: `url(#${id}s)` }, P);
+  el('circle', { cx: 1000, cy: 300, r: 70, fill: '#FFF4CF' }, P);
+}
+function fence(P, x0, x1, y) {
+  const G = gg(P);
+  for (const yy of [-36, -80]) el('rect', { x: x0, y: y + yy, width: x1 - x0, height: 12, rx: 6, fill: '#fff' }, G);
+  for (let x = x0; x <= x1; x += 44) { el('path', { d: `M ${x - 11},${y} V ${y - 98} L ${x},${y - 112} L ${x + 11},${y - 98} V ${y} Z`, fill: '#fff' }, G); el('path', { d: `M ${x + 5},${y} V ${y - 98}`, stroke: '#000', 'stroke-opacity': 0.06, 'stroke-width': 6 }, G); }
+  return G;
+}
+function shrub(P, x, y, k) { const G = gg(P); tf(G, x, y, 0, k || 1);
+  for (const [a, b, r, c] of [[-40, -10, 44, C.leafD], [0, -30, 56, C.leaf], [44, -8, 42, C.leafD], [18, -48, 34, '#6BBF62']]) el('circle', { cx: a, cy: b, r, fill: c }, G);
+  for (const [a, b, c] of [[-30, -40, GOLD], [30, -56, '#fff'], [-6, -66, '#F28AA0']]) el('circle', { cx: a, cy: b, r: 7, fill: c }, G); return G; }
+// world: wide neighbourhood; houses of Pak Adi (left) and Pak Budi (right). Ground line y = 1240.
+function komplek(P, o) {
+  o = o || {}; const W = gg(P);
+  for (const [x, y, k, c] of [[-520, 1100, .38, '#F2DDBE'], [-260, 1080, .3, '#F7E6CC'], [1340, 1100, .38, '#F2DDBE'], [1600, 1080, .3, '#F7E6CC'], [540, 1060, .26, '#F7E6CC']]) {
+    const h = JP.house(W, { wall: c, roof: '#7CC5BE' }); tf(h.root, x, y, 0, k); h.root.setAttribute('opacity', 0.85); }
+  JP.tree(W, -120, 1180, 1.1); JP.tree(W, 1200, 1180, 1.15); JP.tree(W, 540, 1120, .7);
+  el('rect', { x: -1400, y: 1180, width: 4000, height: 140, fill: '#A9D27E' }, W);
+  const houses = [];
+  for (const hx of [270, 810]) { const h = JP.house(W, {}); tf(h.root, hx, 1240, 0, 0.66); houses.push(h);
+    el('rect', { x: hx - 190, y: 1240, width: 380, height: 22, rx: 6, fill: '#EFE2C8' }, W); }
+  el('rect', { x: -1400, y: 1262, width: 4000, height: 70, fill: '#93C66A' }, W);
+  for (const [x, k] of [[60, .8], [170, .7], [380, .75], [650, .8], [930, .7], [1030, .8]]) shrub(W, x, 1300, k);
+  fence(W, -600, 230, 1330); fence(W, 330, 750, 1330); fence(W, 850, 1700, 1330);
+  el('rect', { x: -1400, y: 1330, width: 4000, height: 24, fill: '#F4EDE0' }, W);
+  const id = 'rd' + Math.round(Math.random() * 1e6);
+  el('defs', {}, W, `<pattern id="${id}" width="120" height="60" patternUnits="userSpaceOnUse"><rect width="120" height="60" fill="#E7DCC5"/><rect x="4" y="4" width="112" height="24" rx="6" fill="#EFE5D1"/><rect x="-56" y="34" width="112" height="24" rx="6" fill="#EFE5D1"/><rect x="64" y="34" width="112" height="24" rx="6" fill="#EFE5D1"/></pattern>`);
+  el('rect', { x: -1400, y: 1354, width: 4000, height: 900, fill: `url(#${id})` }, W);
+  return { W, houses };
+}
+// camera on a world group: look at (x, y) with zoom s
+function cam(W, x, y, s, r) { W.setAttribute('transform', `translate(540,960) rotate(${r || 0}) scale(${s}) translate(${-x},${-y})`); }
+// floating dust
+function dust(P, n) { const ds = []; for (let i = 0; i < n; i++) ds.push(el('circle', { r: 3 + (i * 7) % 6, fill: '#FFF3C4', opacity: 0.6 }, P));
+  return { set(t) { ds.forEach((d, i) => { d.setAttribute('cx', (i * 211 + Math.sin(t * 0.6 + i) * 40 + 2000) % 1080); d.setAttribute('cy', ((i * 397) % 1500 + 200 - t * (10 + i % 5 * 4) + 3000) % 1500 + 150); d.setAttribute('opacity', 0.35 + 0.35 * Math.sin(t * 2 + i)); }); } }; }
+// soft floating "hologram" card
+function holo(P, w, h) { const G = gg(P);
+  el('rect', { x: -w / 2 + 8, y: -h / 2 + 16, width: w, height: h, rx: 36, fill: INK, opacity: 0.16 }, G);
+  el('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 36, fill: '#fff', opacity: 0.92, stroke: '#8FE0D8', 'stroke-width': 6 }, G);
+  el('path', { d: `M ${-w / 2 + 40},${-h / 2 + 12} H ${w / 2 - 40}`, stroke: '#fff', 'stroke-width': 6, 'stroke-linecap': 'round' }, G);
+  return G; }
+function coin(P, r) { const c = gg(P); r = r || 40; el('circle', { cy: 6, r, fill: C.goldD }, c); el('circle', { r, fill: GOLD }, c); el('circle', { r: r * 0.7, fill: 'none', stroke: '#FFE08A', 'stroke-width': 5 }, c);
+  el('path', { d: `M ${-r * 0.3},${r * 0.25} V 0 L 0,${-r * 0.3} L ${r * 0.3},0 V ${r * 0.25} Z`, fill: '#FFF4E0' }, c); return c; }
+function cash(P, col, colD) { const b = gg(P); el('rect', { x: -80, y: -44, width: 160, height: 88, rx: 12, fill: col, stroke: colD, 'stroke-width': 5 }, b); el('circle', { r: 22, fill: 'none', stroke: colD, 'stroke-width': 5 }, b); return b; }
+function sparkle(P, n, col) { const ps = []; for (let i = 0; i < n; i++) ps.push(el('path', { d: 'M 0,-22 L 6,-6 L 22,0 L 6,6 L 0,22 L -6,6 L -22,0 L -6,-6 Z', fill: col || '#FFE08A' }, P));
+  return { set(t, cx, cy, rad, op) { ps.forEach((p, i) => { const a = i / n * 6.283 + t * 0.4, k = 0.6 + 0.4 * Math.sin(t * 4 + i * 2);
+    tf(p, cx + Math.cos(a) * rad * (0.8 + 0.2 * Math.sin(i)), cy + Math.sin(a) * rad * 0.8, t * 40, k); p.setAttribute('opacity', (op == null ? 1 : op) * k); }); } }; }
+function confetti(P, n) { const cols = [GOLD, TEAL, '#8FD3CC', '#FFE08A', '#fff'], ps = [];
+  for (let i = 0; i < n; i++) ps.push({ e: el('rect', { x: -9, y: -5, width: 18, height: 10, rx: 3, fill: cols[i % 5] }, P), x: (i * 137) % 1080, v: 330 + (i * 53) % 260, ph: i, d: (i * 0.071) % 0.8 });
+  return { set(t, t0) { ps.forEach(q => { const u = t - t0 - q.d; if (u < 0) { q.e.setAttribute('opacity', 0); return; } q.e.setAttribute('opacity', 1);
+    tf(q.e, q.x + Math.sin(u * 3 + q.ph) * 40, 120 + u * q.v, u * 220 + q.ph * 30, 1, Math.cos(u * 7 + q.ph)); }); } }; }
+function tick(P, r) { const G = gg(P); el('circle', { r, fill: '#2FB566', stroke: '#fff', 'stroke-width': 4 }, G);
+  const m = el('path', { d: `M ${-r * .42},0 L ${-r * .1},${r * .32} L ${r * .45},${-r * .32}`, stroke: '#fff', 'stroke-width': r * .22, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'stroke-dasharray': r * 2 }, G);
+  return { g: G, set(p) { m.setAttribute('stroke-dashoffset', r * 2 * (1 - p)); } }; }
+function priceTag(P) { const G = gg(P);
+  el('path', { d: 'M -120,-70 H 120 Q 150,-70 150,-40 V 30 Q 150,60 120,60 H 22 L 0,92 L -22,60 H -120 Q -150,60 -150,30 V -40 Q -150,-70 -120,-70 Z', fill: CREAM, stroke: TEAL, 'stroke-width': 7 }, G);
+  el('path', { d: 'M -104,30 V -6 L -66,-40 L -28,-6 V 30 Z', fill: TEAL }, G); el('rect', { x: -76, y: 4, width: 20, height: 26, fill: '#fff' }, G);
+  el('text', { x: 50, y: 24, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 76, fill: GOLD, stroke: '#B86F05', 'stroke-width': 2 }, G).textContent = 'Rp';
+  return G; }
+// scene transitions drawn on top: 'whip' (motion streaks), 'wipe' (curved teal sweep), 'iris' (teal circle), 'fade' (cream)
+function trans(P) {
+  const G = gg(P); const wipe = el('path', { fill: '#BFE8E3' }, G), wipe2 = el('path', { fill: TEAL, opacity: .9 }, G), fadeR = el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#FFF3D6', opacity: 0 }, G);
+  const streaks = []; for (let i = 0; i < 14; i++) streaks.push(el('rect', { x: 0, y: 120 + i * 130, width: 0, height: 26 + (i % 3) * 14, rx: 14, fill: '#fff', opacity: 0 }, G));
+  const leftOf = (X) => `M -400,-100 L ${X},-100 Q ${X + 260},960 ${X},2020 L -400,2020 Z`, rightOf = (X) => `M ${X},-100 Q ${X + 260},960 ${X},2020 L 1600,2020 L 1600,-100 Z`;
+  const iris = (r) => `M 540,960 m ${-r},0 a ${r},${r} 0 1,0 ${2 * r},0 a ${r},${r} 0 1,0 ${-2 * r},0`;
+  return { set(t, D, inn, out) {
+    let w = '', w2 = '', f = 0, st = 0;
+    const pi = 1 - seg(t, 0, 0.4, 'power2.inOut'), po = seg(t, D - 0.4, 0.4, 'power2.inOut');
+    const one = (k, p, entering) => {
+      if (!p) return;
+      if (k === 'fade') f = Math.max(f, p);
+      if (k === 'whip') st = Math.max(st, p);
+      if (k === 'wipe') { if (entering) { const X = mix(1500, -500, p); w = rightOf(X); w2 = rightOf(X + 110); } else { const X = mix(-500, 1500, p); w = leftOf(X); w2 = leftOf(X - 110); } }
+      if (k === 'iris') { w = iris(1200 * p); w2 = iris(1080 * p); }
+    };
+    if (inn) one(inn, pi, true); if (out) one(out, po, false);
+    wipe.setAttribute('d', w); wipe2.setAttribute('d', w2); fadeR.setAttribute('opacity', f);
+    streaks.forEach((s, i) => { const len = 300 + (i * 97) % 500; s.setAttribute('opacity', st * 0.7); s.setAttribute('width', len * st); s.setAttribute('x', (i * 173) % 1080 - len * st / 2); });
+  } };
+}
+JP.handle(root);
+const D = 7.3, IN = null, OUT = 'fade';
+const TR = trans(JP.svgLayer(root, 40));
+
+// PAK BUDI at the dining table: same number every month, steady line to LUNAS
+const V = JP.svgLayer(root, 1);
+const G = gg(V);
+el('rect', { x: 0, y: 0, width: 1080, height: 1920, fill: '#F7E8CF' }, G);
+const win = gg(G); tf(win, 790, 760); win.setAttribute('opacity', 0);
+el('rect', { x: -180, y: -220, width: 360, height: 420, rx: 24, fill: '#FFE2A8', stroke: '#fff', 'stroke-width': 18 }, win);
+el('circle', { cx: 60, cy: -90, r: 60, fill: '#FFF4CF' }, win); el('path', { d: 'M 0,-220 V 200 M -180,-10 H 180', stroke: '#fff', 'stroke-width': 14 }, win);
+el('rect', { x: -240, y: -260, width: 76, height: 500, rx: 20, fill: TEAL }, win); el('rect', { x: 164, y: -260, width: 76, height: 500, rx: 20, fill: TEAL }, win);
+const pic = gg(G); tf(pic, 230, 620); el('rect', { x: -110, y: -90, width: 220, height: 180, rx: 14, fill: CREAM, stroke: GOLD, 'stroke-width': 12 }, pic); el('path', { d: 'M -56,40 V -4 L 0,-48 L 56,-4 V 40 Z', fill: TEAL }, pic);
+const Bd = budi(V);
+const table = gg(V); el('rect', { x: -40, y: 1330, width: 1160, height: 34, rx: 10, fill: '#A86F48' }, table); el('rect', { x: -40, y: 1364, width: 1160, height: 600, fill: '#8B5A3C' }, table);
+for (let k = 0; k < 4; k++) el('path', { d: `M -40,${1420 + k * 90} H 1120`, stroke: '#7A4E33', 'stroke-width': 6 }, table);
+const bookG = gg(V); const bL = el('path', { d: 'M 0,0 L -150,-14 L -150,70 L 0,84 Z', fill: '#fff', stroke: TEALD, 'stroke-width': 5 }, bookG); const bR = el('path', { d: 'M 0,0 L 150,-14 L 150,70 L 0,84 Z', fill: '#fff', stroke: TEALD, 'stroke-width': 5 }, bookG);
+const cover = el('path', { d: 'M 0,0 L 150,-14 L 150,70 L 0,84 Z', fill: TEAL }, bookG);
+for (let k = 0; k < 3; k++) el('path', { d: `M -130,${10 + k * 20} L -20,${18 + k * 20}`, stroke: '#CFE6E3', 'stroke-width': 6 }, bookG);
+const cup = gg(V); el('rect', { x: -32, y: -60, width: 64, height: 60, rx: 12, fill: '#fff' }, cup); el('path', { d: 'M 32,-46 q 24,0 24,16 q 0,16 -24,16', stroke: '#fff', 'stroke-width': 9, fill: 'none' }, cup); el('ellipse', { cx: 0, cy: -58, rx: 28, ry: 6, fill: '#C98A4B' }, cup);
+const steam = [0, 1].map(() => el('path', { d: 'M 0,0 q -12,-24 0,-48 q 12,-24 0,-48', stroke: '#fff', 'stroke-width': 6, fill: 'none' }, cup));
+// desk calendar: 12 months, same number, ticks one by one
+const cal = gg(V); el('rect', { x: -230, y: -190, width: 460, height: 380, rx: 30, fill: '#fff', stroke: TEAL, 'stroke-width': 8 }, cal); el('rect', { x: -230, y: -190, width: 460, height: 66, rx: 30, fill: TEAL }, cal);
+const ticks = [];
+for (let i = 0; i < 12; i++) { const c = gg(cal); tf(c, -165 + (i % 4) * 110, -80 + Math.floor(i / 4) * 92);
+  el('rect', { x: -48, y: -38, width: 96, height: 76, rx: 14, fill: '#EEF7F5' }, c);
+  el('text', { y: 4, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 26, fill: INK }, c).textContent = '3 jt';
+  const tk = tick(c, 15); tf(tk.g, 30, -26); ticks.push(tk); }
+// steady line to the LUNAS flag (screen space)
+const UI = JP.svgLayer(root, 3);
+const card = holo(UI, 900, 250); const gl = el('path', { d: '', stroke: '#7EE0D6', 'stroke-width': 26, fill: 'none', 'stroke-linecap': 'round', opacity: .45 }, card); const ln = el('path', { d: '', stroke: TEAL, 'stroke-width': 12, fill: 'none', 'stroke-linecap': 'round' }, card);
+const fl = gg(card); el('rect', { x: -4, y: -90, width: 8, height: 100, fill: INK }, fl); el('path', { d: 'M 4,-90 H 130 L 110,-62 L 130,-34 H 4 Z', fill: GOLD }, fl);
+el('text', { x: 62, y: -50, 'text-anchor': 'middle', 'font-family': 'Poppins', 'font-weight': 800, 'font-size': 28, fill: '#fff' }, fl).textContent = 'LUNAS';
+const hs = gg(card); el('path', { d: 'M -30,10 V -14 L 0,-40 L 30,-14 V 10 Z', fill: TEAL }, hs);
+const hl = document.createElement('div'); hl.className = 'hl'; hl.style.top = '250px'; hl.innerHTML = '<span class="shine" style="font-size:96px">Rp3 jt</span><br><span>tetap sampai lunas</span>'; root.appendChild(hl); const hls = hl.querySelector('.shine');
+const sp = sparkle(UI, 5);
+function render(t) {
+  const close = seg(t, 5.9, 0.5);
+  live(Bd, t, 300, 1590, 1.25, 5, { talk: t > 0.15 && t < 7.1, armL: [30, 80], armR: [30 + 10 * close, 80], happy: 1 });
+  tf(bookG, 330, 1300, 0, 1.1); cover.setAttribute('transform', `scale(${mix(1, -1, close)},1)`); show(cover, close > 0.5 ? 1 : 0);
+  tf(cup, 560, 1330); steam.forEach((s, i) => { const u = (t * 0.5 + i / 2) % 1; tf(s, -8 + i * 16, -66 - u * 30); s.setAttribute('opacity', 0.6 * Math.sin(u * Math.PI)); });
+  tf(cal, 780, 1120 + Math.sin(t * 2) * 6, -2, Math.max(0.01, pop(t, 0.2, 0.5) * 0.82));
+  ticks.forEach((k, i) => { const p = seg(t, 0.6 + i * 0.32, 0.25); k.set(p); tf(k.g, 30, -26, 0, Math.max(0.01, pop(t, 0.55 + i * 0.32, 0.25))); });
+  const kp = pop(t, 0.4, 0.5); tf(card, 540, 680 + Math.sin(t * 2) * 6, 0, Math.max(0.01, kp)); show(card, kp);
+  const dr = seg(t, 0.6, 1.6, 'power1.inOut'); const xe = -380 + 720 * dr; ln.setAttribute('d', `M -380,40 H ${xe}`); gl.setAttribute('d', `M -380,40 H ${xe}`);
+  tf(hs, -380, 34); const fp = pop(t, 2.15, 0.5); tf(fl, 360, 48, 0, Math.max(0.01, fp)); show(fl, fp);
+  sp.set(t, 900, 640, 120, fp);
+  const q = pop(t, 0.75, 0.5); hl.style.opacity = Math.min(1, q * 1.5); hl.style.transform = `scale(${0.8 + 0.2 * q})`; shineAt(hls, t);
+}
+
+window.__timelines["main"] = S.play(t => { render(t); TR.set(t, D, IN, OUT); }, { loop: false });
+</script></body></html>

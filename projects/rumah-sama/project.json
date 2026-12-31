@@ -1,0 +1,404 @@
+{
+  "title": "Rumahnya Sama, Cicilannya Beda",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "style": "Flat motion seperti Jalan Pulang / Tanggal Gajian: tosca, emas, krem; tokoh Nisa, Pak Adi, Pak Budi",
+  "tts": {
+    "engine": "none"
+  },
+  "captions": {
+    "on": true,
+    "style": "ass",
+    "words": 14,
+    "chars": 40,
+    "clauses": true,
+    "size": 0.04,
+    "y": 0.865,
+    "font": "media/fonts/Poppins-ExtraBold.ttf",
+    "family": "Poppins",
+    "color": "white",
+    "outline": "#0B5F5B",
+    "outline_w": 6,
+    "highlight_color": "#F7A81B",
+    "highlight": [
+      "cicilannya beda",
+      "dua setengah juta",
+      "tiga koma empat juta",
+      "riba",
+      "jual beli",
+      "disepakati di awal",
+      "tetap tiga juta",
+      "sampai lunas",
+      "dana sosial",
+      "adil",
+      "tenang",
+      "gratis",
+      "mau pindah"
+    ],
+    "no_orphan": true
+  },
+  "music": {
+    "file": "media/music/warm.wav",
+    "gain": -21,
+    "duck": true,
+    "duck_ratio": 7
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "title": "Hook: dua rumah sama",
+      "type": "ADEGAN",
+      "dur": 7.15,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/s1"
+      },
+      "vo": {
+        "file": "media/vo/01_nisa.wav",
+        "at": 0.15,
+        "text": "Dua tetangga, rumahnya sama, harganya sama… tapi nasib cicilannya beda. Kenapa, ya?"
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/birds.wav",
+          "at": 0,
+          "gain": -24
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 1.45,
+          "gain": -12
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 2.9,
+          "gain": -12
+        },
+        {
+          "name": "ding",
+          "at": 5.85,
+          "gain": -14
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 6.85,
+          "gain": -12
+        }
+      ],
+      "background": "Komplek perumahan sore, gaya flat"
+    },
+    {
+      "id": "s2",
+      "title": "Pak Adi: cicilan naik",
+      "type": "ADEGAN",
+      "dur": 13.3,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/s2"
+      },
+      "vo": {
+        "file": "media/vo/02_adi.wav",
+        "at": 0.15,
+        "text": "Awalnya cicilan saya dua setengah juta, ringan. Tahun keempat bunganya ikut pasar… naik jadi tiga koma empat juta! Utangnya sama, tambahannya jalan terus."
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/shuffle.wav",
+          "at": 0.2,
+          "gain": -14
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 6.85,
+          "gain": -12
+        },
+        {
+          "name": "ding",
+          "at": 7.3,
+          "gain": -14,
+          "rate": 0.8
+        },
+        {
+          "name": "ding",
+          "at": 7.8,
+          "gain": -15,
+          "rate": 0.7
+        },
+        {
+          "name": "media/sfx/pff.wav",
+          "at": 11.4,
+          "gain": -12
+        }
+      ],
+      "background": "Komplek perumahan sore, gaya flat"
+    },
+    {
+      "id": "s3",
+      "title": "Nisa: riba",
+      "type": "ADEGAN",
+      "dur": 5.65,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/s3"
+      },
+      "vo": {
+        "file": "media/vo/03_nisa.wav",
+        "at": 0.15,
+        "text": "Tambahan yang disyaratkan atas pinjaman uang… dalam Islam, itulah yang disebut riba."
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/shuffle.wav",
+          "at": 0.5,
+          "gain": -14
+        },
+        {
+          "name": "media/sfx/shuffle.wav",
+          "at": 1.7,
+          "gain": -15
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 2.5,
+          "gain": -14,
+          "rate": 0.7
+        },
+        {
+          "name": "media/sfx/ting.wav",
+          "at": 5.05,
+          "gain": -16
+        },
+        {
+          "name": "media/sfx/swish.wav",
+          "at": 5.3,
+          "gain": -13
+        }
+      ],
+      "background": "Komplek perumahan sore, gaya flat"
+    },
+    {
+      "id": "s4",
+      "title": "Pak Budi: akad jual beli",
+      "type": "ADEGAN",
+      "dur": 10.95,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/s4"
+      },
+      "vo": {
+        "file": "media/vo/04_budi.wav",
+        "at": 0.15,
+        "text": "Kalau saya, akadnya jual beli. Bank membeli rumahnya, lalu menjual ke saya dengan harga dan margin yang disepakati di awal. Allah menghalalkan jual beli dan mengharamkan riba."
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 2.45,
+          "gain": -15
+        },
+        {
+          "name": "media/sfx/shuffle.wav",
+          "at": 6.3,
+          "gain": -14
+        },
+        {
+          "name": "media/sfx/padlock.wav",
+          "at": 6.95,
+          "gain": -12
+        },
+        {
+          "name": "chime",
+          "at": 7.9,
+          "gain": -14
+        }
+      ],
+      "background": "Komplek perumahan sore, gaya flat"
+    },
+    {
+      "id": "s5",
+      "title": "Pak Budi: cicilan tetap",
+      "type": "ADEGAN",
+      "dur": 7.3,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/s5"
+      },
+      "vo": {
+        "file": "media/vo/05_budi.wav",
+        "at": 0.15,
+        "text": "Cicilan saya tetap tiga juta sampai lunas. Anggaran keluarga jadi gampang diatur, nggak deg-degan tiap ada kabar suku bunga."
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/check.wav",
+          "at": 0.6,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 0.92,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 1.24,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 1.56,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 1.88,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 2.2,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 2.52,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 2.84,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 3.16,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 3.48,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 3.8,
+          "gain": -18
+        },
+        {
+          "name": "media/sfx/check.wav",
+          "at": 4.12,
+          "gain": -18
+        },
+        {
+          "name": "ding",
+          "at": 2.15,
+          "gain": -13,
+          "rate": 1.12
+        }
+      ],
+      "background": "Komplek perumahan sore, gaya flat"
+    },
+    {
+      "id": "s6",
+      "title": "Nisa: sisi sosial",
+      "type": "ADEGAN",
+      "dur": 8.85,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/s6"
+      },
+      "vo": {
+        "file": "media/vo/06_nisa.wav",
+        "at": 0.15,
+        "text": "Di akad syariah, denda keterlambatan tidak jadi keuntungan bank, tapi disalurkan untuk dana sosial. Transaksinya adil, hati pun tenang."
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 2.6,
+          "gain": -17
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 3.0,
+          "gain": -17
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 3.4,
+          "gain": -17
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 3.8,
+          "gain": -17
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 4.2,
+          "gain": -17
+        },
+        {
+          "name": "media/sfx/cling.wav",
+          "at": 4.6,
+          "gain": -17
+        },
+        {
+          "name": "chime",
+          "at": 5.2,
+          "gain": -13
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 6.85,
+          "gain": -14
+        },
+        {
+          "name": "media/sfx/pop2.wav",
+          "at": 8.15,
+          "gain": -14
+        }
+      ],
+      "background": "Komplek perumahan sore, gaya flat"
+    },
+    {
+      "id": "s7",
+      "title": "Penutup & ajakan",
+      "type": "ADEGAN",
+      "dur": 9.5,
+      "visual": {
+        "kind": "html",
+        "src": "scenes/s7"
+      },
+      "vo": {
+        "file": "media/vo/07_08.wav",
+        "at": 0.15,
+        "text": "Wah, kalau begitu saya juga mau pindah! Mau tahu hitungannya? Konsultasi dan simulasinya gratis. DM pulang ke rumah id sekarang!"
+      },
+      "sfx": [
+        {
+          "name": "media/sfx/blip.wav",
+          "at": 3.0,
+          "gain": -12
+        },
+        {
+          "name": "media/sfx/sparkle.wav",
+          "at": 5.95,
+          "gain": -14
+        },
+        {
+          "name": "media/sfx/blip.wav",
+          "at": 6.85,
+          "gain": -12
+        },
+        {
+          "name": "chime",
+          "at": 8.4,
+          "gain": -12
+        }
+      ],
+      "background": "Komplek perumahan sore, gaya flat"
+    }
+  ]
+}

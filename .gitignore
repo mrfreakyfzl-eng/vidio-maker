@@ -15,3 +15,11 @@ projects/testimoni-takeover/media/music/raw.wav
 projects/testimoni-takeover/cover*.jpg
 projects/pindah-kpr-tenang/media/music/raw.wav
 projects/pindah-kpr-tenang/output/*.mp4
+projects/rumah-sama/engine/
+projects/rumah-sama/proyek/suara/
+projects/rumah-sama/proyek/.kerja/
+projects/rumah-sama/output/*.mp4
+projects/rumah-sama/build/
+projects/rumah-sama/proyek/
+projects/rumah-sama/media/vo/
+projects/rumah-sama/media/music/raw.wav
