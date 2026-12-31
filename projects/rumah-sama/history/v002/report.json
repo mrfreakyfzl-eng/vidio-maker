@@ -1,0 +1,28 @@
+{
+ "v": 2,
+ "at": "2026-12-31 04:22:21",
+ "file": "out/rumah-sama-v002.mp4",
+ "duration": 62.7,
+ "quality": "high",
+ "built": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "failed": [],
+ "changed": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "audio_changed": false,
+ "note": "v002: subtitle lebih besar, judul adegan 4 diperbaiki"
+}

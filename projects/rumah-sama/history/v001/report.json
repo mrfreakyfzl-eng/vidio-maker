@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "at": "2026-12-31 04:13:00",
+ "file": "out/rumah-sama-v001.mp4",
+ "duration": 62.7,
+ "quality": "draft",
+ "built": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "failed": [],
+ "changed": [
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "s6",
+  "s7"
+ ],
+ "audio_changed": true,
+ "note": "v001: gaya flat, 7 adegan, rekaman suara pengguna"
+}
